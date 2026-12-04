@@ -1,0 +1,110 @@
+{
+  "id": "daewoong",
+  "student": "heyjh95",
+  "repository": "heyjh95/DAEWOONG",
+  "title": "DAEWOONG 기업 웹사이트",
+  "description": "뉴스 레이아웃 확장과 섹션 감지 코드 리뷰",
+  "date": "2026-12-04",
+  "branch": "main",
+  "commit": "f43cfbdd3e71f64e5e3999205080b9302f4ee3ce",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "뉴스 카드 · 헤더 · 배포 CSS",
+  "verification": "이번 실행: 실제 기본 브랜치와 최신 커밋을 조회하고 직전 커밋과 비교했습니다. 검토 커밋의 전체 HTML·SCSS·생성 CSS와 연결된 JavaScript를 읽었습니다. 브라우저·화면 크기별 배치·사용자 입력 동작은 실행하지 않았습니다. 추가로 공개 scss/_reset.css를 HTTP 조회해 404를 확인했습니다.",
+  "scopeNote": "검토 커밋에 고정된 소스 근거로 작성한 코드 리뷰입니다. 이전 브라우저 관찰은 이전 시점의 기록이며 이번에 재현한 결과가 아닙니다. 과제 명세 없이 빈 링크나 작업 중인 영역을 감점하지 않습니다. 반응형 제안은 배운 경우에 진행하세요.",
+  "summary": "뉴스와 소개 영역을 확장하고 두 번째 섹션에 따라 헤더 배경을 바꾸도록 연결했어요. 배포에서 빠지는 reset과 요소 이름을 먼저 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "섹션 상태와 헤더 배경 연결",
+      "text": "IntersectionObserver의 isIntersecting 결과에 따라 dark 클래스를 추가·제거하고 해당 CSS를 작성했습니다. 실제 스크롤 동작은 실행하지 않았습니다.",
+      "path": "js/main.js",
+      "line": 20
+    },
+    {
+      "title": "뉴스 카드의 축소와 이미지 범위 고려",
+      "text": "flex 항목의 min-height:0과 이미지 overflow:hidden을 적용하고 콘텐츠 영역의 flex-shrink를 구분했습니다.",
+      "path": "scss/layout.scss",
+      "line": 113
+    }
+  ],
+  "findings": [
+    {
+      "id": "reset-css-404",
+      "kind": "required",
+      "category": "CSS · GitHub Pages",
+      "title": "배포에서 404가 나는 reset CSS 연결 고치기",
+      "summary": "저장소에는 파일이 있지만, 공개 사이트에서는 로드되지 않아요.",
+      "path": "html/index.html",
+      "line": 27,
+      "problem": "현재 검토 커밋도 ../scss/_reset.css를 연결합니다. 이번 HTTP 확인에서 해당 공개 주소는 여전히 404입니다. 저장소에 파일이 있어도 배포에서 빠질 수 있으므로 경로와 게시 구성을 확인해야 합니다. 이전에 관찰한 목록 점·기본 여백의 렌더링은 이번에 다시 측정하지 않았습니다.",
+      "before": "<link rel=\"stylesheet\" href=\"../scss/_reset.css\" />",
+      "after": "<link rel=\"stylesheet\" href=\"../css/reset.css\" />",
+      "language": "HTML",
+      "hint": "_reset.css를 css/reset.css처럼 밑줄로 시작하지 않는 이름과 경로로 옮기고 HTML의 링크도 함께 바꾸세요. 아래 수정 예시는 파일 이동까지 한 경우의 경로입니다. HTML만 바꾸면 다시 404가 납니다. Jekyll을 사용하지 않는 정적 사이트라면 배포 루트의 .nojekyll 설정을 검토하는 방법도 있습니다.",
+      "question": "로컬에서 파일이 존재하는 것과 배포 사이트에서 같은 주소로 접근할 수 있는 것은 왜 다를까요?",
+      "checks": [
+        "배포 후 Network에서 reset CSS 요청이 200이고 응답 내용이 CSS인지 확인하기",
+        "기본 바깥 여백과 목록 점이 사라지고 작성한 reset 규칙이 적용되는지 확인하기"
+      ]
+    },
+    {
+      "id": "accessible-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고와 아이콘 버튼에 의미 있는 이름 붙이기",
+      "summary": "보이는 로고와 화살표의 의미를 화면 읽기 도구에도 전달해 주세요.",
+      "path": "html/index.html",
+      "line": 34,
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 65,
+          "label": "뉴스 탐색 화살표"
+        }
+      ],
+      "problem": "로고 alt는 여전히 비어 있습니다. 새 뉴스 탐색 화살표는 span이며 이름 있는 button·a가 아닙니다. 탐색 동작이 과제 범위에 들어간다면 키보드 조작 가능한 요소와 구체적인 이름을 사용하세요. 실제 조작은 이번에 실행하지 않았습니다.",
+      "before": "<h1 class=\"logo\"><img src=\"../images/common/daewoong-logo-basic.svg\" alt=\"\" /></h1>\n<span class=\"material-symbols-outlined btn1\"> arrow_back_ios </span>",
+      "language": "HTML",
+      "hint": "로고에는 대웅제약 등 의미 있는 alt를 지정하세요. 탐색을 구현할 때 화살표를 button으로 바꾸고 이전 뉴스·다음 뉴스 같은 이름을 지정하세요. 장식 아이콘은 aria-hidden으로 숨길 수 있습니다.",
+      "question": "장식용 이미지의 빈 alt와 사이트 이름을 전달하는 로고의 alt는 어떤 기준으로 구분할까요?",
+      "checks": [
+        "로고의 접근성 이름 확인하기",
+        "탐색이 과제 범위라면 Tab·Enter로 조작 가능하고 버튼 이름이 전달되는지 확인하기"
+      ]
+    },
+    {
+      "id": "header-width",
+      "kind": "optional",
+      "category": "CSS 배치",
+      "title": "reset 복구 후 헤더 영역의 겹침 다시 점검하기",
+      "summary": "메뉴와 양쪽 요소가 서로 차지할 공간을 확보해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 25,
+      "related": [
+        {
+          "path": "scss/layout.scss",
+          "line": 49,
+          "label": "오른쪽 메뉴 배치"
+        }
+      ],
+      "problem": "헤더 container의 position:relative와 width:100%가 추가됐지만, 로고·오른쪽 메뉴는 여전히 absolute여서 중앙 내비게이션 공간을 자동으로 확보하지 않습니다. 과거 화면 겹침이 해결됐는지는 이번에 렌더링하지 않았습니다. reset을 복구한 뒤 다시 확인하세요.",
+      "before": ".logo {\n  position: absolute;\n  left: 0;\n}\n.menubar {\n  position: absolute;\n  right: 0;\n}",
+      "language": "SCSS",
+      "hint": "reset 복구 후에도 겹친다면 로고·중앙 내비게이션·오른쪽 메뉴를 같은 flex나 grid 흐름에서 배치해 보세요. 각 요소가 차지할 폭과 간격을 확인하고 absolute가 꼭 필요한지 검토하세요. 모바일을 배운 경우에만 메뉴 축약이나 화면별 전환을 추가하세요.",
+      "question": "absolute로 배치한 요소의 너비는 형제 요소의 배치 공간에 자동으로 반영될까요?",
+      "checks": [
+        "reset 복구 후 1440px와 1280px에서 로고·내비게이션·오른쪽 메뉴가 겹치는지 다시 확인하기",
+        "배운 화면 범위에서 모든 메뉴가 읽히고 클릭되는지 확인하기"
+      ]
+    }
+  ],
+  "message": "섹션 감지와 헤더 배경을 연결하고 뉴스·소개 영역을 확장한 점이 좋습니다. 배포에서 reset CSS가 계속 404이므로 파일 경로와 게시 설정부터 해결해 주세요. 로고 alt를 채우고 화살표를 실제 조작 요소로 만들 단계라면 button·a와 구체적인 이름을 사용해 보세요. 그 뒤 헤더 겹침을 다시 점검하면 좋겠습니다.",
+  "changeSummary": "뉴스를 section02로 옮겨 소개·카드 구성을 확장했습니다. IntersectionObserver로 header.dark를 전환하고 배경 스타일을 연결했습니다. reset CSS 주소는 이번 HTTP 조회에서도 404이며 이름 보완 과제도 남아 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261204t100222z",
+  "reviewedAt": "2026-12-04T10:02:22.964Z",
+  "previousRevision": "20261204t075513z"
+}
