@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b27">
+  <meta name="description" content="학생 프로젝트의 좋은 점과 다음 수정 과제를 함께 살펴보는 코드 리뷰 노트입니다.">
+  <title>코드 리뷰 노트 | 프론트엔드 실습</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./data/reviews.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#review-content">리뷰 본문으로 이동</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="리뷰 탐색">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span><span>코드 리뷰 노트<small>한 번의 수정, 한 걸음의 성장</small></span></a>
+      <div class="sidebar-heading"><span>CLASSROOM</span><span class="term">실습 기록</span></div>
+      <div class="class-name">프론트엔드 실습</div>
+      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="학생 · 프로젝트 검색" aria-label="학생 또는 프로젝트 검색"></label>
+      <div class="list-heading"><h2>학생 리뷰</h2><span id="review-count">1</span></div>
+      <nav id="student-list" aria-label="학생별 리뷰"></nav>
+      <p id="search-empty" class="search-empty" hidden>검색 결과가 없습니다.<br>계정이나 저장소 이름을 확인해 주세요.</p>
+      <div class="sidebar-bottom"><span class="mini-code" aria-hidden="true">{ }</span><p>잘한 점을 발견하고,<br>다음 코드를 더 좋게.</p><a href="https://github.com/jjang051jhta/mini-project" target="_blank" rel="noopener noreferrer">리뷰 저장소</a></div>
+    </aside>
+    <div class="page">
+      <header class="topbar"><div><span class="breadcrumb">프론트엔드 실습</span><span class="slash" aria-hidden="true">/</span><span>리뷰 노트</span></div><span class="archive-label">CODE REVIEW ARCHIVE</span></header>
+      <main id="review-content" tabindex="-1"></main>
+      <footer class="footer"><span>코드는 고치면서 자랍니다.</span><span>함께 읽고, 이해하고, 개선하기.</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="copy-dialog"><form method="dialog"><h2>직접 복사하기</h2><p>아래 내용을 선택해 복사해 주세요.</p><textarea id="copy-value" readonly aria-label="복사할 내용"></textarea><button class="button primary" value="close">닫기</button></form></dialog>
+  <noscript><p class="noscript">리뷰를 표시하려면 JavaScript를 켜 주세요. <a href="https://github.com/jjang051jhta/mini-project">저장소에서 리뷰 파일 보기</a></p></noscript>
+</body>
+</html>
