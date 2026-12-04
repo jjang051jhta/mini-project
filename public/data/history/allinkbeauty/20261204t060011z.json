@@ -1,0 +1,117 @@
+{
+  "id": "allinkbeauty",
+  "student": "ha-yoong",
+  "repository": "ha-yoong/allinkbeauty",
+  "title": "Allin K Beauty 브랜드 웹사이트",
+  "description": "고정 헤더, 메인 비주얼과 첫 소개 영역 리뷰",
+  "date": "2026-12-04",
+  "branch": "master",
+  "commit": "cfcb21ec8112efc97402f877bc1fcbae85b1ad1e",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "CSS"
+  ],
+  "scope": "헤더 · 메인 비주얼 · 소개 문구",
+  "verification": "이번 실행: 실제 기본 브랜치 master와 최신 커밋을 조회해 이전 검토 커밋과 동일함을 확인했습니다. 코드 파일과 브라우저 화면을 별도로 재실행하지 않았습니다.",
+  "scopeNote": "이번 확인은 기본 브랜치와 최신 커밋 비교입니다. 코드 변경이 없어 기존 개선 제안을 재사용합니다. 최초 리뷰의 로컬 렌더링·접근성 관찰은 과거 검증 근거이며, 이번 시각에 다시 실행한 결과로 보지 않습니다.",
+  "summary": "서체와 이미지의 층을 나누어 브랜드 첫 화면을 구성했어요. 먼저 로고의 의미가 보조 도구에도 전달되게 하고, 공유 준비와 작은 화면 대응을 단계별로 이어가 봅시다.",
+  "strengths": [
+    {
+      "title": "초기화와 레이아웃 스타일을 순서대로 연결",
+      "text": "reset.css 다음에 layout.css를 불러오며, 작성한 헤더의 flex 규칙도 생성된 CSS에 들어 있습니다. 검토 커밋의 로컬 화면에서 스타일이 적용되는 것을 확인했습니다.",
+      "path": "html/index.html",
+      "line": 16
+    },
+    {
+      "title": "비주얼 영역의 이미지 비율과 층 구분",
+      "text": "배경 이미지를 object-fit: cover로 채우고, 문구와 중앙 K 이미지의 위치·z-index를 구분했습니다. 해당 이미지 파일도 로컬 화면에서 정상 로드됐습니다.",
+      "path": "scss/layout.scss",
+      "line": 33
+    },
+    {
+      "title": "본문과 메뉴의 서체 역할 분리",
+      "text": "본문에는 Cormorant Garamond, 헤더에는 Pretendard를 지정해 메인 문구와 내비게이션의 서체를 구분했습니다. HTML에는 외부 폰트 연결도 준비되어 있습니다.",
+      "path": "scss/layout.scss",
+      "line": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 이미지에 브랜드 이름 전달하기",
+      "summary": "로고만 들어 있는 제목과 링크의 이름이 비어 있어요.",
+      "path": "html/index.html",
+      "line": 21,
+      "problem": "h1 안의 링크에는 alt가 빈 이미지밖에 없습니다. 검토 커밋을 로컬로 재현한 접근성 트리에서 최상위 제목과 로고 링크의 이름이 모두 빈 문자열로 확인됩니다. 시각적으로 로고를 볼 수 없는 사용자는 사이트 이름과 링크의 의미를 알기 어렵습니다.",
+      "before": "<h1 class=\"logo\">\n  <a href=\"\"><img src=\"../images/main/logo.svg\" alt=\"\" /></a>\n</h1>",
+      "after": "<h1 class=\"logo\">\n  <a href=\"\"><img src=\"../images/main/logo.svg\" alt=\"Allin K Beauty\" /></a>\n</h1>",
+      "language": "HTML",
+      "hint": "로고에는 브랜드를 설명하는 대체 텍스트를 넣으세요. 이 경우 이미지의 alt가 h1과 링크의 이름으로도 전달됩니다. 배경처럼 장식 목적의 이미지는 빈 alt를 유지할 수 있으므로 모든 이미지에 같은 설명을 넣을 필요는 없습니다.",
+      "question": "로고 이미지와 장식용 배경 이미지의 대체 텍스트는 어떤 기준으로 다르게 작성할까요?",
+      "checks": [
+        "접근성 트리에서 h1의 이름이 Allin K Beauty로 표시되는지 확인하기",
+        "로고 링크에도 의미 있는 이름이 전달되는지 확인하기"
+      ]
+    },
+    {
+      "id": "start-document",
+      "kind": "optional",
+      "category": "사이트 공유 준비",
+      "title": "게시 전에 시작 문서와 실제 페이지 연결하기",
+      "summary": "프로젝트 루트를 열면 현재는 빈 문서가 나와요.",
+      "path": "index.html",
+      "fileOnly": true,
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 1,
+          "label": "실제 화면이 작성된 문서"
+        }
+      ],
+      "problem": "루트의 index.html은 0바이트로 비어 있고, 실제 헤더와 비주얼은 html/index.html에 있습니다. 임시 로컬 서버에서 루트를 열었을 때 본문 요소가 없는 빈 화면이 확인됐습니다. 아직 학생 저장소에 Pages가 활성화되지 않았으므로 배포 실패로 평가하지 않았습니다. 사이트 시작 주소를 공유하려는 단계에서 이 연결을 준비해 주세요.",
+      "before": "index.html — 0 bytes",
+      "language": "파일 상태",
+      "after": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url=html/index.html\">\n  <title>Allin K Beauty</title>\n</head>\n<body><a href=\"html/index.html\">Open website</a></body>\n</html>",
+      "hint": "게시할 때 루트 index.html에서 html/index.html로 이동시키거나, 실제 문서를 루트로 옮기는 방식을 선택하세요. 문서를 옮긴다면 CSS·이미지의 상대 경로도 함께 바꿔야 합니다. 공유 전에는 본문 파일을 직접 열지 말고 사이트 시작 주소부터 접속해 확인하세요.",
+      "question": "프로젝트의 기본 주소로 접속할 때 서버가 어떤 index.html을 찾는지 설명할 수 있나요?",
+      "checks": [
+        "게시 준비 시 사이트 시작 주소에서 실제 헤더와 메인 비주얼까지 도달하는지 확인하기",
+        "이동 후 CSS·로고·배경 이미지가 정상 로드되는지 확인하기"
+      ]
+    },
+    {
+      "id": "responsive-type",
+      "kind": "optional",
+      "category": "반응형 CSS",
+      "title": "작은 화면에서는 큰 글자와 고정 여백 조정하기",
+      "summary": "반응형을 배웠다면 300px 글자와 450px 여백부터 확인해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 61,
+      "related": [
+        {
+          "path": "scss/layout.scss",
+          "line": 101,
+          "label": "소개 문구의 고정 좌우 여백"
+        }
+      ],
+      "problem": "메인 문구는 300px, 소개 문구는 120px로 고정되어 있고 소개 영역에는 450px의 좌우 margin이 있습니다. 검토 커밋의 로컬 화면에서 768px 설정 시 문서 폭이 874px로 늘어났고, 375px 설정에서는 메인 문구가 잘리며 소개 문구의 가로 공간도 부족해졌습니다. 데스크톱 구현만 하는 과제라면 확장 과제로 두고, 반응형을 배운 경우에 대응하세요.",
+      "before": ".all-in { font-size: 300px; }\n.beauty { font-size: 300px; }\n.here { margin-right: 450px; }\n.your { margin-left: 450px; }",
+      "language": "SCSS",
+      "hint": "화면 크기에 따라 글자 크기가 줄어들도록 clamp나 미디어 쿼리를 사용해 보세요. 작은 화면에서는 450px 고정 여백을 줄이거나 없애고, 컨테이너 안에서 정렬하는 방법을 검토하세요. overflow를 숨기는 것만으로 처리하기보다 문구를 읽을 수 있는 공간을 확보하는 것이 우선입니다.",
+      "question": "글자를 가리는 overflow 처리와 글자 크기·배치 자체를 조정하는 방법은 사용자에게 어떤 차이가 있을까요?",
+      "checks": [
+        "반응형 과제라면 375px·768px에서 문구가 읽히고 가로 스크롤이 생기지 않는지 확인하기",
+        "넓은 화면에서도 기존 메인 비주얼의 글자 크기와 배치 의도가 유지되는지 확인하기"
+      ]
+    }
+  ],
+  "message": "초기화와 레이아웃 CSS를 순서대로 연결하고, 배경·문구·중앙 이미지를 층으로 나눈 점이 좋습니다. 검토 커밋의 로컬 화면에서 CSS와 이미지가 정상 적용되는 것도 확인했습니다. 우선 로고 이미지의 alt를 보완해 사이트 제목과 링크의 이름이 전달되도록 해 주세요. 다음으로 사이트를 게시할 때는 비어 있는 루트 문서와 실제 페이지를 연결해 주세요. 반응형을 배웠다면 큰 글자와 고정 여백을 작은 화면에 맞춰 조정해 보면 좋겠습니다.",
+  "unchanged": true,
+  "changeSummary": "검토 커밋 변경 없음. 기존 로고 이름 보완과 게시 준비·반응형 제안을 유지하며, 이번에는 커밋 변경 여부만 재확인했습니다.",
+  "revisionId": "20261204t060011z",
+  "reviewedAt": "2026-12-04T06:00:11.830Z",
+  "previousRevision": "initial"
+}
