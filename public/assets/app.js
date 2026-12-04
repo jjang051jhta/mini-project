@@ -23,6 +23,7 @@ const sourceURL = (review, path, line) => `https://github.com/${review.repositor
 const sourceLink = (review, item, label) => `<a class="source-link" href="${escapeHTML(sourceURL(review, item.path, item.line))}" target="_blank" rel="noopener noreferrer">${icon("code")}${escapeHTML(label || `${item.path}:${item.line}`)}</a>`;
 const progressKey = (review) => `review-notes:${review.repository}:${review.commit}`;
 const taskKey = (finding, index) => `${finding.id}:${index}`;
+const optionalLabel = (review) => review.optionalLabel || "확장 학습";
 function readProgress(review) {
   try {
     const saved = JSON.parse(localStorage.getItem(progressKey(review)) || "[]");
@@ -30,7 +31,7 @@ function readProgress(review) {
   } catch { return new Set(); }
 }
 function tasksFor(review) {
-  return review.findings.filter((finding) => finding.kind === "required").flatMap((finding) => finding.checks.map((text, index) => ({ key: taskKey(finding, index), text })));
+  return review.findings.filter((finding) => finding.kind === (review.checklistKind || "required")).flatMap((finding) => finding.checks.map((text, index) => ({ key: taskKey(finding, index), text })));
 }
 function notify(message) {
   clearTimeout(toastTimer);
@@ -61,8 +62,8 @@ function renderStudentList() {
 }
 function findingHTML(review, finding) {
   const required = finding.kind === "required";
-  return `<details class="finding" data-kind="${finding.kind}" ${required ? "open" : ""}>
-    <summary><span class="finding-symbol ${required ? "required" : "optional"}" aria-hidden="true">${required ? "!" : "+"}</span><span class="finding-heading"><span class="finding-meta"><span class="badge ${finding.kind}">${required ? "필수 수정" : "확장 학습"}</span><span>${escapeHTML(finding.category)}</span></span><span class="finding-title" role="heading" aria-level="3">${escapeHTML(finding.title)}</span><span class="finding-subtitle">${escapeHTML(finding.summary)}</span></span><span class="chevron" aria-hidden="true"></span></summary>
+  return `<details class="finding" data-kind="${finding.kind}" ${required || review.checklistKind === "optional" ? "open" : ""}>
+    <summary><span class="finding-symbol ${required ? "required" : "optional"}" aria-hidden="true">${required ? "!" : "+"}</span><span class="finding-heading"><span class="finding-meta"><span class="badge ${finding.kind}">${required ? "필수 수정" : escapeHTML(optionalLabel(review))}</span><span>${escapeHTML(finding.category)}</span></span><span class="finding-title" role="heading" aria-level="3">${escapeHTML(finding.title)}</span><span class="finding-subtitle">${escapeHTML(finding.summary)}</span></span><span class="chevron" aria-hidden="true"></span></summary>
     <div class="finding-body"><div class="source-row">${sourceLink(review, finding)}${(finding.related || []).map((item) => sourceLink(review, item, item.label)).join("")}</div>
     <p>${escapeHTML(finding.problem)}</p>
     <div class="code-block"><div class="code-label"><span>현재 코드</span><span>${escapeHTML(finding.language || finding.category)}</span></div><pre><code>${escapeHTML(finding.before)}</code></pre></div>
@@ -75,7 +76,7 @@ function progressHTML(review) {
   const tasks = tasksFor(review);
   const saved = readProgress(review);
   const done = tasks.filter((task) => saved.has(task.key)).length;
-  return `<section class="progress-panel"><div class="panel-eyebrow">MY NEXT STEP</div><h2>하나씩 확인해 봐요</h2><p class="progress-caption">필수 수정 후 직접 확인할 항목</p><div class="progress-numbers"><strong id="progress-done">${done}</strong><span>/ ${tasks.length} 완료</span></div><progress id="task-progress" max="${tasks.length || 1}" value="${done}" aria-label="필수 확인 항목 완료율"></progress><div class="task-list">${tasks.map((task) => `<label class="task"><input type="checkbox" data-task="${escapeHTML(task.key)}" ${saved.has(task.key) ? "checked" : ""}><span>${escapeHTML(task.text)}</span></label>`).join("")}</div><p class="storage-note" id="storage-note">체크 기록은 이 브라우저에만 저장돼요.<br>선생님께 자동 제출되지 않습니다.</p></section>`;
+  return `<section class="progress-panel"><div class="panel-eyebrow">MY NEXT STEP</div><h2>하나씩 확인해 봐요</h2><p class="progress-caption">${review.checklistKind === "optional" ? "다음 구현 후 직접 확인할 항목" : "필수 수정 후 직접 확인할 항목"}</p><div class="progress-numbers"><strong id="progress-done">${done}</strong><span>/ ${tasks.length} 완료</span></div><progress id="task-progress" max="${tasks.length || 1}" value="${done}" aria-label="확인 항목 완료율"></progress><div class="task-list">${tasks.map((task) => `<label class="task"><input type="checkbox" data-task="${escapeHTML(task.key)}" ${saved.has(task.key) ? "checked" : ""}><span>${escapeHTML(task.text)}</span></label>`).join("")}</div><p class="storage-note" id="storage-note">체크 기록은 이 브라우저에만 저장돼요.<br>선생님께 자동 제출되지 않습니다.</p></section>`;
 }
 function renderReview(review) {
   const required = review.findings.filter((finding) => finding.kind === "required").length;
@@ -85,7 +86,7 @@ function renderReview(review) {
     <article class="review-hero"><div class="hero-main"><div class="hero-kicker"><span class="repo-type">학생 프로젝트</span><span>${escapeHTML(review.scope)}</span></div><h2>${escapeHTML(review.title)}</h2><p>${escapeHTML(review.description)}</p><div class="hero-tags">${review.tags.map((tag) => `<span>${escapeHTML(tag)}</span>`).join("")}</div><a class="repository-link" href="https://github.com/${escapeHTML(review.repository)}" target="_blank" rel="noopener noreferrer">${icon("code")}${escapeHTML(review.repository)}</a></div><div class="hero-note"><span class="note-mark" aria-hidden="true">“</span><p>${escapeHTML(review.summary)}</p><span class="review-signature">이번 리뷰의 방향</span></div></article>
     <div class="review-meta"><span>검토일 <strong>${escapeHTML(review.date.replaceAll("-", "."))}</strong></span><span>기준 커밋 <a href="https://github.com/${escapeHTML(review.repository)}/commit/${review.commit}" target="_blank" rel="noopener noreferrer"><code>${review.commit.slice(0, 7)}</code></a></span><span>${escapeHTML(review.verification)}</span></div>
     <div class="review-layout"><div class="review-main"><section class="strengths"><div class="section-title"><span class="section-icon green">${icon("check")}</span><h2>이 점이 좋았어요</h2><span class="section-note">계속 가져갈 습관</span></div><div class="strength-list">${review.strengths.map((strength) => `<div class="strength"><h3>${escapeHTML(strength.title)}</h3><p>${escapeHTML(strength.text)}</p>${sourceLink(review, strength)}</div>`).join("")}</div></section>
-    <section class="feedback-section" aria-labelledby="feedback-title"><div class="section-title"><span class="section-icon">${icon("code")}</span><h2 id="feedback-title">다음 커밋에서 바꿔볼 것</h2></div><div class="filter-tabs" role="group" aria-label="피드백 종류"><button data-filter="all" aria-pressed="true">전체 <span>${review.findings.length}</span></button><button data-filter="required" aria-pressed="false">필수 수정 <span>${required}</span></button><button data-filter="optional" aria-pressed="false">확장 학습 <span>${optional}</span></button></div><div id="findings">${review.findings.map((finding) => findingHTML(review, finding)).join("")}</div><p class="scope-note">${icon("book")}<span>${escapeHTML(review.scopeNote)}</span></p></section>
+    <section class="feedback-section" aria-labelledby="feedback-title"><div class="section-title"><span class="section-icon">${icon("code")}</span><h2 id="feedback-title">다음 커밋에서 바꿔볼 것</h2></div><div class="filter-tabs" role="group" aria-label="피드백 종류"><button data-filter="all" aria-pressed="true">전체 <span>${review.findings.length}</span></button><button data-filter="required" aria-pressed="false" ${required === 0 ? "disabled" : ""}>필수 수정 <span>${required}</span></button><button data-filter="optional" aria-pressed="false" ${optional === 0 ? "disabled" : ""}>${escapeHTML(optionalLabel(review))} <span>${optional}</span></button></div><div id="findings">${review.findings.map((finding) => findingHTML(review, finding)).join("")}</div><p class="scope-note">${icon("book")}<span>${escapeHTML(review.scopeNote)}</span></p></section>
     <section class="teacher-note"><div class="section-title"><h2>선생님의 한마디</h2><button class="text-button" id="copy-feedback">${icon("copy")}피드백 복사</button></div><p>${escapeHTML(review.message)}</p><span class="note-end">수정 이유를 설명할 수 있다면, 한 걸음 더 성장한 거예요.</span></section></div>
     <aside class="review-aside" aria-label="나의 수정 체크리스트">${progressHTML(review)}<section class="submission-note"><span class="section-icon">${icon("book")}</span><h2>수정한 뒤에는</h2><p>변경한 코드를 커밋하고, 무엇을 왜 바꿨는지 정리해서 선생님께 제출해 주세요.</p><button class="text-button" id="print-review">${icon("print")}인쇄 / PDF 저장</button></section></aside></div>`;
   document.querySelector("#share-button").addEventListener("click", () => {

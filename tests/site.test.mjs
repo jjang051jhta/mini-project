@@ -19,6 +19,8 @@ test('published reviews have unique share IDs and commit-pinned source evidence'
     assert.match(review.commit, /^[a-f0-9]{40}$/);
     assert.ok(!Number.isNaN(Date.parse(review.date)));
     assert.ok(review.verification && review.message && review.scopeNote);
+    if (review.checklistKind) assert.ok(['required', 'optional'].includes(review.checklistKind));
+    if (review.optionalLabel) assert.equal(typeof review.optionalLabel, 'string');
     const findingIds = new Set();
     for (const finding of review.findings) {
       assert.ok(!findingIds.has(finding.id));

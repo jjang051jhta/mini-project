@@ -40,5 +40,43 @@ window.REVIEW_DATA = {
         checks: ["학습 범위에 반응형이 포함되는지 확인하기", "375px, 768px, 1440px 화면에서 페이지 표시와 문구가 보이는지 확인하기"] }
     ],
     message: "HTML·스타일·JavaScript를 나누고 메뉴를 중첩 목록으로 구성한 점이 좋습니다. 이번에는 스크립트의 실행 시점과 메뉴의 active 상태를 우선 수정해 주세요. 수정한 뒤에는 새로고침 시 오류가 없는지, 가장 아래 하위 메뉴까지 선택할 수 있는지 직접 확인해 주세요. 각 변경의 이유를 커밋 메시지나 제출 설명에 적어 주면 좋겠습니다."
+  }, {
+    id: "aimos", student: "fortykal", repository: "fortykal/aimos", title: "AIMOS 기업 웹사이트",
+    description: "사이트 기본 설정과 메타 정보 준비 단계의 리뷰",
+    date: "2026-12-04", branch: "main", commit: "080ca579c158168b3b09727b2e34ef742c66f96b",
+    tags: ["HTML", "CSS", "SCSS 준비"], optionalLabel: "다음 구현", checklistKind: "optional",
+    scope: "초기 설정 · 문서 구조", verification: "코드 검토 · 배포 HTML 응답 확인",
+    scopeNote: "현재 body와 레이아웃 CSS·SCSS가 비어 있는 초기 설정 단계입니다. 과제 명세와 학습 범위가 없어 미구현 내용을 오류나 감점으로 분류하지 않았습니다. 아래 항목은 다음 구현 제안이며, 실제 수업 범위에 맞춰 진행하세요. 배포 HTML 응답은 확인했으며 화면의 브라우저 실행 검증은 하지 않았습니다.",
+    summary: "사이트를 시작할 기본 설정은 준비되어 있어요. 다음에는 본문을 작은 단위로 만들고, 작성한 스타일이 화면에 반영되는 과정을 확인해 봅시다.",
+    strengths: [
+      { title: "사이트 소개 메타 정보 준비", text: "사이트 제목, 소개 문구, 공유 이미지의 절대 주소를 설정해 어떤 사이트인지 설명할 기초를 마련했습니다.", path: "html/index.html", line: 6 },
+      { title: "폴더 구조에 맞춘 리소스 연결", text: "html 폴더에서 상위 폴더의 파비콘과 CSS를 상대 경로로 연결했습니다. 해당 파일도 저장소에 존재합니다.", path: "html/index.html", line: 13 },
+      { title: "레이아웃에 앞서 기본 스타일 정리", text: "reset.css에 box-sizing과 여백 초기화가 있고, 모션 감소 설정도 포함되어 있습니다. 앞으로 작성할 레이아웃의 공통 기반이 준비되어 있습니다.", path: "css/reset.css", line: 4 }
+    ],
+    findings: [
+      { id: "first-content", kind: "optional", category: "HTML 구조", title: "첫 화면의 본문을 작은 단위로 구성하기",
+        summary: "빈 body에 제목과 소개부터 넣어 보는 다음 구현 과제예요.", path: "html/index.html", line: 23,
+        problem: "검토한 커밋과 배포 HTML 모두 body가 비어 있어 화면에 표시할 본문이 없습니다. 초기 설정까지만 하는 과제라면 이 상태 자체를 오류로 판단할 수 없습니다. 화면 구현이 다음 과제라면 전체 페이지보다 제목과 소개 영역부터 시작해 보세요.",
+        before: '<body></body>', language: "HTML",
+        hint: "먼저 main 안에 사이트 이름을 나타내는 h1과 짧은 소개 문단을 작성해 보세요. 헤더나 내비게이션은 과제에서 요구하는 범위를 확인한 뒤 추가하세요. head의 메타 정보와 화면에 보이는 본문이 맡는 역할도 비교해 보세요.",
+        question: "head에 작성한 제목·소개와 body에 작성한 제목·소개는 각각 누구에게 어떤 용도로 사용될까요?",
+        checks: ["제목과 소개 문단을 작성한 뒤 브라우저에서 실제로 보이는지 확인하기", "수업 과제에서 요구하는 영역과 현재 구현한 영역을 구분해 설명하기"] },
+      { id: "first-layout", kind: "optional", category: "CSS 연결", title: "작성한 레이아웃 스타일이 적용되는지 확인하기",
+        summary: "스타일 파일 연결을 실제 화면 변화로 이어가 보세요.", path: "html/index.html", line: 21,
+        problem: "HTML은 css/layout.css를 불러오지만, 검토한 커밋의 layout.css, layout.min.css, scss/layout.scss는 모두 비어 있습니다. 아직 적용할 레이아웃 규칙이 없는 상태입니다. 레이아웃 작성이 과제 범위에 들어간다면 첫 본문을 만든 뒤 스타일을 하나씩 적용해 보세요.",
+        before: '<link rel="stylesheet" href="../css/layout.css" />', language: "HTML · CSS",
+        hint: "CSS로 직접 작성하거나, SCSS를 사용하는 수업이라면 컴파일 결과가 실제로 연결된 css/layout.css에 저장되는지 확인하세요. 첫 영역의 여백이나 배경처럼 변화를 알아보기 쉬운 규칙부터 적용해 보세요.",
+        question: "브라우저가 읽는 파일은 SCSS 원본일까요, HTML에서 연결한 CSS 파일일까요?",
+        checks: ["작성한 스타일이 HTML에서 연결한 layout.css에 들어 있는지 확인하기", "개발자 도구의 Styles에서 첫 본문 요소에 작성한 규칙이 적용됐는지 확인하기"] },
+      { id: "document-language", kind: "optional", category: "문서 언어", title: "한국어 본문을 작성할 때 문서 언어 맞추기",
+        summary: "본문의 주 언어를 정한 뒤 lang 값도 함께 확인해 보세요.", path: "html/index.html", line: 2,
+        related: [{path: "index.html", line: 2, label: "시작 문서의 언어 설정"}],
+        problem: "두 HTML 문서의 lang은 en입니다. 현재 본문은 비어 있으므로 본문 언어가 잘못됐다고 단정하지 않았습니다. 이후 한국어를 주로 사용하는 페이지를 만든다면 lang도 ko로 맞춰 화면 읽기 도구가 적절한 언어로 처리하도록 해 주세요.",
+        before: '<html lang="en">', language: "HTML",
+        hint: "본문이 주로 한국어인 페이지라면 lang을 ko로 정하세요. 영어가 주 언어라면 en을 유지합니다. 리디렉션을 담당하는 루트 문서와 실제 본문 문서를 각각 확인해 보세요.",
+        question: "문서의 언어 설정은 화면 읽기 도구의 발음이나 페이지 번역에 어떤 도움을 줄까요?",
+        checks: ["본문에서 사용할 주 언어와 html의 lang 값이 일치하는지 확인하기", "루트 index.html과 html/index.html의 언어 설정을 각각 확인하기"] }
+    ],
+    message: "사이트 제목과 소개, 공유 이미지, 파비콘과 CSS 연결까지 기본 설정을 준비한 점이 좋습니다. 현재는 본문과 레이아웃 스타일이 비어 있는 초기 단계이므로 완성도나 점수로 평가하지 않았습니다. 다음 과제가 화면 구현이라면 제목과 소개 문단부터 작성하고, 연결된 CSS에 스타일이 반영되는지 확인해 주세요. 한국어 본문을 작성한다면 문서의 lang 값도 함께 살펴보세요. 작성한 내용과 아직 구현하지 않은 범위를 구분해서 설명해 주세요."
   }]
 };

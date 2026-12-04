@@ -107,8 +107,41 @@ try {
   await send('Page.navigate', {url:'http://127.0.0.1:4173/mini-project/#review=missing'});
   await sleep(500);
   assert.equal(await inspect('document.querySelector(".hero-main h2").textContent'), 'GIK 브랜드 웹사이트');
+  await send('Emulation.setDeviceMetricsOverride', {width:1440, height:1080, deviceScaleFactor:1, mobile:false});
+  await click('.student-link[href="#review=aimos"]');
+  await sleep(200);
+  assert.equal(await inspect('document.querySelector(".hero-main h2").textContent'), 'AIMOS 기업 웹사이트');
+  assert.equal(await inspect('document.querySelectorAll(".student-link").length'), 2);
+  assert.equal(await inspect('document.querySelector("[data-filter=required]").disabled'), true);
+  assert.match(await inspect('document.querySelector("[data-filter=optional]").textContent'), /다음 구현/);
+  assert.match(await inspect('document.querySelector(".progress-caption").textContent'), /다음 구현/);
+  await click('[data-filter="optional"]');
+  assert.equal(await inspect('document.querySelectorAll(".finding:not([hidden])").length'), 3);
+  assert.equal(await inspect('document.querySelectorAll("[data-task]").length'), 6);
+  assert.ok(await inspect('[...document.querySelectorAll(".source-link")].every(a => a.href.includes("fortykal/aimos/blob/080ca579c158168b3b09727b2e34ef742c66f96b/"))'));
+  await click('[data-task]');
+  assert.equal(await inspect('document.querySelector("#progress-done").textContent'), '1');
+  await click('.student-link[href="#review=gik"]');
+  await sleep(200);
+  assert.equal(await inspect('document.querySelector("#progress-done").textContent'), '0');
+  await click('.student-link[href="#review=aimos"]');
+  await sleep(200);
+  assert.equal(await inspect('document.querySelector("#progress-done").textContent'), '1');
+  await send('Page.reload');
+  await sleep(500);
+  assert.equal(await inspect('document.querySelector("#progress-done").textContent'), '1');
+  await click('[data-task]');
+  await send('Page.navigate', {url:'http://127.0.0.1:4173/mini-project/?preview=aimos#review=aimos'});
+  await sleep(500);
+  for (const width of [1440, 768, 375, 320]) {
+    await send('Emulation.setDeviceMetricsOverride', {width, height:1080, deviceScaleFactor:1, mobile:width<700});
+    await sleep(150);
+    assert.ok(await inspect('document.documentElement.scrollWidth <= window.innerWidth'), `AIMOS should not overflow at ${width}px`);
+    const screenshot = await send('Page.captureScreenshot', {format:'png', captureBeyondViewport:false});
+    await writeFile(`.preview/aimos-${width}.png`, Buffer.from(screenshot.data,'base64'));
+  }
   assert.deepEqual(errors, [], 'No unhandled browser exceptions');
-  console.log('PASS: review, filters, checklist persistence, search, sharing, missing link fallback; no horizontal overflow at 320/375/768/1024/1440px; screenshots saved in .preview/');
+  console.log('PASS: both reviews, student navigation, setup-stage labels, source links, isolated checklist persistence, filters, search and sharing; no horizontal overflow; screenshots saved in .preview/');
 } finally {
   ws?.close();
   for (const entry of pending.values()) clearTimeout(entry.timeout);
