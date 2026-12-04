@@ -78,5 +78,45 @@ window.REVIEW_DATA = {
         checks: ["본문에서 사용할 주 언어와 html의 lang 값이 일치하는지 확인하기", "루트 index.html과 html/index.html의 언어 설정을 각각 확인하기"] }
     ],
     message: "사이트 제목과 소개, 공유 이미지, 파비콘과 CSS 연결까지 기본 설정을 준비한 점이 좋습니다. 현재는 본문과 레이아웃 스타일이 비어 있는 초기 단계이므로 완성도나 점수로 평가하지 않았습니다. 다음 과제가 화면 구현이라면 제목과 소개 문단부터 작성하고, 연결된 CSS에 스타일이 반영되는지 확인해 주세요. 한국어 본문을 작성한다면 문서의 lang 값도 함께 살펴보세요. 작성한 내용과 아직 구현하지 않은 범위를 구분해서 설명해 주세요."
+  }, {
+    id: "daewoong", student: "heyjh95", repository: "heyjh95/DAEWOONG", title: "DAEWOONG 기업 웹사이트",
+    description: "헤더, 뉴스 카드 레이아웃과 스크롤 인터랙션 리뷰",
+    date: "2026-12-04", branch: "main", commit: "52441d509c91b19b68195846ff667a404a2cebec",
+    tags: ["HTML", "SCSS", "JavaScript"],
+    scope: "헤더 · 뉴스 카드 · 스크롤", verification: "코드 · 배포 화면 · 접근성 트리 확인",
+    scopeNote: "과제 명세와 학습 범위가 없어 점수를 매기지 않았습니다. b·c·e·f 임시 문구와 빈 하단 영역은 작업 중인 부분으로 보고 완성 여부를 판단하지 않았습니다. 헤더 겹침은 reset CSS가 로드되지 않은 배포 상태에서 관찰했으므로, 먼저 CSS를 복구한 뒤 다시 확인하세요. 모바일 대응은 수업 범위에 포함될 때 진행하세요.",
+    summary: "구조를 나누고 스크롤 동작까지 연결한 점이 좋아요. 이제 배포에서도 CSS가 제대로 로드되는지 확인하고, 로고와 버튼의 의미를 더 분명하게 전달해 봅시다.",
+    strengths: [
+      { title: "페이지 역할이 드러나는 HTML 구조", text: "header, nav, main, section, footer를 사용해 주요 영역의 역할을 구분했습니다. 뉴스 제목과 본문도 나누어 작성했습니다.", path: "html/index.html", line: 32 },
+      { title: "스크롤 방향과 헤더 상태 연결", text: "현재 위치와 이전 위치를 비교해 hide 클래스를 바꾸고 이전 위치를 갱신합니다. 배포 화면에서도 아래로 스크롤하면 숨고, 위로 스크롤하면 다시 나타나는 동작을 확인했습니다.", path: "js/main.js", line: 4 },
+      { title: "카드 이미지 비율을 고려한 배치", text: "이미지 영역의 크기와 overflow를 지정하고 object-fit: cover를 사용해 정해진 영역을 채우도록 구성했습니다. JavaScript도 defer로 연결했습니다.", path: "scss/layout.scss", line: 94 }
+    ],
+    findings: [
+      { id: "reset-css-404", kind: "required", category: "CSS · GitHub Pages", title: "배포에서 404가 나는 reset CSS 연결 고치기",
+        summary: "저장소에는 파일이 있지만, 공개 사이트에서는 로드되지 않아요.", path: "html/index.html", line: 27,
+        problem: "실제 공개 사이트의 /DAEWOONG/scss/_reset.css 요청은 404이고, layout.min.css는 200으로 응답합니다. 따라서 저장소의 reset.css 규칙이 배포 화면에 적용되지 않아 브라우저 기본 여백, 목록 점, 링크 밑줄 등이 남습니다. Jekyll 기본 빌드는 밑줄로 시작하는 파일을 제외하므로 이 배포 규칙도 확인해 보세요.",
+        before: '<link rel="stylesheet" href="../scss/_reset.css" />',
+        after: '<link rel="stylesheet" href="../css/reset.css" />', language: "HTML",
+        hint: "_reset.css를 css/reset.css처럼 밑줄로 시작하지 않는 이름과 경로로 옮기고 HTML의 링크도 함께 바꾸세요. 아래 수정 예시는 파일 이동까지 한 경우의 경로입니다. HTML만 바꾸면 다시 404가 납니다. Jekyll을 사용하지 않는 정적 사이트라면 배포 루트의 .nojekyll 설정을 검토하는 방법도 있습니다.",
+        question: "로컬에서 파일이 존재하는 것과 배포 사이트에서 같은 주소로 접근할 수 있는 것은 왜 다를까요?",
+        checks: ["배포 후 Network에서 reset CSS 요청이 200이고 응답 내용이 CSS인지 확인하기", "기본 바깥 여백과 목록 점이 사라지고 작성한 reset 규칙이 적용되는지 확인하기"] },
+      { id: "accessible-names", kind: "required", category: "HTML 접근성", title: "로고와 아이콘 버튼에 의미 있는 이름 붙이기",
+        summary: "보이는 로고와 화살표의 의미를 화면 읽기 도구에도 전달해 주세요.", path: "html/index.html", line: 34,
+        related: [{path: "html/index.html", line: 69, label: "뉴스 카드의 화살표 버튼"}],
+        problem: "h1 안에 있는 로고 이미지의 alt가 비어 있어 접근성 트리에서 최상위 제목의 이름이 빈 문자열로 확인됩니다. 뉴스 카드 버튼은 아이콘 문자 arrow_outward만 이름으로 전달되어, 어떤 동작을 하는 버튼인지 알기 어렵습니다.",
+        before: '<h1 class="logo"><img src="../images/common/daewoong-logo-basic.svg" alt="" /></h1>\n<button><span class="material-symbols-outlined"> arrow_outward </span></button>', language: "HTML",
+        hint: "로고 이미지에는 대웅제약처럼 의미 있는 대체 텍스트를 넣으세요. 뉴스 상세 보기로 이동할 요소라면 실제 주소가 있는 a 태그가 자연스럽습니다. 버튼으로 동작하는 요소라면 구체적인 aria-label을 주고 장식용 아이콘에는 aria-hidden을 지정해 보세요. 실제 동작은 과제 범위에 맞게 연결하세요.",
+        question: "장식용 이미지의 빈 alt와 사이트 이름을 전달하는 로고의 alt는 어떤 기준으로 구분할까요?",
+        checks: ["접근성 트리에서 h1의 이름이 대웅제약 등 의미 있는 텍스트로 표시되는지 확인하기", "아이콘 요소의 접근성 이름이 arrow_outward 대신 해당 뉴스의 상세 보기 등으로 전달되는지 확인하기"] },
+      { id: "header-width", kind: "optional", category: "CSS 배치", title: "reset 복구 후 헤더 영역의 겹침 다시 점검하기",
+        summary: "메뉴와 양쪽 요소가 서로 차지할 공간을 확보해 보세요.", path: "scss/layout.scss", line: 15,
+        related: [{path: "scss/layout.scss", line: 41, label: "오른쪽 메뉴의 absolute 배치"}],
+        problem: "현재 배포 화면에서 1440px 폭에서는 채용 링크와 오른쪽 메뉴 영역이 겹치며, 1280px에서는 기업정보 링크와 로고도 겹칩니다. reset CSS가 404인 상태에서 관찰한 결과이므로 먼저 reset을 복구한 뒤 재측정해야 합니다. SCSS에서는 로고와 오른쪽 메뉴가 absolute로 배치되어 중앙 메뉴가 이 요소들의 공간을 자동으로 확보하지 않습니다.",
+        before: '.logo {\n  position: absolute;\n  left: 0;\n}\n.menubar {\n  position: absolute;\n  right: 0;\n}', language: "SCSS",
+        hint: "reset 복구 후에도 겹친다면 로고·중앙 내비게이션·오른쪽 메뉴를 같은 flex나 grid 흐름에서 배치해 보세요. 각 요소가 차지할 폭과 간격을 확인하고 absolute가 꼭 필요한지 검토하세요. 모바일을 배운 경우에만 메뉴 축약이나 화면별 전환을 추가하세요.",
+        question: "absolute로 배치한 요소의 너비는 형제 요소의 배치 공간에 자동으로 반영될까요?",
+        checks: ["reset 복구 후 1440px와 1280px에서 로고·내비게이션·오른쪽 메뉴가 겹치는지 다시 확인하기", "배운 화면 범위에서 모든 메뉴가 읽히고 클릭되는지 확인하기"] }
+    ],
+    message: "주요 영역을 의미 있는 HTML 태그로 구분하고, 스크롤 방향에 따라 헤더를 숨기고 보여주는 동작을 연결한 점이 좋습니다. 실제 배포 화면에서도 스크롤 동작을 확인했습니다. 먼저 reset CSS의 404를 해결해 로컬과 배포의 기본 스타일을 맞춰 주세요. 그다음 로고와 아이콘 버튼의 이름을 보완해 화면 읽기 도구에서도 의미가 전달되도록 해 주세요. reset을 복구한 뒤에는 헤더 겹침이 남아 있는지 다시 확인해 보세요. 작업 중인 하단 영역은 과제 범위에 맞춰 이어서 구현하면 됩니다."
   }]
 };

@@ -1,9 +1,14 @@
 // Optional local browser QA. Uses an isolated headless Edge profile and no packages.
 import { spawn } from 'node:child_process';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
+
+const reviewContext = {window:{}};
+runInNewContext(await readFile(new URL('../public/data/reviews.js', import.meta.url), 'utf8'), reviewContext);
+const expectedReviews = reviewContext.window.REVIEW_DATA.reviews;
 
 const executable = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const profile = await mkdtemp(join(tmpdir(), 'review-notes-qa-'));
@@ -111,7 +116,7 @@ try {
   await click('.student-link[href="#review=aimos"]');
   await sleep(200);
   assert.equal(await inspect('document.querySelector(".hero-main h2").textContent'), 'AIMOS 기업 웹사이트');
-  assert.equal(await inspect('document.querySelectorAll(".student-link").length'), 2);
+  assert.equal(await inspect('document.querySelectorAll(".student-link").length'), expectedReviews.length);
   assert.equal(await inspect('document.querySelector("[data-filter=required]").disabled'), true);
   assert.match(await inspect('document.querySelector("[data-filter=optional]").textContent'), /다음 구현/);
   assert.match(await inspect('document.querySelector(".progress-caption").textContent'), /다음 구현/);
@@ -140,8 +145,32 @@ try {
     const screenshot = await send('Page.captureScreenshot', {format:'png', captureBeyondViewport:false});
     await writeFile(`.preview/aimos-${width}.png`, Buffer.from(screenshot.data,'base64'));
   }
+  for (const review of expectedReviews.filter(review => !['gik', 'aimos'].includes(review.id))) {
+    await send('Emulation.setDeviceMetricsOverride', {width:1440, height:1080, deviceScaleFactor:1, mobile:false});
+    await send('Page.navigate', {url:`http://127.0.0.1:4173/mini-project/#review=${encodeURIComponent(review.id)}`});
+    await sleep(500);
+    assert.equal(await inspect('document.querySelector(".hero-main h2").textContent'), review.title);
+    const evidencePrefix = `https://github.com/${review.repository}/blob/${review.commit}/`;
+    assert.ok(await inspect(`[...document.querySelectorAll('.source-link')].every(link => link.href.startsWith(${JSON.stringify(evidencePrefix)}))`));
+    const expectedTaskCount = review.findings.filter(f => f.kind === (review.checklistKind || 'required')).reduce((total,f) => total + f.checks.length,0);
+    assert.equal(await inspect('document.querySelectorAll("[data-task]").length'), expectedTaskCount);
+    if(expectedTaskCount) {
+      await click('[data-task]');
+      await send('Page.reload');
+      await sleep(500);
+      assert.equal(await inspect('document.querySelector("#progress-done").textContent'), '1');
+      await click('[data-task]');
+    }
+    for(const width of [1440,375,320]) {
+      await send('Emulation.setDeviceMetricsOverride', {width,height:1080,deviceScaleFactor:1,mobile:width<700});
+      await sleep(150);
+      assert.ok(await inspect('document.documentElement.scrollWidth <= window.innerWidth'), `${review.id} should not overflow at ${width}px`);
+      const screenshot = await send('Page.captureScreenshot', {format:'png',captureBeyondViewport:false});
+      await writeFile(`.preview/review-${review.id}-${width}.png`,Buffer.from(screenshot.data,'base64'));
+    }
+  }
   assert.deepEqual(errors, [], 'No unhandled browser exceptions');
-  console.log('PASS: both reviews, student navigation, setup-stage labels, source links, isolated checklist persistence, filters, search and sharing; no horizontal overflow; screenshots saved in .preview/');
+  console.log(`PASS: ${expectedReviews.length} reviews, student navigation, setup-stage labels, source links, isolated checklist persistence, filters, search and sharing; no horizontal overflow; screenshots saved in .preview/`);
 } finally {
   ws?.close();
   for (const entry of pending.values()) clearTimeout(entry.timeout);
