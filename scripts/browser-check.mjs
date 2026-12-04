@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
+import { createHash } from 'node:crypto';
 
 const reviewContext = {window:{}};
 runInNewContext(await readFile(new URL('../public/data/reviews.js', import.meta.url), 'utf8'), reviewContext);
@@ -17,6 +18,7 @@ let ws;
 let id = 0;
 const pending = new Map();
 const errors = [];
+const fixtureRoutes = new Map();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 try {
   let port;
@@ -34,6 +36,13 @@ try {
   await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
   ws.onmessage = ({data}) => {
     const message = JSON.parse(data);
+    if(message.method === 'Fetch.requestPaused') {
+      const fixture = fixtureRoutes.get(new URL(message.params.request.url).pathname);
+      const operation = fixture === undefined
+        ? send('Fetch.continueRequest',{requestId:message.params.requestId})
+        : send('Fetch.fulfillRequest',{requestId:message.params.requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'application/json'}],body:Buffer.from(JSON.stringify(fixture)).toString('base64')});
+      operation.catch(error=>errors.push(error.message));
+    }
     if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
     if (message.id) {
       const entry = pending.get(message.id);
@@ -67,7 +76,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', {width:1440, height:1080, deviceScaleFactor:1, mobile:false});
   await send('Page.navigate', {url:'http://127.0.0.1:4173/mini-project/#review=gik'});
   for (let attempt=0;attempt<80;attempt++) {
-    if (await inspect('Boolean(document.querySelector(".review-hero"))')) break;
+    if (await inspect('Boolean(document.querySelector(".review-hero")) && historyReady')) break;
     await sleep(100);
   }
   assert.equal(await inspect('document.querySelector(".hero-main h2").textContent'), 'GIK 브랜드 웹사이트');
@@ -96,7 +105,7 @@ try {
   }
   assert.ok(await inspect('!document.querySelector("#toast").hidden || document.querySelector("#copy-dialog").open'), 'Share should copy the URL or offer manual copy');
   if (await inspect('document.querySelector("#copy-dialog").open')) {
-    assert.match(await inspect('document.querySelector("#copy-value").value'), /#review=gik$/);
+    assert.match(await inspect('document.querySelector("#copy-value").value'), /#review=gik&revision=initial$/);
     await click('#copy-dialog button');
   }
   await send('Page.navigate', {url:'http://127.0.0.1:4173/mini-project/?preview=1#review=gik'});
@@ -169,8 +178,57 @@ try {
       await writeFile(`.preview/review-${review.id}-${width}.png`,Buffer.from(screenshot.data,'base64'));
     }
   }
+  // Inject a synthetic archive through browser request interception only.
+  // These fixtures never enter public/data or the repository history.
+  const revisionId='20261204t090000z';
+  const snapshot={...expectedReviews[0],revisionId,reviewedAt:'2026-12-04T09:00:00Z',previousRevision:'initial',unchanged:true,changeSummary:'브라우저 검증용 이력 · 실제 게시되지 않음',verification:'브라우저 테스트 픽스처',message:'검토 시점 선택과 체크 기록 분리 검증용 문구입니다.'};
+  const fixtureFile=`data/history/gik/${revisionId}.json`;
+  const entry={reviewId:'gik',revisionId,reviewedAt:snapshot.reviewedAt,commit:snapshot.commit,unchanged:true,requiredCount:snapshot.findings.filter(f=>f.kind==='required').length,file:fixtureFile,sha256:createHash('sha256').update(JSON.stringify(snapshot)).digest('hex')};
+  fixtureRoutes.set('/mini-project/data/history/index.json',{schemaVersion:1,entries:[entry]});
+  fixtureRoutes.set('/mini-project/'+fixtureFile,snapshot);
+  await send('Fetch.enable',{patterns:[{urlPattern:'http://127.0.0.1:4173/mini-project/data/history/*'}]});
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1080,deviceScaleFactor:1,mobile:false});
+  await send('Page.navigate',{url:'http://127.0.0.1:4173/mini-project/?history-fixture=1#review=gik'});
+  for(let attempt=0;attempt<80;attempt++){
+    if(await inspect(`document.querySelector('#review-version')?.value === '${revisionId}'`))break;
+    await sleep(100);
+  }
+  assert.equal(await inspect('document.querySelectorAll("#review-version option").length'),2);
+  assert.equal(await inspect('document.querySelector(".teacher-note h2").textContent'),'수정해보면 좋은 점');
+  assert.equal(await inspect('document.querySelector(".teacher-note>p").textContent'),snapshot.message);
+  await click('[data-task]');
+  const chooseVersion=async key=>{
+    await click('#review-version');
+    const keyCode=key==='End'?35:36;
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key,code:key,windowsVirtualKeyCode:keyCode});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:keyCode});
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+    await sleep(300);
+  };
+  await chooseVersion('End');
+  assert.equal(await inspect('document.querySelector("#review-version").value'),'initial');
+  assert.equal(await inspect('document.querySelector(".teacher-note>p").textContent'),expectedReviews[0].message);
+  assert.equal(await inspect('document.querySelector("#progress-done").textContent'),'0');
+  assert.ok(await inspect('location.hash.includes("revision=initial")'));
+  await chooseVersion('Home');
+  assert.equal(await inspect('document.querySelector("#review-version").value'),revisionId);
+  assert.equal(await inspect('document.querySelector("#progress-done").textContent'),'1');
+  await send('Page.reload');await sleep(500);
+  assert.equal(await inspect('document.querySelector("#progress-done").textContent'),'1');
+  for(const width of [1440,375,320]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:1080,deviceScaleFactor:1,mobile:width<700});await sleep(150);
+    assert.ok(await inspect('document.documentElement.scrollWidth <= window.innerWidth'),`History should not overflow at ${width}px`);
+    const screenshot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    await writeFile(`.preview/history-${width}.png`,Buffer.from(screenshot.data,'base64'));
+  }
+  fixtureRoutes.set('/mini-project/data/history/index.json',{schemaVersion:999,entries:[]});
+  await send('Page.reload');await sleep(500);
+  assert.equal(await inspect('document.querySelector("#review-version").value'),'initial');
+  assert.match(await inspect('document.querySelector(".history-error").textContent'),/최초 리뷰/);
+  await send('Fetch.disable');fixtureRoutes.clear();
   assert.deepEqual(errors, [], 'No unhandled browser exceptions');
-  console.log(`PASS: ${expectedReviews.length} reviews, student navigation, setup-stage labels, source links, isolated checklist persistence, filters, search and sharing; no horizontal overflow; screenshots saved in .preview/`);
+  console.log(`PASS: ${expectedReviews.length} reviews; history selection, latest/initial permalinks, per-version checklist persistence and invalid-index fallback; filters, search, sharing and responsive layouts; fixtures not published.`);
 } finally {
   ws?.close();
   for (const entry of pending.values()) clearTimeout(entry.timeout);

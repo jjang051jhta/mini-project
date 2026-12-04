@@ -5,6 +5,6 @@
   "description": "학생 GitHub 코드 리뷰 공유 사이트",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --test tests/site.test.mjs"
+    "test": "node --test"
   }
 }
