@@ -1,0 +1,105 @@
+{
+  "id": "aimos",
+  "student": "fortykal",
+  "repository": "fortykal/aimos",
+  "title": "AIMOS 기업 웹사이트",
+  "description": "메뉴 여백 수정과 언어 메뉴 토글 개선 확인",
+  "date": "2026-12-04",
+  "branch": "main",
+  "commit": "33af40d7d89c9605732118e46aae4828f881e68d",
+  "tags": [
+    "HTML",
+    "CSS",
+    "SCSS 준비"
+  ],
+  "scope": "헤더 · 언어 선택 · 영상 배치",
+  "verification": "이번 실행: 새 커밋의 HTML·SCSS·생성 CSS를 검토했습니다. 공개 HTML·CSS가 검토 커밋과 일치함을 확인하고 1440×900 브라우저에서 메뉴 padding 20px 적용과 언어 버튼 클릭의 hidden·화살표 전환을 확인했습니다. 키보드 탐색·영상 배치·재생은 재검증하지 않았습니다.",
+  "scopeNote": "공개 코드와 검토 커밋의 일치를 확인한 범위에서 여백과 언어 메뉴 클릭만 실행했습니다. 접근성 상태는 HTML과 클릭 후 속성으로 확인했습니다. 과제 명세 없이 빈 링크나 반응형 미구현을 감점하지 않습니다.",
+  "summary": "메뉴 여백의 단위를 고치고 언어 메뉴를 실제로 열고 닫도록 구현했어요. 로고 이름과 메뉴 열림 상태를 보조 도구에도 전달해 봅시다.",
+  "strengths": [
+    {
+      "title": "유효한 메뉴 여백으로 수정",
+      "text": "padding: 20px 0으로 수정하고 생성 CSS에도 반영했습니다. 공개 화면의 계산된 위쪽 padding도 20px로 확인했습니다.",
+      "path": "scss/layout.scss",
+      "line": 29
+    },
+    {
+      "title": "언어 메뉴와 화살표 상태 연결",
+      "text": "네이티브 버튼과 hidden 속성으로 메뉴를 전환합니다. 실제 클릭에서 메뉴가 열리고 화살표 문자가 keyboard_arrow_up으로 바뀌었습니다.",
+      "path": "html/index.html",
+      "line": 69
+    },
+    {
+      "title": "언어 표시와 유틸리티 영역 구성",
+      "text": "버튼에 KOR 문구를 넣고 언어 목록·Portal 영역의 스타일을 추가했습니다.",
+      "path": "html/index.html",
+      "line": 43
+    }
+  ],
+  "findings": [
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 링크에 브랜드 이름 전달하기",
+      "summary": "로고의 빈 alt를 의미 있는 이름으로 바꿔 보세요.",
+      "path": "html/index.html",
+      "line": 30,
+      "problem": "로고 이미지의 alt가 비어 있고 링크 안에 다른 텍스트가 없습니다. 사이트 제목과 로고 링크의 이름을 코드에서 보완해야 합니다.",
+      "before": "<a href=\"\"><img src=\"../images/common/logo_white.svg\" alt=\"\" /></a>",
+      "hint": "로고 이미지에 AIMOS처럼 브랜드를 나타내는 alt를 작성하세요.",
+      "question": "장식 이미지와 사이트 로고의 대체 텍스트는 어떻게 달라야 할까요?",
+      "checks": [
+        "로고 이미지의 alt 작성하기",
+        "접근성 트리에서 로고 링크 이름 확인하기"
+      ]
+    },
+    {
+      "id": "language-state",
+      "kind": "required",
+      "category": "HTML · JavaScript 접근성",
+      "title": "언어 메뉴의 열림 상태도 함께 전달하기",
+      "summary": "화살표와 함께 aria-expanded를 갱신해 보세요.",
+      "path": "html/index.html",
+      "line": 44,
+      "problem": "KOR 문구와 네이티브 버튼을 추가한 점은 개선됐습니다. 하지만 클릭으로 메뉴가 열린 뒤에도 aria-expanded는 없으며, 아이콘 문자도 접근성 이름에서 제외되지 않았습니다.",
+      "before": "<button type=\"button\" class=\"btn-language\">",
+      "hint": "처음에는 aria-expanded=false를 지정하고 hidden 전환과 함께 갱신하세요. 메뉴 id와 aria-controls를 연결하고 장식 화살표에는 aria-hidden=true를 지정해 보세요.",
+      "question": "화살표 모양이 바뀌는 것과 메뉴 열림 상태를 전달하는 것은 어떻게 다를까요?",
+      "checks": [
+        "열기·닫기 모두에서 aria-expanded와 hidden이 일치하는지 확인하기",
+        "버튼 이름에 장식 아이콘 문자가 포함되지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 69,
+          "label": "클릭 상태 전환"
+        }
+      ]
+    },
+    {
+      "id": "video-layout",
+      "kind": "optional",
+      "category": "영상 배치",
+      "title": "영상 영역의 표시 크기를 정해 보기",
+      "summary": "화면 구성 과제라면 영상 자체의 크기 규칙도 확인하세요.",
+      "path": "html/index.html",
+      "line": 62,
+      "problem": "최신 레이아웃 CSS에도 main-visual이나 video의 표시 크기 규칙이 없습니다. 이번 브라우저 확인은 언어 메뉴와 여백으로 제한했으며 영상의 크기·재생·잘림은 검증하지 않았습니다.",
+      "before": "<video src=\"../images/main/0112_AIMOS_notext.mp4\" autoplay muted loop></video>",
+      "hint": "영상 배치가 과제 범위라면 컨테이너 높이와 video의 너비·높이를 정하고 object-fit 사용 여부를 검토하세요. 모바일 재생이 범위에 들어간다면 playsinline도 확인해 보세요.",
+      "question": "영상 재생 속성과 영상의 화면 배치는 각각 무엇으로 제어할까요?",
+      "checks": [
+        "영상 배치가 현재 과제 범위인지 확인하기",
+        "직접 실행해 원래 영상 비율과 화면 잘림이 의도에 맞는지 확인하기"
+      ]
+    }
+  ],
+  "message": "padding 수정과 언어 메뉴 토글이 공개 화면에도 적용됐습니다. 로고에는 AIMOS라는 대체 텍스트를 넣고, 언어 메뉴를 열고 닫을 때 aria-expanded도 함께 바꿔 보세요. 장식 화살표의 문자 이름을 숨기고 영상 배치가 과제 범위라면 실제 크기와 잘림을 직접 확인하면 좋겠습니다.",
+  "changeSummary": "잘못된 padding 단위를 수정했고 언어 메뉴 클릭 토글과 화살표 전환이 추가됐습니다. 이전의 아이콘만 있는 언어 버튼은 KOR 문구가 있는 버튼으로 개선됐습니다. 로고 이름과 메뉴 상태 전달은 남아 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261204t075513z",
+  "reviewedAt": "2026-12-04T07:55:13.703Z",
+  "previousRevision": "20261204t065542z"
+}

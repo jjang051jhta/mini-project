@@ -1,0 +1,66 @@
+{
+  "id": "orlic",
+  "student": "zo2kim",
+  "repository": "zo2kim/orlic",
+  "title": "ORLIC 브랜드 웹사이트",
+  "description": "리다이렉트·CSS 반영·문서 구조 개선 확인",
+  "date": "2026-12-04",
+  "branch": "main",
+  "commit": "0fc5f2027d1dfb71b242bc5578043211db0211a4",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "GitHub Pages"
+  ],
+  "scope": "헤더 개선 · 문서 구조 · 다음 본문 구현",
+  "verification": "이번 실행: 실제 기본 브랜치와 최신 커밋을 정상 조회해 직전 검토 커밋과 동일함을 확인했습니다. 코드 파일·브라우저·HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "이번 확인은 기본 브랜치와 커밋 변경 여부입니다. 변경이 없어 직전 제안을 재사용합니다. 이전 코드·브라우저 관찰은 이전 검토 시점의 근거이며 이번에 재실행한 결과가 아닙니다.",
+  "summary": "이전의 세 가지 핵심 문제를 코드에서 보완했어요. 좋아진 헤더 구조를 유지하면서 현재 배우는 범위에 맞춰 본문을 작은 단위로 완성해 봅시다.",
+  "strengths": [
+    {
+      "title": "리다이렉트 문법 수정",
+      "text": "content 안에 시간과 url을 함께 넣도록 바꿨습니다. 이전의 별도 url 속성 오류는 코드에서 해결됐습니다.",
+      "path": "index.html",
+      "line": 6
+    },
+    {
+      "title": "실제 CSS에 레이아웃 반영",
+      "text": "초기화·헤더·드롭다운 규칙이 css/layout.css에 반영됐습니다. logo alt와 주요 메뉴·아이콘의 이름도 추가했습니다.",
+      "path": "html/index.html",
+      "line": 21
+    },
+    {
+      "title": "본문 구조와 포커스 조건 개선",
+      "text": "header 뒤에 main을 형제로 두고 section 태그 구조를 정리했습니다. SCSS와 CSS에 focus-within으로 메뉴를 여는 규칙도 있습니다.",
+      "path": "html/index.html",
+      "line": 64
+    }
+  ],
+  "findings": [
+    {
+      "id": "first-product",
+      "kind": "optional",
+      "category": "본문 구현 제안",
+      "title": "과제 범위에 맞춰 첫 상품 카드부터 구현하기",
+      "summary": "이전 문제 수정 후에는 작은 본문 단위로 이어가 보세요.",
+      "path": "html/index.html",
+      "line": 67,
+      "problem": "Just Arrived 제목과 product-list 컨테이너는 준비됐으며 목록은 비어 있습니다. 빈 상태 자체를 오류로 평가하지 않았습니다. 상품 목록 구현이 다음 과제라면 한 항목부터 구조와 스타일을 연결해 볼 수 있습니다.",
+      "before": "<ul class=\"product-list\"></ul>",
+      "hint": "실제 과제 자료의 상품 한 개로 이미지·상품명 등 필요한 내용만 먼저 구성하세요. 아직 배우지 않은 API나 슬라이더 동작을 추가할 필요는 없습니다. 현재 작성한 나머지 빈 영역도 과제 순서에 따라 진행하세요.",
+      "question": "첫 상품 한 개로 구조를 검증한 뒤 목록을 늘리면 어떤 점을 확인하기 쉬울까요?",
+      "checks": [
+        "상품 카드 구현이 현재 과제 범위인지 확인하기",
+        "첫 항목의 내용·이미지·스타일을 실행해 확인한 뒤 반복 구조로 확장하기"
+      ]
+    }
+  ],
+  "message": "리다이렉트 문법과 CSS 출력, main의 위치를 보완한 점이 좋습니다. 기존 세 문제는 코드에서 해결된 것으로 확인했습니다. 새로 넣은 메뉴의 포커스 동작은 직접 실행해 확인하고, 본문 구현이 다음 과제라면 상품 카드 한 개부터 완성해 보세요.",
+  "changeSummary": "직전 검토와 커밋 변경 없음. 기존 제안을 보존하고 이번 확인 시각을 추가했습니다. 정상 조회로 같은 커밋을 확인했습니다.",
+  "optionalLabel": "다음 구현",
+  "checklistKind": "optional",
+  "revisionId": "20261204t075513z",
+  "reviewedAt": "2026-12-04T07:55:13.703Z",
+  "previousRevision": "20261204t065542z",
+  "unchanged": true
+}
