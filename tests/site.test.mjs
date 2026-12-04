@@ -32,7 +32,8 @@ test('published reviews have unique share IDs and commit-pinned source evidence'
     const evidence = [...review.strengths, ...review.findings, ...review.findings.flatMap((f) => f.related || [])];
     for (const item of evidence) {
       assert.ok(item.path && !item.path.startsWith('/') && !item.path.includes('..'));
-      assert.ok(Number.isInteger(item.line) && item.line > 0);
+      if (item.fileOnly === true) assert.equal(item.line, undefined);
+      else assert.ok(Number.isInteger(item.line) && item.line > 0);
     }
   }
 });

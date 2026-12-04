@@ -19,8 +19,8 @@ const icon = (name) => {
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.code}</svg>`;
 };
-const sourceURL = (review, path, line) => `https://github.com/${review.repository}/blob/${review.commit}/${path.split("/").map(encodeURIComponent).join("/")}#L${line}`;
-const sourceLink = (review, item, label) => `<a class="source-link" href="${escapeHTML(sourceURL(review, item.path, item.line))}" target="_blank" rel="noopener noreferrer">${icon("code")}${escapeHTML(label || `${item.path}:${item.line}`)}</a>`;
+const sourceURL = (review, path, line) => `https://github.com/${review.repository}/blob/${review.commit}/${path.split("/").map(encodeURIComponent).join("/")}${line ? `#L${line}` : ""}`;
+const sourceLink = (review, item, label) => `<a class="source-link" href="${escapeHTML(sourceURL(review, item.path, item.fileOnly ? null : item.line))}" target="_blank" rel="noopener noreferrer">${icon("code")}${escapeHTML(label || (item.fileOnly ? item.path : `${item.path}:${item.line}`))}</a>`;
 const progressKey = (review) => `review-notes:${review.repository}:${review.commit}`;
 const taskKey = (finding, index) => `${finding.id}:${index}`;
 const optionalLabel = (review) => review.optionalLabel || "확장 학습";
