@@ -199,5 +199,47 @@ window.REVIEW_DATA = {
         checks: ["반응형 과제라면 375px·768px에서 문구가 읽히고 가로 스크롤이 생기지 않는지 확인하기", "넓은 화면에서도 기존 메인 비주얼의 글자 크기와 배치 의도가 유지되는지 확인하기"] }
     ],
     message: "초기화와 레이아웃 CSS를 순서대로 연결하고, 배경·문구·중앙 이미지를 층으로 나눈 점이 좋습니다. 검토 커밋의 로컬 화면에서 CSS와 이미지가 정상 적용되는 것도 확인했습니다. 우선 로고 이미지의 alt를 보완해 사이트 제목과 링크의 이름이 전달되도록 해 주세요. 다음으로 사이트를 게시할 때는 비어 있는 루트 문서와 실제 페이지를 연결해 주세요. 반응형을 배웠다면 큰 글자와 고정 여백을 작은 화면에 맞춰 조정해 보면 좋겠습니다."
+  }, {
+    id: "ravelin", student: "KimDaeHo-CD", repository: "KimDaeHo-CD/RAVELIN", title: "RAVELIN 브랜드 웹사이트",
+    description: "헤더 드롭다운과 계정 메뉴 인터랙션 리뷰",
+    date: "2026-12-04", branch: "main", commit: "d9293412ab2781418e36c78c942251fbcb7be778",
+    tags: ["HTML", "SCSS", "JavaScript"],
+    scope: "헤더 · 하위 메뉴 · 계정 메뉴", verification: "코드 · 배포 화면 · 키보드 · 접근성 트리 확인",
+    scopeNote: "공개 페이지의 HTML·CSS·JavaScript가 검토 커밋과 일치하는지 확인한 뒤 마우스와 키보드 동작을 살펴봤습니다. 과제 명세가 없어 점수를 매기지 않았습니다. 비어 있는 main-visual이나 미연결 상세 페이지, 실제 로그인 기능의 구현 여부는 완성도 감점으로 다루지 않았습니다. 시작 문서의 CSS 경로는 본문 화면이 정상 로드되는 점을 고려해 추가 정리 항목으로 구분했습니다.",
+    summary: "호버 메뉴와 클릭으로 여닫는 계정 메뉴를 연결한 점이 좋아요. 이제 키보드 사용자도 하위 메뉴를 탐색하고, 현재 메뉴 상태를 이해할 수 있도록 보완해 봅시다.",
+    strengths: [
+      { title: "계정 메뉴의 열기·닫기 동작 연결", text: "클릭하면 is-open을 토글하고 메뉴 바깥 클릭은 contains로 구분해 닫습니다. 배포 화면에서도 열릴 때 display: flex, 바깥 클릭 후 display: none으로 바뀌는 것을 확인했습니다.", path: "js/main.js", line: 6 },
+      { title: "상태 클래스와 CSS 표시 규칙 연결", text: "기본 상태의 login-menu를 숨기고 util-menu.is-open일 때 표시하도록 규칙을 분리했습니다. JavaScript와 스타일이 같은 상태 이름을 사용하고 있습니다.", path: "scss/layoout.scss", line: 158 },
+      { title: "시작 주소에서 본문 문서로 이동", text: "루트의 refresh 설정으로 실제 헤더가 있는 html 문서에 도달합니다. 배포 사이트의 /RAVELIN/에서 /RAVELIN/html/로 이동하고 본문 CSS와 JavaScript가 정상 로드되는 것을 확인했습니다.", path: "index.html", line: 29 }
+    ],
+    findings: [
+      { id: "keyboard-submenus", kind: "required", category: "CSS · 키보드 접근성", title: "키보드 포커스로도 하위 메뉴 열기",
+        summary: "호버로는 열리지만 Tab 이동에서는 하위 링크를 건너뛰어요.", path: "scss/layoout.scss", line: 131,
+        related: [{path: "html/index.html", line: 38, label: "주 메뉴와 하위 메뉴의 인접 구조"}],
+        problem: "하위 메뉴의 표시 조건이 .dep01:hover + .sub와 .sub:hover뿐입니다. 실제 배포 페이지에서 Tab을 누르면 ABOUT US, OUR COLLECTION, Menu For Customer로 포커스가 이동하지만 세 하위 메뉴는 계속 visibility: hidden 상태입니다. 따라서 Brand Story 같은 하위 링크는 Tab 탐색에서 건너뛰어져 키보드만으로 접근할 수 없습니다.",
+        before: '.dep01:hover + .sub,\n.sub:hover {\n  visibility: visible;\n  opacity: 1;\n  transform: translateY(0);\n}',
+        after: '/* 기존 hover 규칙과 함께 추가 */\n.dep01:focus-visible + .sub,\n.sub:focus-within {\n  visibility: visible;\n  opacity: 1;\n  transform: translateY(0);\n}', language: "SCSS",
+        hint: "주 메뉴에 키보드 포커스가 왔을 때 열리고, 하위 링크로 포커스가 이동한 동안에도 열린 상태를 유지하게 해 보세요. 주 메뉴의 focus 조건만 추가하면 하위 링크로 이동할 때 다시 닫힐 수 있으므로 하위 메뉴의 focus-within도 함께 확인하세요.",
+        question: "hover 상태와 focus 상태는 어떤 사용자 입력에서 각각 만들어질까요? 하위 링크로 포커스를 옮겼을 때도 메뉴가 열려 있어야 하는 이유는 무엇일까요?",
+        checks: ["마우스를 메뉴 밖에 둔 채 Tab으로 ABOUT US에 접근하면 하위 메뉴가 열리는지 확인하기", "이어서 Tab을 눌러 Brand Story 등 하위 링크를 차례로 탐색할 수 있는지 확인하기"] },
+      { id: "names-and-state", kind: "required", category: "HTML · JavaScript 접근성", title: "로고·계정 버튼의 이름과 열림 상태 전달하기",
+        summary: "아이콘 모양뿐 아니라 이름과 현재 상태도 전달해 주세요.", path: "html/index.html", line: 32,
+        related: [{path: "html/index.html", line: 78, label: "계정 아이콘 버튼"}, {path: "js/main.js", line: 6, label: "메뉴 상태가 바뀌는 이벤트"}],
+        problem: "로고의 alt가 비어 있어 접근성 트리에서 h1의 이름이 빈 문자열입니다. 계정 버튼은 아이콘 문자 account_circle만 이름으로 전달됩니다. 버튼 클릭으로 메뉴는 열리지만 aria-expanded는 없는 상태이므로, 버튼의 역할과 메뉴가 열렸는지를 보조 도구가 충분히 알기 어렵습니다.",
+        before: '<a href=""><img src="../images/common/logo.png" alt="" /></a>\n<button class="btn-account">\n  <span class="material-symbols-outlined"> account_circle </span>\n</button>', language: "HTML · JavaScript",
+        hint: "로고에는 래블린처럼 의미 있는 alt를 넣고, 계정 버튼에는 계정 메뉴처럼 구체적인 이름을 주세요. 장식 아이콘의 문자 이름은 aria-hidden으로 숨길 수 있습니다. 버튼에 aria-expanded와 연결 대상의 aria-controls를 지정하고, 클릭으로 열 때와 바깥 클릭으로 닫을 때 모두 실제 상태와 함께 갱신해 보세요. aria-controls 값과 메뉴의 id도 일치해야 합니다.",
+        question: "CSS에서 보이는 상태와 보조 도구에 전달되는 상태를 함께 갱신하지 않으면 어떤 혼란이 생길까요?",
+        checks: ["접근성 트리에서 로고 제목과 계정 버튼의 이름이 의미 있는 문구로 표시되는지 확인하기", "계정 메뉴를 열면 aria-expanded가 true, 바깥을 클릭해 닫으면 false로 바뀌는지 확인하기"] },
+      { id: "root-css-paths", kind: "optional", category: "상대 경로 정리", title: "리다이렉트 시작 문서의 CSS 경로 정리하기",
+        summary: "루트 문서와 html 폴더 안 문서는 상대 경로의 기준이 달라요.", path: "index.html", line: 25,
+        related: [{path: "html/index.html", line: 26, label: "본문 문서에서는 유효한 상위 폴더 경로"}],
+        problem: "루트 index.html에서도 ../css/reset.css와 ../css/layoout.css를 사용합니다. /RAVELIN/을 기준으로 해석하면 저장소 바깥인 /css/reset.css와 /css/layoout.css를 가리키며, 해당 공개 주소는 모두 404로 확인됐습니다. 본문 html/index.html의 같은 상대 경로는 올바르게 동작하므로 본문 화면의 CSS 오류와는 구분해야 합니다.",
+        before: '<link rel="stylesheet" href="../css/reset.css" />\n<link rel="stylesheet" href="../css/layoout.css" />',
+        after: '<!-- 루트 index.html에서 CSS를 유지할 경우 -->\n<link rel="stylesheet" href="./css/reset.css" />\n<link rel="stylesheet" href="./css/layoout.css" />', language: "HTML",
+        hint: "이동만 담당하는 시작 문서라면 필요 없는 스타일 연결을 정리할 수 있습니다. 스타일을 유지하려면 루트 문서의 경로만 ./css로 바꾸세요. html/index.html은 폴더 위치가 다르므로 기존 ../css 경로를 그대로 유지해야 합니다.",
+        question: "같은 ../css 경로라도 루트 index.html과 html/index.html에서 서로 다른 주소가 되는 이유는 무엇일까요?",
+        checks: ["루트 문서에 남겨 둔 CSS 주소가 /RAVELIN/css/ 아래를 가리키는지 확인하기", "수정 후 시작 주소에서 본문으로 정상 이동하고 본문 CSS도 그대로 적용되는지 확인하기"] }
+    ],
+    message: "계정 버튼을 누르면 메뉴가 열리고 바깥을 클릭하면 닫히는 동작을 잘 연결했습니다. 배포 페이지의 시작 주소에서 본문으로 이동하는 것도 확인했습니다. 다음에는 Tab으로 주 메뉴에 접근했을 때 하위 메뉴가 열리고 하위 링크까지 탐색할 수 있도록 보완해 주세요. 로고와 계정 버튼에는 의미 있는 이름을 주고, 계정 메뉴의 열림 상태도 함께 전달해 주세요. 여유가 되면 루트의 리다이렉트 문서에서 불필요한 CSS 연결이나 잘못된 상대 경로를 정리해 보세요."
   }]
 };
