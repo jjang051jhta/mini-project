@@ -20,6 +20,8 @@ npm start
 
 학생별 링크는 게시 사이트에서 **리뷰 링크 복사**로 받습니다. 예: `https://jjang051jhta.github.io/mini-project/#review=gik`.
 
+각 리뷰 상단의 **사이트 보기**는 학생 저장소의 GitHub Pages 주소(`https://<계정>.github.io/<저장소>/`)를 새 탭으로 엽니다. 저장소 이름의 대소문자를 유지하며, 최초 리뷰와 누적 리뷰 모두 같은 학생 사이트로 연결됩니다. Pages를 아직 활성화하지 않은 학생의 주소는 게시 준비 전까지 열리지 않을 수 있습니다.
+
 ## 학생 리뷰 추가
 
 `public/data/reviews.js`의 `reviews` 배열에 리뷰 객체를 추가합니다. 현재 GIK 리뷰를 복사하고 해당 학생에게 맞게 작성하세요.
