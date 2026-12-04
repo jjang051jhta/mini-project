@@ -118,5 +118,45 @@ window.REVIEW_DATA = {
         checks: ["reset 복구 후 1440px와 1280px에서 로고·내비게이션·오른쪽 메뉴가 겹치는지 다시 확인하기", "배운 화면 범위에서 모든 메뉴가 읽히고 클릭되는지 확인하기"] }
     ],
     message: "주요 영역을 의미 있는 HTML 태그로 구분하고, 스크롤 방향에 따라 헤더를 숨기고 보여주는 동작을 연결한 점이 좋습니다. 실제 배포 화면에서도 스크롤 동작을 확인했습니다. 먼저 reset CSS의 404를 해결해 로컬과 배포의 기본 스타일을 맞춰 주세요. 그다음 로고와 아이콘 버튼의 이름을 보완해 화면 읽기 도구에서도 의미가 전달되도록 해 주세요. reset을 복구한 뒤에는 헤더 겹침이 남아 있는지 다시 확인해 보세요. 작업 중인 하단 영역은 과제 범위에 맞춰 이어서 구현하면 됩니다."
+  }, {
+    id: "orlic", student: "zo2kim", repository: "zo2kim/orlic", title: "ORLIC 브랜드 웹사이트",
+    description: "헤더 구성, 시작 페이지 이동과 SCSS 적용 흐름 리뷰",
+    date: "2026-12-04", branch: "main", commit: "61de87928c8c9d565e417cbf3f7c4be9ab602433",
+    tags: ["HTML", "SCSS", "GitHub Pages"],
+    scope: "헤더 · 리다이렉트 · 스타일 연결", verification: "코드 · 배포 이동 · 적용 CSS · DOM 확인",
+    scopeNote: "현재 헤더를 구성하는 단계로 보이며, 과제 명세와 학습 범위가 없어 점수를 매기지 않았습니다. 비어 있는 본문이나 미연결 메뉴 자체를 완성도 감점으로 다루지 않았습니다. 아래 항목은 실제 시작 페이지의 반복 새로고침, 작성한 SCSS와 적용 CSS의 차이, 잘못된 HTML 중첩에 관한 수정입니다. 원본 디자인과 비교한 평가는 하지 않았습니다.",
+    summary: "메뉴와 기본 스타일의 뼈대가 준비되어 있어요. 이제 시작 주소에서 본문까지 이동하고, 작성한 SCSS가 실제 화면에 적용되는 흐름을 먼저 완성해 봅시다.",
+    strengths: [
+      { title: "로고와 메뉴를 구분한 헤더 구성", text: "ORLIC 텍스트가 있는 h1과 nav 안의 메뉴 목록, 별도의 util 영역으로 헤더의 역할을 나누었습니다.", path: "html/index.html", line: 18 },
+      { title: "사이트 소개와 공유 메타 정보 준비", text: "페이지 제목과 브랜드 소개, 사이트 주소와 공유 이미지의 절대 주소를 설정해 사이트의 기본 정보를 마련했습니다.", path: "html/index.html", line: 6 },
+      { title: "SCSS 원본에 기본 레이아웃 의도 표현", text: "SCSS에 여백·목록·링크 초기화와 헤더의 flex 배치를 작성했습니다. 원본에는 의도가 드러나 있으므로, 다음에는 컴파일 결과까지 연결하면 됩니다.", path: "scss/layout.scss", line: 1 }
+    ],
+    findings: [
+      { id: "redirect-syntax", kind: "required", category: "HTML · 페이지 이동", title: "시작 페이지의 리다이렉트 문법 고치기",
+        summary: "이동할 주소를 content 안에 함께 작성해야 해요.", path: "index.html", line: 6,
+        problem: "이동 주소가 content 밖의 별도 url 속성으로 작성되어 있습니다. 브라우저가 읽는 refresh 내용은 0뿐이어서 현재 페이지를 즉시 다시 불러옵니다. 실제 배포 시작 주소에서도 html/index.html로 이동하지 않고 같은 /orlic/ 주소가 반복해서 로드되는 것을 확인했습니다. 시작 문서의 body가 비어 있어 학생이 만든 헤더까지 도달하지 못합니다.",
+        before: '<meta http-equiv="refresh" content="0", url="html" />',
+        after: '<meta http-equiv="refresh" content="0; url=html/index.html" />', language: "HTML",
+        hint: "대기 시간과 이동 주소를 하나의 content 값 안에 세미콜론으로 구분해 넣으세요. 본문 파일까지 상대 경로로 명확히 적은 뒤, 본문 주소를 직접 여는 대신 사이트의 시작 주소로 접속해 확인해 보세요.",
+        question: "HTML 속성으로 따로 적은 url과 refresh의 content 안에 적은 url은 브라우저에서 어떻게 다르게 해석될까요?",
+        checks: ["/orlic/ 시작 주소에서 html/index.html로 정상 이동하는지 확인하기", "Network에서 같은 시작 문서가 계속 반복 요청되지 않고 헤더가 표시되는지 확인하기"] },
+      { id: "scss-output", kind: "required", category: "SCSS · CSS 연결", title: "SCSS 컴파일 결과를 실제 CSS에 반영하기",
+        summary: "SCSS에는 flex가 있지만 브라우저가 읽은 CSS에는 없어요.", path: "scss/layout.scss", line: 25,
+        related: [{path: "html/index.html", line: 15, label: "실제로 연결된 CSS 파일"}, {path: "css/layout.css", line: 1, label: "현재 배포한 CSS 내용"}],
+        problem: "layout.scss에는 초기화 규칙과 .header의 display: flex 등이 있지만, HTML이 연결한 css/layout.css에는 body의 min-height: 100vh 규칙만 있습니다. 실제 배포에서 CSS 요청은 200이지만 적용 규칙은 이 한 개뿐입니다. 헤더의 계산된 display는 block이고 목록 점과 링크 밑줄도 남아 있어, SCSS에서 의도한 배치가 반영되지 않았습니다.",
+        before: '.header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}', language: "SCSS",
+        hint: "사용 중인 SCSS 컴파일러를 실행하고 출력 경로를 확인하세요. 결과가 HTML에서 연결한 css/layout.css에 저장되어야 합니다. 원본 SCSS뿐 아니라 생성된 CSS도 저장소에 함께 반영한 뒤 배포하세요. CSS 요청이 200인지만 보지 말고, 응답 안에 .header 규칙이 있는지도 확인해 보세요.",
+        question: "SCSS 원본을 저장하는 것만으로 브라우저의 스타일이 바뀔까요? 브라우저가 실제로 읽는 파일은 무엇인가요?",
+        checks: ["생성된 css/layout.css에 초기화와 .header의 flex 규칙이 들어 있는지 확인하기", "배포 후 개발자 도구에서 헤더의 display가 flex이고 작성한 규칙이 적용되는지 확인하기"] },
+      { id: "main-structure", kind: "required", category: "HTML 문서 구조", title: "본문을 헤더 밖으로 옮기고 태그 짝 맞추기",
+        summary: "main은 페이지 헤더의 형제로 두고 불필요한 닫는 태그를 정리해 주세요.", path: "html/index.html", line: 37,
+        problem: "main이 header 안에 중첩되어 있고, main 안에는 여는 태그가 없는 </section>이 있습니다. 실제 DOM에서도 main의 부모가 HEADER로 확인됩니다. 페이지의 주 콘텐츠를 나타내는 main은 header 안에 넣지 않고 독립적인 본문 영역으로 배치해야 합니다. 짝이 없는 닫는 태그는 브라우저의 오류 복구에 의존하는 잘못된 마크업입니다.",
+        before: '<main class="container">\n    </section>\n</main>\n</header>',
+        after: '</header>\n<main class="container">\n  <!-- 과제 범위에 맞는 본문 영역 -->\n</main>', language: "HTML",
+        hint: "util 영역 뒤에서 header를 먼저 닫고, 그다음 main을 시작해 보세요. 잘못 남은 </section>은 제거하고, section이 필요한 경우에만 여는 태그와 닫는 태그를 함께 작성하세요. 들여쓰기를 정리하고 Elements에서 실제 부모·자식 관계도 확인해 보세요.",
+        question: "상단 로고·공통 메뉴와 페이지마다 달라지는 주 콘텐츠는 문서 구조에서 어떻게 구분하는 것이 좋을까요?",
+        checks: ["Elements에서 header와 main이 body 아래의 형제 요소인지 확인하기", "HTML 검사 도구나 편집기에서 짝이 없는 section 닫는 태그 오류가 사라졌는지 확인하기"] }
+    ],
+    message: "로고·메뉴·유틸 영역을 나누고 SCSS에 기본 배치 의도를 작성한 점이 좋습니다. 우선 시작 페이지의 refresh 문법을 수정해 실제 본문으로 이동되도록 해 주세요. 이어서 SCSS를 컴파일한 결과가 HTML에서 연결한 CSS에 들어 있는지 확인해 주세요. 마지막으로 main을 header 밖으로 옮기고 짝이 없는 section 닫는 태그를 정리해 주세요. 수정 후에는 시작 주소부터 접속해 이동과 스타일 적용, 문서 구조를 차례로 확인하면 됩니다."
   }]
 };
