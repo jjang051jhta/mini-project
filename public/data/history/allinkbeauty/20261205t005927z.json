@@ -1,0 +1,103 @@
+{
+  "id": "allinkbeauty",
+  "student": "ha-yoong",
+  "repository": "ha-yoong/allinkbeauty",
+  "title": "Allin K Beauty 브랜드 웹사이트",
+  "description": "OEM·ODM·OBM 소개와 새 프로세스 슬라이드 코드 리뷰",
+  "date": "2026-12-05",
+  "branch": "master",
+  "commit": "6443f9e8f8f117b409559c335331fbd5577a380b",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "CSS"
+  ],
+  "scope": "서비스 소개 · 프로세스 슬라이드 · 시작 문서",
+  "verification": "이번 실행: 저장소 메타데이터에서 실제 기본 브랜치를 확인하고 최신 브랜치 커밋을 정상 조회했습니다. 직전 검토 커밋과 동일합니다. 코드 파일·브라우저·HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "이번 검증 범위는 기본 브랜치와 커밋 변경 여부입니다. 변경이 없어 직전 리뷰의 제안을 보존합니다. 이전 코드·HTTP·브라우저 관찰은 해당 검토 시점의 근거이며 이번에 재실행한 결과가 아닙니다.",
+  "summary": "서비스 모델 소개와 프로세스 슬라이드를 추가했어요. 새 스타일의 단위와 로고 이름, 게시 시작 문서를 먼저 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "서비스 모델별 내용 구분",
+      "text": "OEM·ODM·OBM의 설명과 태그를 별도 항목으로 나눴습니다.",
+      "path": "html/index.html",
+      "line": 47
+    },
+    {
+      "title": "슬라이드 구조와 초기화 연결",
+      "text": "swiper-wrapper와 swiper-slide를 추가하고 문서 하단에서 new Swiper를 호출합니다. 실제 슬라이드 이동은 이번에 실행하지 않았습니다.",
+      "path": "html/index.html",
+      "line": 206
+    }
+  ],
+  "findings": [
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 이미지에 브랜드 이름 전달하기",
+      "summary": "로고만 들어 있는 제목과 링크의 이름이 비어 있어요.",
+      "path": "html/index.html",
+      "line": 23,
+      "problem": "최신 HTML에서도 로고 이미지의 alt가 비어 있고 링크 안에 별도 텍스트가 없습니다. 사이트 제목과 링크 이름 보완이 남아 있습니다.",
+      "before": "<h1 class=\"logo\">\n  <a href=\"\"><img src=\"../images/main/logo.svg\" alt=\"\" /></a>\n</h1>",
+      "after": "<h1 class=\"logo\">\n  <a href=\"\"><img src=\"../images/main/logo.svg\" alt=\"Allin K Beauty\" /></a>\n</h1>",
+      "language": "HTML",
+      "hint": "로고에는 브랜드를 설명하는 대체 텍스트를 넣으세요. 이 경우 이미지의 alt가 h1과 링크의 이름으로도 전달됩니다. 배경처럼 장식 목적의 이미지는 빈 alt를 유지할 수 있으므로 모든 이미지에 같은 설명을 넣을 필요는 없습니다.",
+      "question": "로고 이미지와 장식용 배경 이미지의 대체 텍스트는 어떤 기준으로 다르게 작성할까요?",
+      "checks": [
+        "접근성 트리에서 h1의 이름이 Allin K Beauty로 표시되는지 확인하기",
+        "로고 링크에도 의미 있는 이름이 전달되는지 확인하기"
+      ]
+    },
+    {
+      "id": "start-document",
+      "kind": "optional",
+      "category": "사이트 공유 준비",
+      "title": "게시 전에 시작 문서와 실제 페이지 연결하기",
+      "summary": "프로젝트 루트를 열면 현재는 빈 문서가 나와요.",
+      "path": "index.html",
+      "fileOnly": true,
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 1,
+          "label": "실제 화면이 작성된 문서"
+        }
+      ],
+      "problem": "검토 커밋의 루트 index.html은 0바이트이며 실제 화면은 html/index.html에 있습니다. 이번에는 파일 내용만 확인했고 루트 화면과 Pages 활성화 상태는 재검증하지 않았습니다. 사이트 시작 주소를 공유할 때 실제 문서와 연결해 주세요.",
+      "before": "index.html — 0 bytes",
+      "language": "파일 상태",
+      "after": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url=html/index.html\">\n  <title>Allin K Beauty</title>\n</head>\n<body><a href=\"html/index.html\">Open website</a></body>\n</html>",
+      "hint": "게시할 때 루트 index.html에서 html/index.html로 이동시키거나, 실제 문서를 루트로 옮기는 방식을 선택하세요. 문서를 옮긴다면 CSS·이미지의 상대 경로도 함께 바꿔야 합니다. 공유 전에는 본문 파일을 직접 열지 말고 사이트 시작 주소부터 접속해 확인하세요.",
+      "question": "프로젝트의 기본 주소로 접속할 때 서버가 어떤 index.html을 찾는지 설명할 수 있나요?",
+      "checks": [
+        "게시 준비 시 사이트 시작 주소에서 실제 헤더와 메인 비주얼까지 도달하는지 확인하기",
+        "이동 후 CSS·로고·배경 이미지가 정상 로드되는지 확인하기"
+      ]
+    },
+    {
+      "id": "padding-unit",
+      "kind": "required",
+      "category": "CSS 값",
+      "title": "새 여백 값에 길이 단위 넣기",
+      "summary": "새 여백 값에 길이 단위 넣기",
+      "path": "scss/layout.scss",
+      "line": 205,
+      "problem": "새 section02 strong 규칙의 padding-top:260은 0이 아닌 단위 없는 길이여서 유효하지 않습니다. 생성 CSS에도 같은 선언이 있어 의도한 여백으로 적용될 수 없습니다.",
+      "before": "padding-top: 260;",
+      "hint": "260px을 의도했다면 padding-top:260px로 작성하고 생성 CSS도 갱신하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "SCSS와 생성 CSS 모두 수정하기",
+        "개발자 도구에서 padding-top의 계산된 값 확인하기"
+      ]
+    }
+  ],
+  "message": "서비스 모델별 설명을 나누고 프로세스 슬라이드를 연결한 점이 좋습니다. 새 padding-top:260에는 px 등 의도한 단위를 넣어 주세요. 로고 alt도 채우고 공개할 때는 비어 있는 루트 index.html에서 실제 페이지로 연결해 보세요. 단계별 내용이 완성되면 반복된 01 문구도 실제 순서와 설명으로 구분하면 좋겠습니다.",
+  "unchanged": true,
+  "changeSummary": "직전 검토와 커밋 변경 없음. 정상 조회 결과를 바탕으로 기존 개선 제안을 보존하고 이번 확인 시각을 누적했습니다.",
+  "revisionId": "20261205t005927z",
+  "reviewedAt": "2026-12-05T00:59:27.591Z",
+  "previousRevision": "20261204t120024z"
+}
