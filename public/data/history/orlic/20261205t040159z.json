@@ -1,0 +1,100 @@
+{
+  "id": "orlic",
+  "student": "zo2kim",
+  "repository": "zo2kim/orlic",
+  "title": "ORLIC 브랜드 웹사이트",
+  "description": "상품·영상·브랜드 소개 확장과 누락 이미지 코드 리뷰",
+  "date": "2026-12-05",
+  "branch": "main",
+  "commit": "4fcd526f196e8000d5f3665132611e687b1e15f3",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "GitHub Pages"
+  ],
+  "scope": "상품 목록 · 영상 · 갤러리 · 스타일",
+  "verification": "이번 실행: 저장소 메타데이터에서 실제 기본 브랜치를 확인하고 최신 브랜치 커밋을 정상 조회했습니다. 직전 검토 커밋과 동일합니다. 코드 파일·브라우저·HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "이번 검증 범위는 기본 브랜치와 커밋 변경 여부입니다. 변경이 없어 직전 리뷰의 제안을 보존합니다. 이전 코드·HTTP·브라우저 관찰은 해당 검토 시점의 근거이며 이번에 재실행한 결과가 아닙니다.",
+  "summary": "상품 카드와 브랜드 소개·슬라이드·푸터를 추가했어요. 먼저 저장소에 없는 이미지 경로를 정리하고 반복 스타일을 하나로 모아 봅시다.",
+  "strengths": [
+    {
+      "title": "상품 카드와 실제 내용 추가",
+      "text": "상품별 이미지·이름·가격을 5개 항목으로 작성해 이전 빈 목록에서 진행됐습니다.",
+      "path": "html/index.html",
+      "line": 83
+    },
+    {
+      "title": "범위를 지정한 슬라이드 초기화",
+      "text": "approach 영역에 한정한 Swiper와 페이지 표시 선택자를 사용합니다.",
+      "path": "js/main.js",
+      "line": 1
+    },
+    {
+      "title": "기존 접근성 개선 유지",
+      "text": "로고 alt, 주요 메뉴 이름과 focus-within 하위 메뉴 규칙이 유지됩니다.",
+      "path": "html/index.html",
+      "line": 23
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing-images",
+      "kind": "required",
+      "category": "정적 파일 경로",
+      "title": "저장소에 없는 이미지 경로 연결 고치기",
+      "summary": "저장소에 없는 이미지 경로 연결 고치기",
+      "path": "html/index.html",
+      "line": 187,
+      "problem": "검토 커밋의 전체 파일 트리에 images/main/gallery01.jpg~gallery04.jpg와 m_visual_speak.png가 없습니다. 해당 HTML은 존재하지 않는 파일을 참조합니다. 배포 HTTP와 브라우저는 이번에 실행하지 않았습니다.",
+      "before": "<img src=\"../images/main/gallery01.jpg\" alt=\"\">",
+      "hint": "실제 사용할 파일을 저장소에 추가하거나 존재하는 파일의 경로·대소문자로 수정하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "5개 이미지 경로와 저장소 파일명을 대조하기",
+        "배포 후 Network에서 이미지 요청 성공과 실제 이미지 표시 확인하기"
+      ]
+    },
+    {
+      "id": "image-link-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "summary": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "path": "html/index.html",
+      "line": 79,
+      "problem": "visual-speak 링크 안에는 alt가 빈 이미지 하나만 있어 링크의 접근성 이름이 비어 있습니다. 파일을 복구한 뒤 실제 역할에 맞는 이름도 필요합니다.",
+      "before": "<a href=\"#\" class=\"visual-speak\"><img src=\"../images/main/m_visual_speak.png\" alt=\"\"></a>",
+      "hint": "이동 링크라면 목적을 나타내는 alt나 aria-label을 쓰세요. 영상 음소거 같은 동작이라면 button과 상태 갱신이 적절합니다. 현재 역할을 정한 뒤 구현하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "링크 또는 버튼 역할이 의도와 맞는지 확인하기",
+        "접근성 트리에서 의미 있는 이름 확인하기"
+      ]
+    },
+    {
+      "id": "duplicate-sections",
+      "kind": "optional",
+      "category": "SCSS 정리",
+      "title": "동일한 섹션 스타일을 한 곳으로 모으기",
+      "summary": "동일한 섹션 스타일을 한 곳으로 모으기",
+      "path": "scss/layout.scss",
+      "line": 325,
+      "problem": "just-arrived부터 footer까지 같은 섹션 규칙이 앞부분과 뒷부분에 반복되어 있습니다. 생성 CSS도 중복되며 한쪽만 고치면 뒤 선언 때문에 수정이 반영되지 않을 수 있습니다.",
+      "before": "/* JUST ARRIVED */\n.just-arrived { /* 앞부분과 반복 */ }",
+      "hint": "각 섹션 규칙을 하나로 모으고 생성 CSS를 다시 출력하세요. 정리 전후 표시가 같은지 확인하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "중복 섹션 선택자와 keyframes 정리하기",
+        "생성 CSS 갱신 후 기존 화면이 유지되는지 확인하기"
+      ]
+    }
+  ],
+  "message": "상품 5개와 브랜드 소개·슬라이드·푸터까지 구성을 확장한 점이 좋습니다. 갤러리와 visual-speak에서 참조하는 이미지가 검토 커밋에 없으니 파일을 추가하거나 경로를 고쳐 보세요. 같은 섹션 스타일이 두 번 작성된 부분은 하나로 모으면 수정 위치를 찾기 쉬워집니다. 이미지 전용 링크에도 실제 역할을 나타내는 이름을 넣어 주세요.",
+  "changeSummary": "직전 검토와 커밋 변경 없음. 정상 조회 결과를 바탕으로 기존 개선 제안을 보존하고 이번 확인 시각을 누적했습니다.",
+  "optionalLabel": "다음 구현",
+  "checklistKind": "optional",
+  "unchanged": true,
+  "revisionId": "20261205t040159z",
+  "reviewedAt": "2026-12-05T04:01:59.973Z",
+  "previousRevision": "20261205t030159z"
+}
