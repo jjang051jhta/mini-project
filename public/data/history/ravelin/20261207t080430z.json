@@ -1,0 +1,76 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "카테고리 영역 추가와 메인 슬라이드 문구 배치를 검토했습니다.",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "ea42cd32591ddea3def5aa2623ad4c3ffdfedd9f",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "영상 재생 코드 · 자동 전환 · 계정 메뉴",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회했습니다. 직전 검토 대비 변경 파일과 현재 커밋의 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 브라우저·키보드·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "저장소 코드와 변경 이력을 기준으로 검토했습니다. 과제 명세·학습 범위·실제 화면 동작은 확인하지 않아 점수나 완성도를 판단하지 않습니다.",
+  "summary": "메인 문구를 미디어 위에 배치하고 6개 카테고리 영역을 추가했어요. 이전 문구 배치 문제의 원인은 바뀌었으며, 계정 메뉴 간격과 자동 전환 제어를 이어서 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "미디어와 문구의 배치 기준 분리",
+      "text": "slide-text를 absolute로 두고 미디어보다 높은 z-index를 지정했습니다. 이전의 미디어 뒤 흐름과 달라졌으므로 실제 화면에서 문구·가격이 모두 보이는지 확인해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 222
+    },
+    {
+      "title": "카테고리 콘텐츠 추가",
+      "text": "카테고리를 이미지·제목 단위로 나누고 6개 항목을 추가했습니다. 다음 단계에서는 View More의 이동 목적을 정해 실제 링크로 연결할 수 있습니다.",
+      "path": "html/index.html",
+      "line": 123
+    }
+  ],
+  "findings": [
+    {
+      "id": "account-flex-layout",
+      "kind": "optional",
+      "category": "CSS 배치",
+      "title": "계정 메뉴의 세로 간격에 flex가 필요한지 확인하기",
+      "summary": "숨김 방식을 바꿀 때 배치 속성도 함께 유지해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 149,
+      "problem": "display:none과 열린 상태의 display:flex를 제거하면서 flex-direction:column과 gap:12px은 남아 있습니다. 최신 SCSS와 생성 CSS에 login-menu의 display:flex가 없으므로 일반 div의 블록 배치에서는 이 flex 방향·gap 설정이 동작하지 않습니다. 링크는 display:block으로 세로 배치되지만 의도한 간격은 직접 확인해야 합니다. 실제 렌더링은 이번에 하지 않았습니다.",
+      "before": ".login-menu {\n  flex-direction: column;\n  gap: 12px;\n  opacity: 0;\n  visibility: hidden;\n}",
+      "hint": "세로 flex와 gap을 사용할 의도라면 기본 메뉴에 display:flex를 유지하고 opacity·visibility로 열림을 전환하세요. 블록 배치를 유지하려면 형제 간 margin 등 해당 배치 방식에 맞는 간격을 적용할 수 있습니다.",
+      "question": "display를 제거하면 flex-direction과 gap은 어떤 배치 컨텍스트에서 적용될까요?",
+      "checks": [
+        "열린 계정 메뉴의 두 링크 간격이 의도와 맞는지 확인하기",
+        "닫힌 메뉴가 키보드 탐색·클릭에서 제외되는지도 함께 확인하기"
+      ]
+    },
+    {
+      "id": "autoplay-pause",
+      "kind": "optional",
+      "category": "자동 전환 제어",
+      "title": "자동 슬라이드를 멈추고 읽을 방법 추가하기",
+      "summary": "자동 전환을 배웠다면 사용자 제어도 함께 검토하세요.",
+      "path": "js/main.js",
+      "line": 95,
+      "problem": "현재 코드도 6초 자동 전환과 disableOnInteraction:false를 유지하며, 사용자 일시정지 컨트롤은 없습니다. 직접 슬라이드를 선택해도 자동 전환을 유지하는 설정이므로 사용자 제어가 학습 범위라면 읽을 시간을 조절하는 방법을 추가해 보세요. 이번 실행에서 전환·영상 재생을 직접 확인하지 않았습니다.",
+      "before": "autoplay: {\n  delay: 6000,\n  disableOnInteraction: false,\n}",
+      "hint": "자동 전환의 일시정지·재개 버튼과 상태 이름을 추가하거나, 포커스가 콘텐츠에 있는 동안 전환을 멈추는 방식을 검토하세요. 슬라이드 타이머와 영상 재생을 각각 어떻게 제어할지도 정해 보세요.",
+      "question": "사용자가 읽거나 직접 선택하고 있을 때 자동 전환은 어떻게 동작하는 편이 좋을까요?",
+      "checks": [
+        "사용자 제어가 수업 범위인지 확인하기",
+        "일시정지·재개 상태가 실제 슬라이드와 일치하는지 확인하기",
+        "키보드로도 제어할 수 있는지 확인하기"
+      ]
+    }
+  ],
+  "message": "메인 문구를 미디어 위에 배치한 결과를 화면에서 확인해 보세요. 계정 메뉴에 gap을 사용하려면 display:flex를 함께 지정하고, 사용자 제어를 배웠다면 자동 슬라이드 일시정지·재개도 추가해 보세요.",
+  "changeSummary": "메인 문구를 absolute·z-index로 미디어 위에 배치하고 컨테이너·카테고리 6개를 추가했습니다. 과거 문구 잘림을 현재 미해결 문제로 복사하지 않습니다. 계정 메뉴의 flex 간격과 자동 전환 제어는 코드상 그대로입니다.",
+  "unchanged": false,
+  "revisionId": "20261207t080430z",
+  "reviewedAt": "2026-12-07T08:04:30.657Z",
+  "previousRevision": "20261207t060458z"
+}

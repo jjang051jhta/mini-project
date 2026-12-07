@@ -1,0 +1,127 @@
+{
+  "id": "daewoong",
+  "student": "heyjh95",
+  "repository": "heyjh95/DAEWOONG",
+  "title": "DAEWOONG 기업 웹사이트",
+  "description": "문화 탭 추가와 고정 헤더·스크롤 스냅 변경 코드 리뷰",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "8659f9a2451afdca403e2e75bcc0ac435ae771dd",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "문화 탭 · 고정 헤더 · 뉴스 탐색 · 배포 CSS",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회했습니다. 직전 검토 커밋과 동일함을 확인했습니다. 이전 피드백을 유지하며 브라우저·키보드·배포 HTTP 동작은 재검증하지 않았습니다.",
+  "scopeNote": "이번에는 기본 브랜치와 커밋 일치 여부를 확인했습니다. 이전 코드 피드백을 유지하며 화면 동작을 새로 검증했다고 판단하지 않습니다.",
+  "summary": "문화 탭과 내용 배열을 추가하고 선택 상태·키보드 이벤트를 연결했어요. 기존 reset·뉴스 조작 과제와 함께 첫 탭 이름과 내용이 맞는지 점검해 봅시다.",
+  "strengths": [
+    {
+      "title": "선택 상태와 콘텐츠를 함께 전환",
+      "text": "탭 선택 시 active·aria-selected를 갱신하고 배열에서 이미지·제목·문단을 가져오도록 작성했습니다. 실제 전환은 실행하지 않았습니다.",
+      "path": "js/main.js",
+      "line": 120
+    },
+    {
+      "title": "탭 전환 예약 정리",
+      "text": "새 탭 선택 때 이전 tabTimer를 clearTimeout해 오래된 콘텐츠 전환이 뒤늦게 덮는 상황을 고려했습니다.",
+      "path": "js/main.js",
+      "line": 129
+    },
+    {
+      "title": "탭의 키보드 활성화 경로 추가",
+      "text": "새 문화 탭에 tabindex와 Enter·Space 처리를 작성했습니다. 기존 뉴스 span의 키보드 접근과는 별개의 개선입니다.",
+      "path": "js/main.js",
+      "line": 139
+    }
+  ],
+  "findings": [
+    {
+      "id": "reset-css-404",
+      "kind": "required",
+      "category": "CSS · GitHub Pages",
+      "title": "배포에서 404가 나는 reset CSS 연결 고치기",
+      "summary": "저장소에는 파일이 있지만, 공개 사이트에서는 로드되지 않아요.",
+      "path": "html/index.html",
+      "line": 27,
+      "problem": "최신 HTML은 여전히 ../scss/_reset.css를 연결하며 이번 공개 주소 조회에서도 HTTP 404였습니다. 새 탭·스냅 레이아웃을 추가했지만 기본 스타일 초기화의 기존 배포 문제는 남아 있습니다. 실제 화면의 여백·목록 점은 이번에 재측정하지 않았습니다.",
+      "before": "<link rel=\"stylesheet\" href=\"../scss/_reset.css\" />",
+      "after": "<link rel=\"stylesheet\" href=\"../css/reset.css\" />",
+      "language": "HTML",
+      "hint": "_reset.css를 css/reset.css처럼 밑줄로 시작하지 않는 이름과 경로로 옮기고 HTML의 링크도 함께 바꾸세요. 아래 수정 예시는 파일 이동까지 한 경우의 경로입니다. HTML만 바꾸면 다시 404가 납니다. Jekyll을 사용하지 않는 정적 사이트라면 배포 루트의 .nojekyll 설정을 검토하는 방법도 있습니다.",
+      "question": "로컬에서 파일이 존재하는 것과 배포 사이트에서 같은 주소로 접근할 수 있는 것은 왜 다를까요?",
+      "checks": [
+        "배포 후 Network에서 reset CSS 요청이 200이고 응답 내용이 CSS인지 확인하기",
+        "기본 바깥 여백과 목록 점이 사라지고 작성한 reset 규칙이 적용되는지 확인하기"
+      ]
+    },
+    {
+      "id": "accessible-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 이름과 실제 뉴스 탐색 버튼 보완하기",
+      "summary": "클릭 이벤트가 연결된 뉴스 화살표를 키보드로도 조작하게 해 주세요.",
+      "path": "html/index.html",
+      "line": 34,
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 98,
+          "label": "뉴스 span 화살표"
+        },
+        {
+          "path": "js/main.js",
+          "line": 68,
+          "label": "뉴스 클릭 이벤트"
+        }
+      ],
+      "problem": "로고 alt는 여전히 비어 있습니다. 이번에는 news-prev·news-next span에 실제 클릭 이벤트가 연결됐지만, span에는 기본 버튼 역할·Tab 포커스·Enter/Space 활성화가 없습니다. 따라서 기능을 구현한 탐색 요소에 키보드 조작과 이름을 함께 보완해야 합니다. 실제 키보드 입력은 실행하지 않았습니다.",
+      "before": "<span class=\"material-symbols-outlined btn1 news-prev\"> arrow_back_ios </span>",
+      "language": "HTML",
+      "hint": "로고에는 대웅제약 등 이름을 지정하고 뉴스 화살표는 type=button인 button으로 바꾸세요. 이전 뉴스·다음 뉴스 같은 aria-label과 아이콘의 aria-hidden을 지정하면 기본 키보드 조작을 활용할 수 있습니다.",
+      "question": "장식용 이미지의 빈 alt와 사이트 이름을 전달하는 로고의 alt는 어떤 기준으로 구분할까요?",
+      "checks": [
+        "로고 이름이 보조 도구에 전달되는지 확인하기",
+        "Tab으로 뉴스 버튼에 접근하고 Enter·Space로 이동하기",
+        "버튼 이름과 표시된 뉴스 방향이 맞는지 확인하기"
+      ]
+    },
+    {
+      "id": "tab-content-identity",
+      "kind": "required",
+      "category": "탭 데이터 연결",
+      "title": "첫 탭 이름과 연결된 패널 내용을 맞추기",
+      "summary": "선택한 인물 이름과 표시되는 기사의 인물 이름이 달라요.",
+      "path": "html/index.html",
+      "line": 161,
+      "problem": "첫 탭의 제목은 임상개발팀 | 임보현인데 초기 panel-title과 tabData[0]은 김동현 PL의 기사입니다. 다른 탭을 선택한 뒤 첫 탭으로 돌아와도 index 0의 김동현 내용이 선택됩니다. 새 탭의 표시 이름과 데이터가 서로 다른 대상을 가리키는 코드상 불일치입니다. 실제 클릭은 실행하지 않았으며 기사 자체의 진위는 판단하지 않습니다.",
+      "before": "<h3 class=\"title\">임상개발팀 | 임보현</h3>",
+      "hint": "첫 탭에 보여 줄 대상을 정하고 탭 이름·초기 HTML·tabData[0]의 제목·문단·이미지를 같은 항목으로 맞추세요. 탭 이름까지 배열로 함께 관리하면 이름과 내용이 따로 바뀌는 상황을 줄일 수 있습니다.",
+      "question": "초기 화면과 탭을 다시 선택한 화면이 같은 데이터를 사용하게 하려면 무엇을 한 곳에서 관리할까요?",
+      "checks": [
+        "첫 탭의 이름과 초기 패널 내용이 같은 대상을 설명하는지 확인하기",
+        "다른 탭에서 첫 탭으로 돌아와도 이름과 내용이 맞는지 확인하기",
+        "키보드 Enter·Space로 전환할 때도 같은 내용을 표시하는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 178,
+          "label": "초기 패널 제목"
+        },
+        {
+          "path": "js/main.js",
+          "line": 81,
+          "label": "첫 탭 데이터"
+        }
+      ]
+    }
+  ],
+  "message": "탭 상태와 데이터 전환을 묶고 이전 타이머를 정리한 점이 좋습니다. 새 문화 탭에는 Enter·Space 경로도 추가했습니다. 우선 reset CSS의 게시 경로와 기존 뉴스 화살표의 button 전환·로고 alt를 보완해 주세요. 첫 문화 탭은 임보현으로 표시되지만 패널은 김동현 내용이므로 선택 이름과 데이터가 같은 대상을 가리키도록 맞춰 보세요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261207t080430z",
+  "reviewedAt": "2026-12-07T08:04:30.657Z",
+  "previousRevision": "20261207t060458z"
+}

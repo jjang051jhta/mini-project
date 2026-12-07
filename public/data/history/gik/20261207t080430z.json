@@ -1,0 +1,117 @@
+{
+  "id": "gik",
+  "student": "tjsdk4806",
+  "repository": "tjsdk4806/gik",
+  "title": "GIK 브랜드 웹사이트",
+  "description": "푸터 추가와 메뉴·배너 배치 변경을 검토했습니다.",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "9626bdbe0d938810c8e040fe627ca8c68ab3149f",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "하단 배너 · 브랜드 영역 · 헤더",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회했습니다. 직전 검토 대비 변경 파일과 현재 커밋의 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 브라우저·키보드·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "저장소 코드와 변경 이력을 기준으로 검토했습니다. 과제 명세·학습 범위·실제 화면 동작은 확인하지 않아 점수나 완성도를 판단하지 않습니다.",
+  "summary": "푸터에 회사 정보와 관련 링크를 추가했어요. 메뉴가 처음부터 열려 있는 상태와 마우스로 닫힌 뒤의 키보드 접근을 구분해 확인하고, 배너·푸터의 배치 공간을 정리해 봅시다.",
+  "strengths": [
+    {
+      "title": "푸터 정보 구조 추가",
+      "text": "회사 정보·링크를 footer 영역으로 분리해 하단 콘텐츠를 확장했습니다.",
+      "path": "html/index.html",
+      "line": 333
+    },
+    {
+      "title": "열린 메뉴 영역 조정",
+      "text": "열린 상태의 높이와 구분선을 조정했습니다. 다음에는 포커스 진입·이탈과 같은 상태 전환도 함께 연결해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 12
+    }
+  ],
+  "findings": [
+    {
+      "id": "keyboard-menu",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "키보드 포커스로도 하위 메뉴 펼치기",
+      "summary": "마우스 이벤트 외에 포커스로 여는 경로가 필요해요.",
+      "path": "js/main.js",
+      "line": 4,
+      "problem": "HTML은 header active로 시작하므로 처음부터 닫혀 있는 상태는 아닙니다. 다만 mouseleave는 active를 제거하고, 다시 여는 경로는 mouseenter뿐입니다. 현재 SCSS·생성 CSS에도 포커스로 높이를 여는 규칙이 없어 마우스로 닫힌 후 키보드만으로 재접근할 때 하위 메뉴 노출을 보완해야 합니다. 실제 Tab 입력은 실행하지 않았습니다.",
+      "before": "gnb.addEventListener(\"mouseenter\", () => {\n  header.classList.add(\"active\");\n});",
+      "hint": "CSS의 header:focus-within을 열린 상태에 함께 적용하거나, 포커스가 메뉴 내부에 있는 동안 유지되는 이벤트를 연결하세요. mouseleave가 포커스 상태와 충돌하지 않는지도 확인해 보세요.",
+      "question": "마우스가 메뉴 밖에 있어도 하위 링크에 포커스가 있다면 어떤 상태로 보여야 할까요?",
+      "checks": [
+        "마우스를 메뉴 밖에 둔 채 Tab으로 메뉴에 접근하면 하위 항목이 보이는지 확인하기",
+        "하위 링크로 포커스를 이동한 동안 펼쳐진 상태가 유지되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 35,
+          "label": "처음 열린 헤더 상태"
+        },
+        {
+          "path": "scss/layout.scss",
+          "line": 12,
+          "label": "높이와 숨김 규칙"
+        }
+      ]
+    },
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 링크에 브랜드 이름 전달하기",
+      "summary": "빈 alt 때문에 제목과 링크의 이름이 비어 있어요.",
+      "path": "html/index.html",
+      "line": 46,
+      "problem": "최신 HTML도 로고 이미지의 alt가 비어 있고 링크 안에 별도의 이름이 없습니다. 기존 로고 이름 보완 과제가 코드상 남아 있습니다. 접근성 트리를 이번 시각에 다시 읽은 것은 아닙니다.",
+      "before": "<a href=\"\"><img src=\"../images/common/logo.png\" alt=\"\" class=\"white\" /></a>",
+      "hint": "장식용 배경과 구분해 로고 이미지에는 GIK 등 브랜드를 나타내는 alt를 작성하세요.",
+      "question": "장식 이미지와 사이트 로고의 대체 텍스트는 왜 달라야 할까요?",
+      "checks": [
+        "로고 이미지에 의미 있는 alt 작성하기",
+        "접근성 트리에서 h1과 로고 링크의 이름 확인하기"
+      ]
+    },
+    {
+      "id": "banner-layout",
+      "kind": "optional",
+      "category": "CSS 배치",
+      "title": "배너와 새 푸터를 정상 흐름에서 연결하기",
+      "summary": "위치 이동이 실제 콘텐츠 공간을 늘리는지 확인해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 424,
+      "problem": "배너의 이미지·링크는 absolute이고 문구는 relative top:120px입니다. 새 footer도 relative top:330px로 이동합니다. absolute는 부모 높이를 늘리지 않고 relative top은 원래 배치 공간을 바꾸지 않으므로, 다음 요소의 시작 위치를 위치 이동값으로 맞추면 콘텐츠 길이가 바뀔 때 간격을 다시 조정해야 합니다. 화면 겹침이나 잘림은 직접 측정하지 않았습니다.",
+      "before": ".section05 .container .bn-img { position: absolute; }\n.footer { position: relative; top: 330px; height: 280px; }",
+      "hint": "배경을 덮을 영역의 높이와 이미지 크기를 정하거나 배경 이미지를 사용해 보세요. 문구·링크는 정상 흐름에서 여백으로 배치하는 방법도 검토하세요. 반응형을 배웠다면 링크 고정 좌표를 컨테이너 기준으로 바꿔 보세요.",
+      "question": "position:relative의 top으로 이동한 거리는 부모의 배치 높이에 더해질까요?",
+      "checks": [
+        "현재 수업 화면 크기에서 배너의 이미지·문구·링크가 의도한 영역에 있는지 확인하기",
+        "다음 내용을 배너 뒤에 둘 때 겹치지 않는지 확인하기",
+        "반응형이 과제 범위라면 작은 화면에서 링크가 잘리지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "scss/layout.scss",
+          "line": 477,
+          "label": "푸터 위치 이동"
+        },
+        {
+          "path": "html/index.html",
+          "line": 319,
+          "label": "배너 구조"
+        }
+      ]
+    }
+  ],
+  "message": "먼저 메뉴를 마우스로 닫은 뒤 Tab으로 다시 진입해 하위 링크가 보이는지 확인하고 로고 alt를 채워 보세요. 배너 영역의 높이·여백으로 푸터를 자연스럽게 이어 놓으면 top:330px 조정도 줄일 수 있어요.",
+  "changeSummary": "푸터·관련 아이콘을 추가하고 헤더의 초기 active 및 열린 높이를 변경했습니다. 메뉴의 초기 상태가 바뀌었으므로 처음부터 닫혀 있다고 판단하지 않습니다. 기존 로고 이름과 포커스 열림 경로는 남아 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261207t080430z",
+  "reviewedAt": "2026-12-07T08:04:30.657Z",
+  "previousRevision": "20261207t060458z"
+}

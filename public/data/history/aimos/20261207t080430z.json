@@ -1,0 +1,111 @@
+{
+  "id": "aimos",
+  "student": "fortykal",
+  "repository": "fortykal/aimos",
+  "title": "AIMOS 기업 웹사이트",
+  "description": "Our Values 이미지와 설명을 연결한 새 슬라이드를 검토했습니다.",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "5682454257be93340527eb72bf53c7291fd1683f",
+  "tags": [
+    "HTML",
+    "CSS",
+    "SCSS 준비"
+  ],
+  "scope": "갤러리 · 언어 메뉴 · 소개 링크",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회했습니다. 직전 검토 대비 변경 파일과 현재 커밋의 HTML·SCSS·생성 CSS·인라인 JavaScript를 읽었습니다. 브라우저·키보드·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "저장소 코드와 변경 이력을 기준으로 검토했습니다. 과제 명세·학습 범위·실제 화면 동작은 확인하지 않아 점수나 완성도를 판단하지 않습니다.",
+  "summary": "Our Values 버튼과 Swiper의 선택 상태를 연결했어요. 화면의 active 상태와 보조 도구에 전달하는 열림 상태도 일치시키고, 이미지·이동 버튼의 이름을 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "슬라이드와 설명 상태 연결",
+      "text": "버튼은 slideTo로 이동하고 slideChange에서 설명의 active를 갱신하도록 연결해 선택 상태를 한 흐름에서 맞췄습니다.",
+      "path": "html/index.html",
+      "line": 224
+    },
+    {
+      "title": "설명 제목을 버튼으로 구성",
+      "text": "새 설명 제목에 type=button을 사용해 기본 키보드 활성화가 가능한 요소를 선택했습니다.",
+      "path": "html/index.html",
+      "line": 142
+    }
+  ],
+  "findings": [
+    {
+      "id": "language-state",
+      "kind": "required",
+      "category": "HTML · JavaScript 접근성",
+      "title": "언어 메뉴와 새 설명의 열림 상태 전달하기",
+      "summary": "화살표와 함께 aria-expanded를 갱신해 보세요.",
+      "path": "html/index.html",
+      "line": 142,
+      "problem": "새 values-title에는 aria-expanded·aria-controls가 없고 slideChange는 active 클래스만 갱신합니다. 설명 패널은 CSS의 높이·opacity로 숨겨져 있어 닫힌 내용을 보조 도구에서 어떻게 제외할지도 정해야 합니다. 기존 언어 메뉴 역시 hidden은 전환하지만 aria-expanded를 갱신하지 않습니다. 실제 접근성 트리는 읽지 않았습니다.",
+      "before": "<button class=\"values-title\" type=\"button\">",
+      "hint": "설명 버튼마다 패널 id를 연결하고 활성 항목만 aria-expanded=true로 갱신하세요. 닫힌 패널의 hidden 등 의미상 숨김도 시각 상태와 맞추세요. 언어 버튼에도 같은 상태 원칙을 적용하고 장식 화살표는 aria-hidden으로 제외하세요.",
+      "question": "화살표 모양이 바뀌는 것과 메뉴 열림 상태를 전달하는 것은 어떻게 다를까요?",
+      "checks": [
+        "열기·닫기 모두에서 aria-expanded와 hidden이 일치하는지 확인하기",
+        "버튼 이름에 장식 아이콘 문자가 포함되지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 232,
+          "label": "슬라이드 상태 전환"
+        },
+        {
+          "path": "html/index.html",
+          "line": 189,
+          "label": "기존 언어 상태 전환"
+        }
+      ]
+    },
+    {
+      "id": "gallery-button-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "갤러리 이전·다음 버튼의 목적을 이름으로 전달하기",
+      "summary": "아이콘 문자만 있는 버튼에 구체적인 이름을 붙여 보세요.",
+      "path": "html/index.html",
+      "line": 103,
+      "problem": "갤러리 이전·다음 button의 내용은 여전히 chevron_left·chevron_right 문자뿐입니다. 어떤 이미지를 이동하는지 구체적인 이름이 필요합니다. 이번 판단은 코드 검토이며 실제 접근성 이름은 측정하지 않았습니다.",
+      "before": "<button class=\"gallery-arrow gallery-prev\" type=\"button\"><span class=\"material-symbols-outlined\">chevron_left</span></button>",
+      "hint": "버튼에 이전 갤러리 이미지·다음 갤러리 이미지 같은 aria-label을 작성하고 장식용 아이콘에는 aria-hidden=true를 넣으세요.",
+      "question": "방향을 나타내는 아이콘과 버튼이 수행하는 작업의 이름은 어떻게 다를까요?",
+      "checks": [
+        "버튼의 접근성 이름이 구체적인 이전·다음 작업으로 전달되는지 확인하기",
+        "Tab·Enter·Space로 각 버튼을 조작해 보기"
+      ]
+    },
+    {
+      "id": "gallery-image-alt",
+      "kind": "required",
+      "category": "HTML 이미지",
+      "title": "새 갤러리 이미지의 대체 텍스트 정하기",
+      "summary": "기존 사진 5장과 새 사진 3장의 역할을 명시해 보세요.",
+      "path": "html/index.html",
+      "line": 96,
+      "problem": "기존 갤러리 사진 5장뿐 아니라 새 Our Values 사진 3장도 alt 속성이 없습니다. 정보 전달용인지 장식인지 정해 대체 텍스트를 작성해야 합니다. 비활성 이미지가 보조 도구에 전달되는 범위는 실제 화면에서 별도 확인해 보세요.",
+      "before": "<img class=\"img-box active\" src=\"../images/main/main_image1.jpg\" />",
+      "hint": "정보를 전달하는 사진이면 실제 내용을 설명하는 alt를, 장식이면 alt=\"\"를 작성하세요. 현재 이미지에 대한 정보가 필요하다면 활성 상태와 함께 보조 도구에 전달할 대상도 구분하세요.",
+      "question": "alt를 생략한 것과 장식 이미지에 빈 alt를 지정한 것은 어떤 차이가 있을까요?",
+      "checks": [
+        "8개 이미지 모두 역할에 맞는 alt 작성하기",
+        "현재 이미지와 설명이 이해되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 127,
+          "label": "새 Our Values 이미지"
+        }
+      ]
+    }
+  ],
+  "message": "Our Values가 바뀔 때 버튼의 aria-expanded와 패널의 숨김 상태도 함께 갱신해 보세요. 기존 갤러리의 이전·다음 버튼 이름을 정하고, 새 사진까지 포함해 8장의 alt를 역할에 맞게 작성하면 좋아요.",
+  "changeSummary": "Swiper 리소스와 Our Values 섹션·사진 3장을 추가했습니다. 버튼 클릭은 slideTo, slideChange는 설명 active 상태에 연결됩니다. 기존 갤러리 접근성 과제가 남아 있고 새 이미지에도 alt가 누락되어 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261207t080430z",
+  "reviewedAt": "2026-12-07T08:04:30.657Z",
+  "previousRevision": "20261207t060458z"
+}
