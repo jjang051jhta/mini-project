@@ -3,15 +3,7 @@ name: Publish review notes
 on:
   push:
     branches: [main]
-  schedule:
-    # UTC: every two hours at :17 (KST: 09:17, 11:17, ...).
-    - cron: '17 */2 * * *'
   workflow_dispatch:
-    inputs:
-      review:
-        description: '학생 저장소 6개를 새로 검토하고 누적'
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -23,9 +15,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -33,61 +22,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Check AI review configuration
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          REVIEW_REQUESTED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.review) }}
-        run: |
-          if [ -z "$OPENAI_API_KEY" ]; then
-            echo 'OPENAI_API_KEY is not configured.'
-            echo 'Add OPENAI_API_KEY in repository Actions secrets to enable server reviews.' >> "$GITHUB_STEP_SUMMARY"
-            if [ "$REVIEW_REQUESTED" = 'true' ]; then
-              echo '::error::Add OPENAI_API_KEY under Settings > Secrets and variables > Actions. No reviews were generated.'
-              exit 1
-            fi
-          else
-            echo 'OPENAI_API_KEY is configured (value not displayed).'
-          fi
-      - name: Review six student repositories
-        id: review
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.review)
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_REVIEW_MODEL: ${{ vars.OPENAI_REVIEW_MODEL || 'gpt-5-mini' }}
-        run: node scripts/cloud-review.mjs
       - name: Validate review data and static assets
         run: npm test
         env:
           REVIEW_BASE_SHA: ${{ github.event.before }}
-      - name: Commit new review history without overwriting remote changes
-        if: steps.review.outcome == 'success'
-        env:
-          REVISION: ${{ steps.review.outputs.revision }}
-        run: |
-          set -euo pipefail
-          base=$(git rev-parse HEAD)
-          git fetch origin main
-          test "$base" = "$(git rev-parse origin/main)"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/history/index.json
-          for student in gik aimos daewoong orlic allinkbeauty ravelin; do
-            git add "public/data/history/$student/$REVISION.json"
-          done
-          git commit -m "Append six scheduled student reviews: $REVISION"
-          REVIEW_BASE_SHA="$base" npm test
-          git push origin HEAD:main
-          echo 'Six reviews appended; deploying in this workflow.' >> "$GITHUB_STEP_SUMMARY"
-      - name: Save review results for recovery on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: review-recovery-${{ github.run_id }}
-          path: .review-batches/
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 7
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
