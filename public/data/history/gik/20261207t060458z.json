@@ -1,0 +1,107 @@
+{
+  "id": "gik",
+  "student": "tjsdk4806",
+  "repository": "tjsdk4806/gik",
+  "title": "GIK 브랜드 웹사이트",
+  "description": "새 하단 배너와 브랜드 페이지 표시 조정 코드 리뷰",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "e7266035cce0dcad188fbc713ab6f6e9c315e0a7",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "하단 배너 · 브랜드 영역 · 헤더",
+  "verification": "이번 실행: 실제 기본 브랜치와 최신 커밋을 정상 조회해 직전 검토와 동일함을 확인했습니다. 코드·브라우저·HTTP 동작은 재검증하지 않았습니다.",
+  "scopeNote": "이번 확인은 기본 브랜치와 커밋 변경 여부입니다. 이전 코드·HTTP·브라우저 관찰은 해당 시점의 기록이며 이번 실행 결과가 아닙니다.",
+  "summary": "하단 소개 배너와 링크를 추가하고 브랜드 영역의 높이·페이지 표시 여백을 조정했어요. 기존 메뉴 접근성과 로고 이름을 보완하면서 새 배너의 공간도 직접 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "하단 소개 배너 구조 추가",
+      "text": "배경 이미지와 소개 문구·NEWS·고객 메뉴 링크를 구분해 section05로 묶었습니다. 실제 화면 배치는 검증하지 않았습니다.",
+      "path": "html/index.html",
+      "line": 319
+    },
+    {
+      "title": "브랜드 영역의 표시 공간 조정",
+      "text": "section04의 높이를 1150px로 조정하고 페이지 표시의 아래 여백을 생성 CSS에도 반영했습니다. 실제 잘림 해소 여부는 이번에 재현하지 않았습니다.",
+      "path": "scss/layout.scss",
+      "line": 292
+    }
+  ],
+  "findings": [
+    {
+      "id": "keyboard-menu",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "키보드 포커스로도 하위 메뉴 펼치기",
+      "summary": "마우스 이벤트 외에 포커스로 여는 경로가 필요해요.",
+      "path": "js/main.js",
+      "line": 4,
+      "problem": "JavaScript는 mouseenter·mouseleave로만 active를 전환합니다. 최신 SCSS와 생성 CSS에도 포커스로 높이를 여는 조건이 없어 130px 높이·overflow:hidden의 키보드 접근 과제가 남아 있습니다. 이번에는 키보드를 직접 실행하지 않았습니다.",
+      "before": "gnb.addEventListener(\"mouseenter\", () => {\n  header.classList.add(\"active\");\n});",
+      "hint": "CSS의 header:focus-within을 열린 상태에 함께 적용하거나, 포커스가 메뉴 내부에 있는 동안 유지되는 이벤트를 연결하세요. mouseleave가 포커스 상태와 충돌하지 않는지도 확인해 보세요.",
+      "question": "마우스가 메뉴 밖에 있어도 하위 링크에 포커스가 있다면 어떤 상태로 보여야 할까요?",
+      "checks": [
+        "마우스를 메뉴 밖에 둔 채 Tab으로 메뉴에 접근하면 하위 항목이 보이는지 확인하기",
+        "하위 링크로 포커스를 이동한 동안 펼쳐진 상태가 유지되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "scss/layout.scss",
+          "line": 12,
+          "label": "기본 높이와 열린 상태"
+        }
+      ]
+    },
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 링크에 브랜드 이름 전달하기",
+      "summary": "빈 alt 때문에 제목과 링크의 이름이 비어 있어요.",
+      "path": "html/index.html",
+      "line": 45,
+      "problem": "최신 HTML도 로고 이미지의 alt가 비어 있고 링크 안에 별도의 이름이 없습니다. 기존 로고 이름 보완 과제가 코드상 남아 있습니다. 접근성 트리를 이번 시각에 다시 읽은 것은 아닙니다.",
+      "before": "<a href=\"\"><img src=\"../images/common/logo.png\" alt=\"\" class=\"white\" /></a>",
+      "hint": "장식용 배경과 구분해 로고 이미지에는 GIK 등 브랜드를 나타내는 alt를 작성하세요.",
+      "question": "장식 이미지와 사이트 로고의 대체 텍스트는 왜 달라야 할까요?",
+      "checks": [
+        "로고 이미지에 의미 있는 alt 작성하기",
+        "접근성 트리에서 h1과 로고 링크의 이름 확인하기"
+      ]
+    },
+    {
+      "id": "banner-layout",
+      "kind": "optional",
+      "category": "CSS 배치",
+      "title": "새 배너의 높이와 콘텐츠 범위를 확인하기",
+      "summary": "위치 이동과 실제 배치 공간을 함께 점검해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 388,
+      "problem": "새 배너의 이미지는 absolute, 링크는 absolute·top:220px·left:635px이고 문구는 relative·top:120px입니다. absolute 요소는 부모 높이를 늘리지 않으며 relative의 top 이동도 원래 공간을 유지합니다. 컨테이너에 별도 높이 규칙이 없어 의도한 배경·문구·링크 범위를 실제 화면에서 확인해야 합니다. 겹침이나 잘림을 이번에 직접 측정한 것은 아닙니다.",
+      "before": ".bn-img { position: absolute; }\n.txt { position: relative; top: 120px; }\n.link { position: absolute; top: 220px; left: 635px; }",
+      "hint": "배경을 덮을 영역의 높이와 이미지 크기를 정하거나 배경 이미지를 사용해 보세요. 문구·링크는 정상 흐름에서 여백으로 배치하는 방법도 검토하세요. 반응형을 배웠다면 링크 고정 좌표를 컨테이너 기준으로 바꿔 보세요.",
+      "question": "position:relative의 top으로 이동한 거리는 부모의 배치 높이에 더해질까요?",
+      "checks": [
+        "현재 수업 화면 크기에서 배너의 이미지·문구·링크가 의도한 영역에 있는지 확인하기",
+        "다음 내용을 배너 뒤에 둘 때 겹치지 않는지 확인하기",
+        "반응형이 과제 범위라면 작은 화면에서 링크가 잘리지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 319,
+          "label": "배너 구조"
+        }
+      ]
+    }
+  ],
+  "message": "하단 배너의 내용과 링크를 구분하고 브랜드 영역의 표시 공간을 조정한 점이 좋습니다. 먼저 Tab으로 하위 메뉴를 펼치는 경로와 로고 alt를 보완해 주세요. 새 배너는 이미지·링크가 absolute이고 문구가 relative 위치 이동이므로, 배너 높이와 내용이 차지할 공간을 직접 확인해 보세요. 반응형을 배웠다면 left:635px과 링크 폭도 작은 화면에서 점검하면 좋겠습니다.",
+  "changeSummary": "직전 검토와 커밋 변경 없음. 기존 제안을 보존하고 이번 확인 시각을 누적했습니다.",
+  "unchanged": true,
+  "revisionId": "20261207t060458z",
+  "reviewedAt": "2026-12-07T06:04:58.841Z",
+  "previousRevision": "20261207t035827z"
+}
