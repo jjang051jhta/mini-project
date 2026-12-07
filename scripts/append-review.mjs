@@ -9,5 +9,5 @@ const root = fileURLToPath(new URL('../',import.meta.url));
 const batch = JSON.parse(await readFile(input,'utf8'));
 console.log(JSON.stringify(await appendBatch(root,batch),null,2));
 loadPrivateEnv(root);
-const database=await syncSupabase({projectRoot:root,required:false});
-console.log(database.configured ? `Supabase: ${database.inserted} added, ${database.existing} already stored` : 'Supabase: not connected yet; local archive preserved');
+const database=await syncSupabase({projectRoot:root,required:true});
+console.log(`Supabase verified: ${database.inserted} added, ${database.existing} already stored`);

@@ -40,12 +40,12 @@
 
 ## 보존 규칙
 
-### Supabase가 연결된 경우
+### Supabase 저장 필수
 
 첨삭 저장 명령은 비공개 `.env`의 Supabase 설정을 읽어 최초 리뷰와 누적 이력을 DB에도 저장합니다.
 DB 저장 실패 시 JSON 이력은 보존하고 `npm run db:sync`로 복구합니다. 이미 생성한 검토 시점을 다시 append하지 않습니다.
 게시 전 `npm run db:sync` 응답을 확인하고, 실패를 DB 저장 완료로 보고하지 않습니다.
-연결 전에는 로컬 저장만 진행합니다. 프로젝트 생성·설정은 `SUPABASE.md`를 참고하세요.
+이 프로젝트는 Supabase 저장을 필수로 사용합니다. 설정 누락·인증 실패 시 저장 완료로 보고하지 않고, 보관된 JSON은 `npm run db:sync`로 복구합니다. DB 응답 확인 전에는 이번 첨삭 게시를 완료로 처리하지 않습니다. 설정은 `SUPABASE.md`를 참고하세요.
 DB 비밀키는 채팅·로그·GitHub·public 폴더에 복사하지 않습니다.
 
 - `public/data/reviews.js`: 기존 여섯 최초 리뷰. 내용 그대로 보존합니다.
