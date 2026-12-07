@@ -34,13 +34,19 @@ jobs:
         with:
           node-version: 24
       - name: Check AI review configuration
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.review)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          REVIEW_REQUESTED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.review) }}
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then
-            echo '::error::Add OPENAI_API_KEY under Settings > Secrets and variables > Actions. No reviews were generated.'
-            exit 1
+            echo 'OPENAI_API_KEY is not configured.'
+            echo 'Add OPENAI_API_KEY in repository Actions secrets to enable server reviews.' >> "$GITHUB_STEP_SUMMARY"
+            if [ "$REVIEW_REQUESTED" = 'true' ]; then
+              echo '::error::Add OPENAI_API_KEY under Settings > Secrets and variables > Actions. No reviews were generated.'
+              exit 1
+            fi
+          else
+            echo 'OPENAI_API_KEY is configured (value not displayed).'
           fi
       - name: Review six student repositories
         id: review
