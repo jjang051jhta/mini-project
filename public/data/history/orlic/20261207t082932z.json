@@ -1,0 +1,101 @@
+{
+  "id": "orlic",
+  "student": "zo2kim",
+  "repository": "zo2kim/orlic",
+  "title": "ORLIC 브랜드 웹사이트",
+  "description": "상품 슬라이드·스크롤 헤더와 스타일 정리를 검토했습니다.",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "dd4ec6686476234408963bcb74226b1e4f608a3a",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "GitHub Pages"
+  ],
+  "scope": "상품 목록 · 영상 · 갤러리 · 스타일",
+  "verification": "이번 수동 실행에서 GitHub 저장소의 기본 브랜치와 최신 커밋을 조회해 직전 검토와 동일함을 확인했습니다. 기존 코드 피드백을 유지하며 브라우저·키보드·배포 HTTP는 다시 검증하지 않았습니다.",
+  "scopeNote": "커밋 변경 없음 확인. 기존 피드백을 유지하며 현재 화면을 새로 검증한 결과는 아닙니다.",
+  "summary": "중복 섹션 스타일을 정리하고 상품 슬라이드와 스크롤 헤더를 연결했어요. 기존 Approach 슬라이드 초기화가 빠진 부분과 남은 이미지 경로를 먼저 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "반복 스타일 정리",
+      "text": "섹션별 스타일을 한 곳으로 모아 이전의 반복 선언을 정리했습니다.",
+      "path": "scss/layout.scss",
+      "line": 1
+    },
+    {
+      "title": "스크롤 상태 초기화",
+      "text": "passive 스크롤 리스너와 최초 onScroll 호출을 함께 두어 로드 시 스크롤 위치에도 헤더 상태를 맞추도록 작성했습니다.",
+      "path": "js/main.js",
+      "line": 16
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing-images",
+      "kind": "required",
+      "category": "정적 파일 경로",
+      "title": "저장소에 없는 이미지 경로 연결 고치기",
+      "summary": "저장소에 없는 이미지 경로 연결 고치기",
+      "path": "html/index.html",
+      "line": 207,
+      "problem": "검토 커밋의 전체 파일 트리에 images/main/gallery01.jpg~gallery04.jpg와 m_visual_speak.png가 없습니다. 해당 HTML은 존재하지 않는 파일을 참조합니다. 배포 HTTP와 브라우저는 이번에 실행하지 않았습니다.",
+      "before": "<img src=\"../images/main/gallery01.jpg\" alt=\"\">",
+      "hint": "실제 사용할 파일을 저장소에 추가하거나 존재하는 파일의 경로·대소문자로 수정하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "5개 이미지 경로와 저장소 파일명을 대조하기",
+        "배포 후 Network에서 이미지 요청 성공과 실제 이미지 표시 확인하기"
+      ]
+    },
+    {
+      "id": "image-link-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "summary": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "path": "html/index.html",
+      "line": 92,
+      "problem": "visual-speak 링크 안에는 alt가 빈 이미지 하나만 있어 링크의 접근성 이름이 비어 있습니다. 파일을 복구한 뒤 실제 역할에 맞는 이름도 필요합니다.",
+      "before": "<a href=\"#\" class=\"visual-speak\"><img src=\"../images/main/m_visual_speak.png\" alt=\"\"></a>",
+      "hint": "이동 링크라면 목적을 나타내는 alt나 aria-label을 쓰세요. 영상 음소거 같은 동작이라면 button과 상태 갱신이 적절합니다. 현재 역할을 정한 뒤 구현하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "링크 또는 버튼 역할이 의도와 맞는지 확인하기",
+        "접근성 트리에서 의미 있는 이름 확인하기"
+      ]
+    },
+    {
+      "id": "approach-swiper-init",
+      "kind": "required",
+      "category": "JavaScript 연결",
+      "title": "기존 Approach 슬라이드 초기화도 유지하기",
+      "summary": "새 상품 슬라이드와 기존 슬라이드를 각각 연결해 보세요.",
+      "path": "js/main.js",
+      "line": 1,
+      "problem": "기존 .approach .swiper 초기화가 삭제되고 .main4_slide_wrap > .m4_slide 초기화만 남았습니다. HTML에는 Approach의 swiper-wrapper·3개 slide·pagination이 그대로 있지만 현재 스크립트에는 이 컨테이너를 초기화하는 호출이 없습니다. 실제 화면 전환은 실행하지 않았습니다.",
+      "before": "new Swiper('.main4_slide_wrap > .m4_slide', { /* 상품 설정 */ });",
+      "hint": "상품용과 Approach용 Swiper를 서로 다른 선택자로 각각 초기화하세요. Approach의 pagination도 해당 섹션 안의 요소로 지정해 서로 간섭하지 않도록 해 보세요.",
+      "question": "한 페이지에 서로 다른 슬라이드가 두 개 있을 때 초기화 선택자와 페이지 표시를 어떻게 구분할까요?",
+      "checks": [
+        "Approach 컨테이너가 실제로 초기화되는지 확인하기",
+        "상품과 Approach의 전환·페이지 표시가 서로 영향을 주지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 172,
+          "label": "남아 있는 Approach 슬라이드 구조"
+        }
+      ]
+    }
+  ],
+  "message": "상품 Swiper를 유지하면서 Approach도 별도로 초기화해 보세요. gallery01~04.jpg와 m_visual_speak.png의 실제 파일을 연결하고, 이미지 전용 링크의 역할과 이름까지 정하면 좋아요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 요청에 따라 지금 확인한 시각을 새 이력으로 누적합니다.",
+  "optionalLabel": "다음 구현",
+  "checklistKind": "optional",
+  "unchanged": true,
+  "revisionId": "20261207t082932z",
+  "reviewedAt": "2026-12-07T08:29:32Z",
+  "previousRevision": "20261207t080430z"
+}
