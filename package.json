@@ -5,6 +5,8 @@
   "description": "학생 GitHub 코드 리뷰 공유 사이트",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "db:sync": "node scripts/supabase-sync.mjs",
+    "db:check": "node scripts/supabase-sync.mjs --check"
   }
 }
