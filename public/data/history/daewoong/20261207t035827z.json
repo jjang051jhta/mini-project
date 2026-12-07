@@ -1,0 +1,97 @@
+{
+  "id": "daewoong",
+  "student": "heyjh95",
+  "repository": "heyjh95/DAEWOONG",
+  "title": "DAEWOONG 기업 웹사이트",
+  "description": "메인 슬라이드와 뉴스 자동 전환·탐색 연결 코드 리뷰",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "1bba64cf3e262bc0cece5a6f0c8380c8c34308d4",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "메인 슬라이드 · 뉴스 전환 · 배포 CSS",
+  "verification": "이번 실행: 실제 기본 브랜치와 새 커밋을 조회하고 직전 검토와 비교했습니다. 고정 커밋의 HTML·SCSS·생성 CSS와 연결된 JavaScript를 읽었습니다. 브라우저·클릭·키보드·화면별 배치는 실행하지 않았습니다. HTML이 실제 연결하는 layout.min.css도 읽었으며 공개 scss/_reset.css HTTP 조회 결과는 404였습니다.",
+  "scopeNote": "파일과 줄 번호는 검토 커밋의 소스 근거입니다. 코드상 동작과 실제 실행 결과를 구분하고 이전 화면 관찰을 이번 결과로 사용하지 않습니다. 과제 명세 없이 점수·완성도를 판단하지 않습니다.",
+  "summary": "메인 슬라이드를 구현하고 뉴스 데이터와 탐색 이벤트를 연결했어요. 배포에서 빠지는 reset과 실제 조작 요소의 키보드 접근을 먼저 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "메인 슬라이드 선택자와 초기화 연결",
+      "text": "main-swiper 구조와 해당 범위의 페이지 표시 선택자를 new Swiper에 연결했습니다. 실제 이동은 실행하지 않았습니다.",
+      "path": "js/main.js",
+      "line": 38
+    },
+    {
+      "title": "뉴스 데이터를 배열로 분리",
+      "text": "이미지·제목·본문을 newsData로 나누고 인덱스를 순환하며 이미지와 문구를 갱신합니다.",
+      "path": "js/main.js",
+      "line": 52
+    },
+    {
+      "title": "자동 전환 타이머 중복 방지",
+      "text": "startNewsTimer에서 이전 interval을 지운 뒤 새 타이머를 설정하고 탐색 클릭 뒤 재시작하도록 작성했습니다.",
+      "path": "js/main.js",
+      "line": 99
+    }
+  ],
+  "findings": [
+    {
+      "id": "reset-css-404",
+      "kind": "required",
+      "category": "CSS · GitHub Pages",
+      "title": "배포에서 404가 나는 reset CSS 연결 고치기",
+      "summary": "저장소에는 파일이 있지만, 공개 사이트에서는 로드되지 않아요.",
+      "path": "html/index.html",
+      "line": 27,
+      "problem": "최신 HTML도 ../scss/_reset.css를 연결하며 이번 공개 주소 HTTP 조회도 404였습니다. 새 레이아웃을 추가해도 reset을 읽지 못하는 기존 문제가 남아 있습니다. 실제 기본 여백·목록 점의 렌더링은 이번에 측정하지 않았습니다.",
+      "before": "<link rel=\"stylesheet\" href=\"../scss/_reset.css\" />",
+      "after": "<link rel=\"stylesheet\" href=\"../css/reset.css\" />",
+      "language": "HTML",
+      "hint": "_reset.css를 css/reset.css처럼 밑줄로 시작하지 않는 이름과 경로로 옮기고 HTML의 링크도 함께 바꾸세요. 아래 수정 예시는 파일 이동까지 한 경우의 경로입니다. HTML만 바꾸면 다시 404가 납니다. Jekyll을 사용하지 않는 정적 사이트라면 배포 루트의 .nojekyll 설정을 검토하는 방법도 있습니다.",
+      "question": "로컬에서 파일이 존재하는 것과 배포 사이트에서 같은 주소로 접근할 수 있는 것은 왜 다를까요?",
+      "checks": [
+        "배포 후 Network에서 reset CSS 요청이 200이고 응답 내용이 CSS인지 확인하기",
+        "기본 바깥 여백과 목록 점이 사라지고 작성한 reset 규칙이 적용되는지 확인하기"
+      ]
+    },
+    {
+      "id": "accessible-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 이름과 실제 뉴스 탐색 버튼 보완하기",
+      "summary": "클릭 이벤트가 연결된 뉴스 화살표를 키보드로도 조작하게 해 주세요.",
+      "path": "html/index.html",
+      "line": 34,
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 98,
+          "label": "span 탐색 화살표"
+        },
+        {
+          "path": "js/main.js",
+          "line": 104,
+          "label": "실제 클릭 이벤트"
+        }
+      ],
+      "problem": "로고 alt는 여전히 비어 있습니다. 이번에는 news-prev·news-next span에 실제 클릭 이벤트가 연결됐지만, span에는 기본 버튼 역할·Tab 포커스·Enter/Space 활성화가 없습니다. 따라서 기능을 구현한 탐색 요소에 키보드 조작과 이름을 함께 보완해야 합니다. 실제 키보드 입력은 실행하지 않았습니다.",
+      "before": "<span class=\"material-symbols-outlined btn1 news-prev\"> arrow_back_ios </span>",
+      "language": "HTML",
+      "hint": "로고에는 대웅제약 등 이름을 지정하고 뉴스 화살표는 type=button인 button으로 바꾸세요. 이전 뉴스·다음 뉴스 같은 aria-label과 아이콘의 aria-hidden을 지정하면 기본 키보드 조작을 활용할 수 있습니다.",
+      "question": "장식용 이미지의 빈 alt와 사이트 이름을 전달하는 로고의 alt는 어떤 기준으로 구분할까요?",
+      "checks": [
+        "로고 이름이 보조 도구에 전달되는지 확인하기",
+        "Tab으로 뉴스 버튼에 접근하고 Enter·Space로 이동하기",
+        "버튼 이름과 표시된 뉴스 방향이 맞는지 확인하기"
+      ]
+    }
+  ],
+  "message": "메인 슬라이드와 뉴스 데이터·탐색 이벤트를 연결하고 타이머를 재시작할 때 이전 타이머를 정리한 점이 좋습니다. 공개 reset CSS가 계속 404이므로 게시 경로부터 해결해 주세요. 이번에 클릭 동작을 붙인 뉴스 화살표는 span 대신 이름 있는 button으로 바꿔 키보드에서도 조작되게 하고 로고 alt도 보완해 보세요. 그 뒤 실제 화면에서 헤더와 새 뉴스 배치를 점검하면 좋겠습니다.",
+  "changeSummary": "기존 빈 메인 영역에 Swiper를 추가하고 뉴스 배열·자동 전환·화살표 이벤트를 연결했습니다. 오른쪽 콘텐츠는 세로 이미지 그리드로 재구성했습니다. reset 주소는 이번에도 HTTP 404이며 로고 alt와 실제 뉴스 조작 요소의 키보드 접근은 남아 있습니다. 헤더 배치는 이번에 다시 렌더링하지 않았습니다.",
+  "unchanged": false,
+  "revisionId": "20261207t035827z",
+  "reviewedAt": "2026-12-07T03:58:27.112Z",
+  "previousRevision": "20261207t015925z"
+}
