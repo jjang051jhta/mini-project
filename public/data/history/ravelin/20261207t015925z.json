@@ -1,0 +1,93 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "계정 메뉴 상태 함수와 포커스 충돌 개선 코드 리뷰",
+  "date": "2026-12-07",
+  "branch": "main",
+  "commit": "404e66ff9ca9e7b3ebe1a570670e3d96fc6d2bed",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "계정 메뉴 · 상태 전환 · 메인 문구",
+  "verification": "이번 실행: 실제 기본 브랜치와 새 커밋을 조회하고 직전 검토와 비교했습니다. 고정 커밋의 HTML·SCSS·생성 CSS 및 연결된 JavaScript를 읽었습니다. 브라우저·화면별 배치·실제 입력은 실행하지 않았습니다.",
+  "scopeNote": "현재 커밋에 고정된 소스 근거로 검토했습니다. 화면·입력 영향은 코드상 판단이며 과거 실행 관찰을 이번 관찰로 사용하지 않습니다. 과제 명세 없이 점수나 완성도를 평가하지 않고, 반응형 제안은 배운 경우에 진행하세요.",
+  "summary": "메뉴 상태 갱신을 공통 함수로 모으고 포커스 자동 열기를 제거했어요. 이전 재열림 원인은 개선됐으며 슬라이드 문구와 메뉴 간격을 이어서 점검해 봅시다.",
+  "strengths": [
+    {
+      "title": "열림 상태 갱신을 공통 함수로 통합",
+      "text": "setAccountMenu에서 is-open·aria-expanded·버튼 이름을 함께 바꾸며 클릭·바깥 클릭·Escape·포커스 이탈이 이를 사용합니다.",
+      "path": "js/main.js",
+      "line": 17
+    },
+    {
+      "title": "포커스 복귀의 자동 재열림 원인 제거",
+      "text": "기존 accountButton의 focusin 자동 열기를 제거했습니다. Escape 뒤 focus 호출이 같은 열기 리스너를 다시 실행하던 코드상 원인이 개선됐습니다. 실제 입력 재현은 하지 않았습니다.",
+      "path": "js/main.js",
+      "line": 49
+    },
+    {
+      "title": "표시와 상호작용 상태 연결",
+      "text": "opacity·visibility·pointer-events를 닫힌 상태와 열린 상태에 맞춰 전환하는 CSS를 추가했습니다.",
+      "path": "scss/layout.scss",
+      "line": 140
+    }
+  ],
+  "findings": [
+    {
+      "id": "slide-text-clipped",
+      "kind": "required",
+      "category": "CSS 배치",
+      "title": "메인 영역 밖으로 가려진 슬라이드 문구 배치하기",
+      "summary": "첫 슬라이드 제목과 설명이 잘린 영역에 놓여 있어요.",
+      "path": "scss/layout.scss",
+      "line": 184,
+      "problem": "메인 영역의 height:100vh·overflow:hidden, video의 height:120vh와 영상 뒤 slide-text의 일반 흐름은 유지됩니다. 따라서 문구가 컨테이너 아래에 배치되는 원인이 남아 있습니다. 이전 1440×900 잘림 관찰은 이전 기록이며 이번에는 브라우저로 재측정하지 않았습니다.",
+      "before": ".main-visual { height: 100vh; overflow: hidden; }\n.main-visual video { height: 120vh; }",
+      "hint": "문구를 미디어 위에 겹칠 의도라면 슬라이드를 기준으로 문구를 배치하고, 아래에 놓을 의도라면 컨테이너 높이와 미디어 높이를 함께 조정하세요. 문구를 잘라 숨기는 방식으로 해결하지 않도록 확인해 보세요.",
+      "question": "미디어 다음에 있는 문구는 일반 흐름에서 어디에 배치될까요?",
+      "checks": [
+        "1440×900에서 첫 슬라이드 제목과 설명이 모두 보이는지 확인하기",
+        "다른 슬라이드와 배운 화면 크기에서도 문구가 잘리지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 99,
+          "label": "영상 뒤 문구"
+        },
+        {
+          "path": "scss/layout.scss",
+          "line": 206,
+          "label": "영상 높이 120vh"
+        }
+      ]
+    },
+    {
+      "id": "account-flex-layout",
+      "kind": "optional",
+      "category": "CSS 배치",
+      "title": "계정 메뉴의 세로 간격에 flex가 필요한지 확인하기",
+      "summary": "숨김 방식을 바꿀 때 배치 속성도 함께 유지해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 140,
+      "problem": "display:none과 열린 상태의 display:flex를 제거하면서 flex-direction:column과 gap:12px은 남아 있습니다. 최신 SCSS와 생성 CSS에 login-menu의 display:flex가 없으므로 일반 div의 블록 배치에서는 이 flex 방향·gap 설정이 동작하지 않습니다. 링크는 display:block으로 세로 배치되지만 의도한 간격은 직접 확인해야 합니다. 실제 렌더링은 이번에 하지 않았습니다.",
+      "before": ".login-menu {\n  flex-direction: column;\n  gap: 12px;\n  opacity: 0;\n  visibility: hidden;\n}",
+      "hint": "세로 flex와 gap을 사용할 의도라면 기본 메뉴에 display:flex를 유지하고 opacity·visibility로 열림을 전환하세요. 블록 배치를 유지하려면 형제 간 margin 등 해당 배치 방식에 맞는 간격을 적용할 수 있습니다.",
+      "question": "display를 제거하면 flex-direction과 gap은 어떤 배치 컨텍스트에서 적용될까요?",
+      "checks": [
+        "열린 계정 메뉴의 두 링크 간격이 의도와 맞는지 확인하기",
+        "닫힌 메뉴가 키보드 탐색·클릭에서 제외되는지도 함께 확인하기"
+      ]
+    }
+  ],
+  "message": "상태 갱신을 공통 함수로 모으고 포커스 자동 열기를 제거한 점이 좋습니다. 첫 클릭·Enter·Space와 하위 링크에서 Escape 후 버튼 복귀를 직접 확인해 보세요. 메인 영상 뒤 제목·설명은 100vh 영역 아래로 배치되는 원인이 남아 있으므로 높이와 문구 위치를 함께 조정해 주세요. 계정 메뉴는 숨김 방식 변경 후 gap이 적용되는 배치인지도 확인하면 좋겠습니다.",
+  "changeSummary": "계정 메뉴 상태 갱신을 setAccountMenu로 통합하고 포커스 자동 열기를 제거해 이전 클릭·Escape 충돌 원인을 개선했습니다. Tab 접근과 숨김 전환도 추가했습니다. 슬라이드 문구 배치 원인은 남아 있고, display:flex 제거에 따라 기존 gap·flex-direction의 적용을 점검할 필요가 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261207t015925z",
+  "reviewedAt": "2026-12-07T01:59:25.218Z",
+  "previousRevision": "20261207t002053z"
+}
