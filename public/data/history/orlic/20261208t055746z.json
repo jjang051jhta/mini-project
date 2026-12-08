@@ -1,0 +1,83 @@
+{
+  "id": "orlic",
+  "student": "zo2kim",
+  "repository": "zo2kim/orlic",
+  "title": "ORLIC 브랜드 웹사이트",
+  "description": "갤러리 이미지 복구와 Moments·푸터 추가, SCSS 반영을 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "043ad6136b04dd1f33a57d7f25deed6a3d42e0a7",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "GitHub Pages"
+  ],
+  "scope": "Moments 슬라이드 · 푸터 · 복구 이미지 · Approach 스타일",
+  "verification": "이번 실행에서 기본 브랜치·최신 커밋·직전 대비 diff와 현재 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 전체 파일 트리와 관련 로컬 이미지 경로를 대조했습니다. 브라우저·키보드·영상·슬라이드 동작은 실행하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결 기준의 검토입니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "갤러리 사진4장을 추가하고 Moments 슬라이드를 연결했어요. Approach 스타일도 SCSS에 반영해 이전 과제를 보완했습니다. 이제 남은 visual-speak 파일과 이름을 정리해 봅시다.",
+  "strengths": [
+    {
+      "title": "갤러리 이미지 파일 복구",
+      "text": "기존 HTML이 참조하던 gallery01~04.jpg가 현재 트리에 모두 추가됐습니다. 같은4장을 두 번 배치한 현재8개 항목에 대응합니다. 실제 이미지 로드는 미검증입니다.",
+      "path": "html/index.html",
+      "line": 206
+    },
+    {
+      "title": "Moments 구조와 초기화 연결",
+      "text": "moments-swiper를 선택해 초기화하고 슬라이드 수에 따라 loop·rewind를 나누도록 했습니다. 실제 드래그나 자동 전환은 실행하지 않았습니다.",
+      "path": "js/main.js",
+      "line": 80
+    },
+    {
+      "title": "Approach 스타일 원본 동기화",
+      "text": "기존 CSS에만 있던 좌우 grid·배경·progressbar·navigation 규칙을 SCSS에도 반영했습니다. 이전 스타일 소스 불일치를 보완했습니다.",
+      "path": "scss/layout.scss",
+      "line": 356
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing-images",
+      "kind": "required",
+      "category": "정적 파일 경로",
+      "title": "남은 visual-speak 이미지 경로 연결하기",
+      "summary": "갤러리4개는 복구됐고 음성 아이콘 참조1개가 남았어요.",
+      "path": "html/index.html",
+      "line": 93,
+      "problem": "현재 전체 트리에 갤러리4개와 새 푸터 이미지는 모두 존재합니다. 다만 images/main/m_visual_speak.png는 여전히 없고 HTML의 visual-speak가 이 파일을 참조합니다. 해결된 갤러리 경로를 미해결로 복사하지 않았습니다. 공개 HTTP·화면은 이번에 확인하지 않았습니다.",
+      "before": "<img src=\"../images/main/m_visual_speak.png\" alt=\"\">",
+      "hint": "실제 사용할 파일을 저장소에 추가하거나 존재하는 파일의 경로·대소문자로 수정하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "visual-speak에 사용할 실제 파일 경로·대소문자 일치시키기",
+        "게시 후 해당 이미지 요청 성공과 실제 표시 확인하기"
+      ]
+    },
+    {
+      "id": "image-link-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "summary": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "path": "html/index.html",
+      "line": 92,
+      "problem": "visual-speak 링크 안에는 alt가 빈 이미지 하나만 있어 링크의 접근성 이름이 비어 있습니다. 파일을 복구한 뒤 실제 역할에 맞는 이름도 필요합니다.",
+      "before": "<a href=\"#\" class=\"visual-speak\"><img src=\"../images/main/m_visual_speak.png\" alt=\"\"></a>",
+      "hint": "이동 링크라면 목적을 나타내는 alt나 aria-label을 쓰세요. 영상 음소거 같은 동작이라면 button과 상태 갱신이 적절합니다. 현재 역할을 정한 뒤 구현하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "링크 또는 버튼 역할이 의도와 맞는지 확인하기",
+        "접근성 트리에서 의미 있는 이름 확인하기"
+      ]
+    }
+  ],
+  "message": "갤러리4장과 Approach SCSS 반영을 확인했어요. 남은 m_visual_speak.png를 실제 파일과 연결해 주세요. 이 요소가 영상 음소거 같은 동작이라면 이름·상태를 가진 button으로, 이동이라면 목적지가 있는 링크로 역할을 정해 보세요.",
+  "changeSummary": "gallery01~04.jpg와 푸터 SVG2개를 추가하고 Moments를8개 항목의 Swiper로 구성했습니다. 이전 누락5개 중 갤러리4개가 해결되어 현재 없는 파일은 m_visual_speak.png1개입니다. 새 Approach 스타일도 SCSS에 반영해 원본 동기화 과제는 제외했습니다.",
+  "optionalLabel": "다음 구현",
+  "checklistKind": "optional",
+  "unchanged": false,
+  "revisionId": "20261208t055746z",
+  "reviewedAt": "2026-12-08T05:57:46.276Z",
+  "previousRevision": "20261208t035844z"
+}

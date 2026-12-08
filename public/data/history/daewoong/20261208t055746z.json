@@ -1,0 +1,134 @@
+{
+  "id": "daewoong",
+  "student": "heyjh95",
+  "repository": "heyjh95/DAEWOONG",
+  "title": "DAEWOONG 기업 웹사이트",
+  "description": "소개 페이지 추가와 메인에서의 연결, 공통 reset 경로를 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "3c65a48776c8b0da1f35a577214364573e7633fa",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "새 소개 페이지 · 연혁·성과 코드 · 페이지 연결 · 기존 메인 과제",
+  "verification": "이번 실행에서 기본 브랜치·최신 커밋·직전 대비 diff와 현재 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 전체 파일 트리와 관련 로컬 이미지 경로를 대조했습니다. 브라우저·키보드·영상·슬라이드 동작은 실행하지 않았습니다. 새 about.html·about.scss·about.css·about.js와 HTML의 about.min.css 연결도 확인했습니다. 공개 index.html·about.html은 HTTP200이며 두 문서에 _reset.css 참조가 남아 있고 해당 CSS는 HTTP404임을 이번에 조회했습니다. HTTP 확인과 브라우저 실행은 구분합니다.",
+  "scopeNote": "코드와 파일 간 연결 기준의 검토입니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "소개 페이지에 연혁·핵심 역량·성과·사업·계열사 정보를 추가했어요. 새 페이지를 메인의 소개 링크와 연결하고 두 페이지가 공통으로 읽는 reset CSS 경로를 먼저 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "의미 있는 연혁 버튼과 이미지 설명",
+      "text": "연혁 이전·다음에 button·aria-label을 사용하고 사진에 구체적인 alt를 작성했습니다. 현재 해당 이미지 파일도 모두 존재합니다.",
+      "path": "html/about.html",
+      "line": 88
+    },
+    {
+      "title": "연혁 시간과 이동량을 분리",
+      "text": "requestAnimationFrame의 시간 차로 이동량을 계산하고 탭 복귀 시 시간 간격을 제한합니다. 복제 항목에는 aria-hidden을 붙여 반복 내용을 구분했습니다. 실제 흐름은 미검증입니다.",
+      "path": "js/about.js",
+      "line": 27
+    },
+    {
+      "title": "성과 카운터를 한 번만 실행하도록 구성",
+      "text": "관찰 항목이 보이면 unobserve한 뒤 카운트를 시작하고 원래 숫자의 소수 자릿수를 유지하도록 작성했습니다.",
+      "path": "js/about.js",
+      "line": 64
+    }
+  ],
+  "findings": [
+    {
+      "id": "reset-css-404",
+      "kind": "required",
+      "category": "CSS · GitHub Pages",
+      "title": "배포에서 404가 나는 reset CSS 연결 고치기",
+      "summary": "저장소에는 파일이 있지만, 공개 사이트에서는 로드되지 않아요.",
+      "path": "html/index.html",
+      "line": 31,
+      "problem": "현재 메인 HTML과 새 about.html 모두 ../scss/_reset.css를 참조합니다. 이번 공개 조회에서 두 문서는 HTTP200이지만 해당 CSS는 HTTP404였습니다. 새 소개 페이지까지 공통 reset 경로 문제를 함께 보완해야 합니다. 실제 기본 여백·목록 표시는 측정하지 않았습니다.",
+      "before": "<link rel=\"stylesheet\" href=\"../scss/_reset.css\" />",
+      "after": "<link rel=\"stylesheet\" href=\"../css/reset.css\" />",
+      "language": "HTML",
+      "hint": "_reset.css를 css/reset.css처럼 밑줄로 시작하지 않는 이름과 경로로 옮기고 HTML의 링크도 함께 바꾸세요. 아래 수정 예시는 파일 이동까지 한 경우의 경로입니다. HTML만 바꾸면 다시 404가 납니다. Jekyll을 사용하지 않는 정적 사이트라면 배포 루트의 .nojekyll 설정을 검토하는 방법도 있습니다.",
+      "question": "로컬에서 파일이 존재하는 것과 배포 사이트에서 같은 주소로 접근할 수 있는 것은 왜 다를까요?",
+      "checks": [
+        "배포 후 Network에서 reset CSS 요청이 200이고 응답 내용이 CSS인지 확인하기",
+        "기본 바깥 여백과 목록 점이 사라지고 작성한 reset 규칙이 적용되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/about.html",
+          "line": 29,
+          "label": "새 소개 페이지의 같은 reset 참조"
+        }
+      ]
+    },
+    {
+      "id": "accessible-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 이름과 실제 뉴스 탐색 버튼 보완하기",
+      "summary": "클릭 이벤트가 연결된 뉴스 화살표를 키보드로도 조작하게 해 주세요.",
+      "path": "html/index.html",
+      "line": 38,
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 124,
+          "label": "기존 뉴스 span"
+        },
+        {
+          "path": "html/about.html",
+          "line": 37,
+          "label": "새 소개 페이지의 헤더 로고"
+        },
+        {
+          "path": "html/about.html",
+          "line": 88,
+          "label": "기본 버튼을 쓴 새 연혁 컨트롤"
+        }
+      ],
+      "problem": "메인과 새 소개 페이지의 헤더 로고 alt가 비어 있습니다. 메인 뉴스 화살표도 여전히 span에 클릭만 연결되어 기본 Tab 포커스·버튼 키보드 활성화가 없습니다. 새 연혁 버튼은 button·aria-label로 보완되어 있으므로 기존 뉴스 버튼과 구분합니다. 실제 키보드는 실행하지 않았습니다.",
+      "before": "<span class=\"material-symbols-outlined btn1 news-prev\"> arrow_back_ios </span>",
+      "language": "HTML",
+      "hint": "로고에는 대웅제약 등 이름을 지정하고 뉴스 화살표는 type=button인 button으로 바꾸세요. 이전 뉴스·다음 뉴스 같은 aria-label과 아이콘의 aria-hidden을 지정하면 기본 키보드 조작을 활용할 수 있습니다.",
+      "question": "장식용 이미지의 빈 alt와 사이트 이름을 전달하는 로고의 alt는 어떤 기준으로 구분할까요?",
+      "checks": [
+        "로고 이름이 보조 도구에 전달되는지 확인하기",
+        "Tab으로 뉴스 버튼에 접근하고 Enter·Space로 이동하기",
+        "버튼 이름과 표시된 뉴스 방향이 맞는지 확인하기"
+      ]
+    },
+    {
+      "id": "about-page-link",
+      "kind": "required",
+      "category": "페이지 연결",
+      "title": "메인 소개 링크에서 새 페이지로 이동시키기",
+      "summary": "소개 문서는 생겼지만 메인 링크의 목적지가 아직 비어 있어요.",
+      "path": "html/index.html",
+      "line": 287,
+      "problem": "현재 html/about.html이 새로 추가되어 공개 HTTP200임을 확인했습니다. 그러나 메인의 기업정보·WHO IS DAEWOONG·푸터 소개 링크에는 about.html을 가리키는 경로가 없고 href가 비어 있습니다. 문서가 있어도 이 경로로 사용자가 새 소개 페이지에 도달할 수 없습니다. 실제 클릭은 실행하지 않았습니다.",
+      "before": "<a href=\"\">WHO IS DAEWOONG…</a>",
+      "hint": "소개 페이지로 가야 하는 링크를 정해 같은 html 폴더의 about.html을 연결하세요. about.html의 홈 링크는 index.html을 가리키므로 메인→소개→홈의 왕복 경로를 확인해 보세요.",
+      "question": "두 HTML이 같은 폴더에 있을 때 소개 페이지로 가는 상대 주소는 어떻게 작성할까요?",
+      "checks": [
+        "메인 기업정보·소개 링크의 실제 목적지를 지정하기",
+        "공유된 메인 주소에서 소개 페이지에 도달하는지 확인하기",
+        "소개 페이지의 홈 링크로 되돌아오는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/about.html",
+          "line": 62,
+          "label": "소개 페이지의 홈 복귀 링크"
+        }
+      ]
+    }
+  ],
+  "message": "새 소개 페이지의 연혁 버튼과 사진 alt를 잘 구분했어요. 메인에서 about.html로 가는 링크를 연결하고 두 문서의 reset404를 함께 고쳐 보세요. 헤더 로고·기존 뉴스 버튼도 새 연혁처럼 이름과 키보드 조작을 보완해 주세요. 이전 문화 첫 탭의 인물 이름과 본문 데이터 일치도 계속 확인하면 좋아요.",
+  "changeSummary": "소개 페이지와 이미지·연혁 흐름·성과 카운터를 추가하고 메인 사이드바 위치·가이드 높이를 조정했습니다. 새 about.html은 공개 HTTP200이지만 메인 소개 링크는 href가 비어 있어 연결이 필요합니다. 기존 reset404·헤더 로고/뉴스 조작 문제와 첫 문화 탭의 이름·인물 불일치도 남아 있습니다. 이번 우선 과제는 경로·컨트롤·새 페이지 연결로 정했습니다.",
+  "unchanged": false,
+  "revisionId": "20261208t055746z",
+  "reviewedAt": "2026-12-08T05:57:46.276Z",
+  "previousRevision": "20261208t035844z"
+}
