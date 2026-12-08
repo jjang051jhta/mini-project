@@ -1,0 +1,107 @@
+{
+  "id": "orlic",
+  "student": "zo2kim",
+  "repository": "zo2kim/orlic",
+  "title": "ORLIC 브랜드 웹사이트",
+  "description": "Approach 슬라이드 초기화 보완과 새 좌우 레이아웃을 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "420815b9dee4569f2cd8fcc73aa85f9a7e3b4ad4",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "GitHub Pages"
+  ],
+  "scope": "Approach 초기화 · 새 레이아웃 · CSS/SCSS 동기화 · 이미지 경로",
+  "verification": "이번 수동 실행에서 저장소 정보·실제 기본 브랜치·최신 커밋과 직전 검토 대비 변경 파일을 확인하고 현재 커밋의 HTML·SCSS·실제 연결된layout.css·JavaScript를 읽었습니다. 현재 전체 파일 트리와 HTML·CSS의 관련 이미지 경로를 대조했습니다. 브라우저·키보드·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결을 기준으로 검토했습니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "Approach 초기화와 이전·다음 버튼을 연결해 기존 과제를 보완했어요. 새 스타일을 SCSS에도 옮기고, 여전히 없는 이미지 경로를 먼저 정리해 봅시다.",
+  "strengths": [
+    {
+      "title": "Approach 초기화와 조작 연결 보완",
+      "text": "새 .approach-swiper 선택자로 별도 초기화하고 Approach 안의 navigation·progressbar를 지정했습니다. 이전의 초기화 누락을 코드상 보완했습니다. 실제 전환은 미검증입니다.",
+      "path": "js/main.js",
+      "line": 66
+    },
+    {
+      "title": "이름 있는 기본 버튼과 이미지 파일 추가",
+      "text": "이전·다음에 type=button과 aria-label을 지정했습니다. 새 배경·삽화4개도 현재 트리에 존재해 HTML·CSS 참조와 일치합니다.",
+      "path": "html/index.html",
+      "line": 197
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing-images",
+      "kind": "required",
+      "category": "정적 파일 경로",
+      "title": "저장소에 없는 이미지 경로 연결 고치기",
+      "summary": "저장소에 없는 이미지 경로 연결 고치기",
+      "path": "html/index.html",
+      "line": 206,
+      "problem": "이번 현재 커밋에도 gallery01.jpg~gallery04.jpg와 m_visual_speak.png가 없습니다. 새 Approach 배경·삽화4개는 모두 있지만 기존5개 참조의 해결과는 별개입니다. 현재 HTML은 없는5개를 계속 참조하며 배포 HTTP는 이번에 조회하지 않았습니다.",
+      "before": "<img src=\"../images/main/gallery01.jpg\" alt=\"\">",
+      "hint": "실제 사용할 파일을 저장소에 추가하거나 존재하는 파일의 경로·대소문자로 수정하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "5개 이미지 경로와 저장소 파일명을 대조하기",
+        "배포 후 Network에서 이미지 요청 성공과 실제 이미지 표시 확인하기"
+      ]
+    },
+    {
+      "id": "image-link-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "summary": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "path": "html/index.html",
+      "line": 92,
+      "problem": "visual-speak 링크 안에는 alt가 빈 이미지 하나만 있어 링크의 접근성 이름이 비어 있습니다. 파일을 복구한 뒤 실제 역할에 맞는 이름도 필요합니다.",
+      "before": "<a href=\"#\" class=\"visual-speak\"><img src=\"../images/main/m_visual_speak.png\" alt=\"\"></a>",
+      "hint": "이동 링크라면 목적을 나타내는 alt나 aria-label을 쓰세요. 영상 음소거 같은 동작이라면 button과 상태 갱신이 적절합니다. 현재 역할을 정한 뒤 구현하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "링크 또는 버튼 역할이 의도와 맞는지 확인하기",
+        "접근성 트리에서 의미 있는 이름 확인하기"
+      ]
+    },
+    {
+      "id": "approach-scss-sync",
+      "kind": "optional",
+      "category": "스타일 소스 관리",
+      "title": "새 Approach 스타일을 SCSS 원본에도 반영하기",
+      "summary": "CSS와 SCSS의 Approach 구조가 달라졌어요.",
+      "path": "scss/layout.scss",
+      "line": 356,
+      "problem": "HTML이 읽는 layout.css에는 새 좌우 grid·approach-visual·approach-slider·illust·progressbar·navigation 규칙이 있지만 SCSS는 예전 전체 이미지·.txt·bullet 규칙을 유지합니다. 현재 새 CSS가 곧바로 잘못됐다는 뜻은 아닙니다. 이후 이 SCSS로 layout.css를 다시 생성하면 새 구조용 스타일을 잃을 수 있습니다. 재컴파일은 실행하지 않았습니다.",
+      "before": ".approach {\n  .swiper-slide { height: 80vh; min-height: 560px; }\n  .swiper-pagination { bottom: 32px; }\n}",
+      "hint": "새 HTML 구조에 맞는 Approach 스타일을 SCSS에 옮겨 원본으로 관리하고 CSS를 다시 생성해 보세요. 생성 전후 diff에서 새 배경·grid·버튼 규칙이 유지되는지 확인하세요.",
+      "question": "CSS를 직접 고친 뒤 예전 SCSS를 다시 컴파일하면 어느 파일의 내용이 결과물에 남을까요?",
+      "checks": [
+        "SCSS에 approach-visual·approach-slider·illust 등 새 구조 반영하기",
+        "재생성된 CSS에도 grid·progressbar·navigation 규칙 유지 확인하기",
+        "이후 화면에서 좌우 배치와 버튼 위치 확인하기"
+      ],
+      "related": [
+        {
+          "path": "css/layout.css",
+          "line": 366,
+          "label": "새 Approach CSS"
+        },
+        {
+          "path": "html/index.html",
+          "line": 169,
+          "label": "새 좌우 구조"
+        }
+      ]
+    }
+  ],
+  "message": "Approach Swiper와 이름 있는 이전·다음 버튼을 연결한 점을 확인했어요. 새 레이아웃을 SCSS에도 반영해 재컴파일 때 사라지지 않게 해 보세요. 기존 누락 이미지5개를 연결하고 visual-speak의 역할에 맞는 이름도 넣어 주세요.",
+  "changeSummary": "Approach를 왼쪽 고정 이미지·오른쪽 슬라이드로 나누고 새 이미지4개, .approach-swiper 초기화·progressbar·navigation을 추가했습니다. 이전 초기화 누락 과제는 제외했습니다. 누락 이미지5개와 visual-speak 이름은 남아 있고, 새 CSS 레이아웃은 SCSS에 반영되지 않았습니다.",
+  "optionalLabel": "다음 구현",
+  "checklistKind": "optional",
+  "unchanged": false,
+  "revisionId": "20261208t034011z",
+  "reviewedAt": "2026-12-08T03:40:11Z",
+  "previousRevision": "20261208t020043z"
+}

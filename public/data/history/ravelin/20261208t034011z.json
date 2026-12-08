@@ -1,0 +1,126 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "December Sale 영역의 배경 파일·슬라이드 연결과 기존 이벤트 과제를 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "cbbe23c0f977a2fcf2e2571de3b75561809d3dec",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "새 December Sale · 배경 경로 · 슬라이드 연결 · 이벤트 해제",
+  "verification": "이번 수동 실행에서 저장소 정보·실제 기본 브랜치·최신 커밋과 직전 검토 대비 변경 파일을 확인하고 현재 커밋의 HTML·SCSS·실제 연결된layout.css·JavaScript를 읽었습니다. 현재 전체 파일 트리와 HTML·CSS의 관련 이미지 경로를 대조했습니다. 브라우저·키보드·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결을 기준으로 검토했습니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "카테고리 제목과 December Sale 콘텐츠를 추가했어요. 새 배경 이미지의 실제 파일과 슬라이드 초기화를 연결하는 것을 먼저 해결해 봅시다.",
+  "strengths": [
+    {
+      "title": "제목을 카테고리 전체 열에 연결",
+      "text": "sales-title을 h2로 추가하고 grid-column:1/-1로 카테고리 그리드의 전체 열을 차지하도록 지정했습니다.",
+      "path": "scss/layout.scss",
+      "line": 265
+    },
+    {
+      "title": "세일 이미지와 설명 구조 분리",
+      "text": "세일의 배경 slider와 텍스트 slider를 구분하고 각 설명에 제목·문단·자세히보기 링크를 넣었습니다. 다음에는 초기화와 두 영역의 선택 상태를 연결해 보세요.",
+      "path": "html/index.html",
+      "line": 179
+    }
+  ],
+  "findings": [
+    {
+      "id": "sale-background-files",
+      "kind": "required",
+      "category": "정적 파일 경로",
+      "title": "세일 배경 이미지의 실제 파일 연결하기",
+      "summary": "새 CSS의 이미지2개가 현재 저장소에 없어요.",
+      "path": "scss/layout.scss",
+      "line": 376,
+      "problem": "새 .visual21·.visual22는 CSS 기준 ../images/visual21.jpg·visual22.jpg를 참조합니다. 현재 전체 트리에는 images/visual21.jpg와 images/visual22.jpg가 없고 같은 파일명의 다른 위치도 확인되지 않았습니다. 빈 li의 배경이므로 의도한 세일 사진을 그릴 파일부터 연결해야 합니다. 배포 HTTP·실제 화면은 확인하지 않았습니다.",
+      "before": ".visual21 { background-image: url(\"../images/visual21.jpg\"); }\n.visual22 { background-image: url(\"../images/visual22.jpg\"); }",
+      "hint": "실제 사용할 파일을 images에 추가하거나 현재 존재하는 이미지 경로로 바꾸세요. scss 파일의 위치가 아니라 생성 CSS의 위치를 기준으로 URL이 해석되는지 확인해 보세요.",
+      "question": "CSS 안의 상대 이미지 주소는 HTML과 CSS 중 어느 파일을 기준으로 해석될까요?",
+      "checks": [
+        "실제 사용할 사진2개의 경로·대소문자와 CSS 참조 일치시키기",
+        "CSS를 다시 생성해 경로가 유지되는지 확인하기",
+        "게시 후 Network 성공과 실제 배경 표시 확인하기"
+      ],
+      "related": [
+        {
+          "path": "css/layout.css",
+          "line": 333,
+          "label": "생성 CSS의 배경 경로"
+        }
+      ]
+    },
+    {
+      "id": "sale-slider-init",
+      "kind": "required",
+      "category": "HTML · JavaScript 연결",
+      "title": "새 세일 슬라이드와 이동 버튼 연결하기",
+      "summary": "새 구조에 해당하는 초기화 코드가 아직 없어요.",
+      "path": "html/index.html",
+      "line": 181,
+      "problem": "새 .december-sale .slider와 .txt-slider에는 wrapper·slide가 있지만 현재 JS는 기존 .swiper만 초기화합니다. 새 두 컨테이너에는 .swiper 클래스도 없어 기존 선택자 대상이 아닙니다. 새 .btn-prev·.btn-next에도 연결된 navigation 설정이나 클릭 처리 코드가 없습니다. 실제 클릭은 실행하지 않았습니다.",
+      "before": "<div class=\"slider\"><ul class=\"swiper-wrapper\">…</ul></div>\n<div class=\"txt-slider\"><div class=\"swiper-wrapper\">…</div></div>",
+      "hint": "세일 전용 선택자로 배경·텍스트 슬라이드를 초기화하고 버튼을 해당 인스턴스 navigation에 연결하세요. 두 영역이 같은 항목을 표시하도록 연동하는 방법을 학습 범위에 맞게 정하세요. 아이콘 버튼에는 ‘이전 세일’·‘다음 세일’ 같은 aria-label도 지정해 보세요.",
+      "question": "배경 사진과 설명을 같은 세일 항목으로 유지하려면 어느 선택 상태를 함께 바꿔야 할까요?",
+      "checks": [
+        "세일 전용 슬라이더 초기화 여부 확인하기",
+        "이전·다음 버튼으로 사진과 설명이 같은 항목으로 이동하는지 확인하기",
+        "기존 메인 비주얼과 세일의 제어가 서로 간섭하지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 95,
+          "label": "기존 메인 Swiper만 초기화"
+        },
+        {
+          "path": "html/index.html",
+          "line": 212,
+          "label": "새 navigation 버튼"
+        }
+      ]
+    },
+    {
+      "id": "touch-listener-removal",
+      "kind": "required",
+      "category": "JavaScript 이벤트",
+      "title": "등록한 함수와 같은 함수로 이벤트 해제하기",
+      "summary": "새 익명 함수를 넘기면 기존 리스너가 제거되지 않아요.",
+      "path": "js/main.js",
+      "line": 159,
+      "problem": "현재도 mouseenter·mouseleave는 익명 함수로 등록한 뒤 터치 분기에서 새 익명 함수를 removeEventListener에 전달합니다. 따옴표 서식만 바뀌었고 함수 참조는 여전히 달라 기존 리스너가 제거되지 않습니다. 특정 기기의 hover 발생 여부는 실행하지 않았습니다.",
+      "before": "swiperContainer.removeEventListener('mouseenter', () => {\n  swiper.autoplay.stop();\n});",
+      "hint": "진입·이탈 처리 함수를 변수나 이름 있는 함수로 선언하고 등록과 해제에 같은 참조를 사용하세요. 처음부터 필요한 환경에만 등록할 수도 있습니다. 마우스와 터치를 함께 쓰는 기기의 원하는 동작도 정해 보세요.",
+      "question": "내용이 같은 화살표 함수 두 개는 JavaScript에서 같은 함수 객체일까요?",
+      "checks": [
+        "등록과 해제가 정확히 같은 함수 참조를 사용하는지 확인하기",
+        "터치 감지 분기가 실행됐을 때 hover 핸들러가 남는지 점검하기",
+        "마우스·터치 혼합 입력 환경의 원하는 정지·재개 동작 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 143,
+          "label": "처음 등록한 진입 리스너"
+        },
+        {
+          "path": "js/main.js",
+          "line": 151,
+          "label": "처음 등록한 이탈 리스너"
+        }
+      ]
+    }
+  ],
+  "message": "새 세일의 배경 사진2개를 실제 파일과 연결하고 배경·설명 슬라이더를 별도로 초기화해 주세요. 이전·다음 버튼으로 두 영역이 함께 바뀌도록 연결하면 좋아요. 기존 터치 분기의 이벤트 해제도 등록한 함수와 같은 참조를 사용하도록 고쳐 보세요.",
+  "changeSummary": "카테고리 전체 열 제목과 December Sale의 이미지·텍스트 slider 구조, 이전·다음 버튼·롤링 문구를 추가했습니다. 현재 js/main.js는 바뀌지 않아 새 slider를 초기화하지 않습니다. CSS가 참조한 images/visual21.jpg·visual22.jpg도 현재 트리에 없습니다. 기존 익명 함수 이벤트 해제 문제도 남아 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261208t034011z",
+  "reviewedAt": "2026-12-08T03:40:11Z",
+  "previousRevision": "20261208t020043z"
+}
