@@ -1200,6 +1200,66 @@
       "requiredCount": 1,
       "file": "data/history/ravelin/20261207t082932z.json",
       "sha256": "6f5c1c4bfa53efc7072ea103c8051e5ad57b9257e07aa5ff60c3b5f7e8e02490"
+    },
+    {
+      "reviewId": "gik",
+      "revisionId": "20261208t002241z",
+      "reviewedAt": "2026-12-08T00:22:41.633Z",
+      "commit": "4d896eb22c141c0eb7ba44e5ff905c420c2056ed",
+      "unchanged": true,
+      "requiredCount": 2,
+      "file": "data/history/gik/20261208t002241z.json",
+      "sha256": "8c2e0374e4746887962c84401c6107473581da1dc20f8ad509178f3a4b1bc6a3"
+    },
+    {
+      "reviewId": "aimos",
+      "revisionId": "20261208t002241z",
+      "reviewedAt": "2026-12-08T00:22:41.633Z",
+      "commit": "5682454257be93340527eb72bf53c7291fd1683f",
+      "unchanged": true,
+      "requiredCount": 3,
+      "file": "data/history/aimos/20261208t002241z.json",
+      "sha256": "9c3fc82b4daf85fda5ada30753347d0e9d04bcb38b74bd989029b1b1aeada958"
+    },
+    {
+      "reviewId": "daewoong",
+      "revisionId": "20261208t002241z",
+      "reviewedAt": "2026-12-08T00:22:41.633Z",
+      "commit": "6e29a81288c79cbfefe9ac537d14d3ed6488251d",
+      "unchanged": true,
+      "requiredCount": 3,
+      "file": "data/history/daewoong/20261208t002241z.json",
+      "sha256": "686f0efebff8d1ddc18893b32bbd7320f358d809c86f064e6c91dbfa690b2613"
+    },
+    {
+      "reviewId": "orlic",
+      "revisionId": "20261208t002241z",
+      "reviewedAt": "2026-12-08T00:22:41.633Z",
+      "commit": "dd4ec6686476234408963bcb74226b1e4f608a3a",
+      "unchanged": true,
+      "requiredCount": 3,
+      "file": "data/history/orlic/20261208t002241z.json",
+      "sha256": "0009b83dba23bb638fba1b55b47abeb66502a87bbad5b8bf2fe615ae1dc599ac"
+    },
+    {
+      "reviewId": "allinkbeauty",
+      "revisionId": "20261208t002241z",
+      "reviewedAt": "2026-12-08T00:22:41.633Z",
+      "commit": "6443f9e8f8f117b409559c335331fbd5577a380b",
+      "unchanged": true,
+      "requiredCount": 2,
+      "file": "data/history/allinkbeauty/20261208t002241z.json",
+      "sha256": "e659c5749ff29ca79c95cfdcdccc6d0160a42dec5933f80e3db6c293d64cc35b"
+    },
+    {
+      "reviewId": "ravelin",
+      "revisionId": "20261208t002241z",
+      "reviewedAt": "2026-12-08T00:22:41.633Z",
+      "commit": "1ec9dd37bb8c05c73097882f873e7fd56b30ddca",
+      "unchanged": false,
+      "requiredCount": 1,
+      "file": "data/history/ravelin/20261208t002241z.json",
+      "sha256": "691321a41670369f9389a2e1d25cfe57c18162b0171e3a9825feb0b9d13ac418"
     }
   ]
 }
