@@ -1,0 +1,101 @@
+{
+  "id": "orlic",
+  "student": "zo2kim",
+  "repository": "zo2kim/orlic",
+  "title": "ORLIC 브랜드 웹사이트",
+  "description": "화면 너비에 따른 마퀴 반복 생성과 브랜드 소개 변경을 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "cf9a8382798a1fb88286561f874299b5e0aacb5b",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "GitHub Pages"
+  ],
+  "scope": "마퀴 반복 · 브랜드 소개 · 이미지 경로 · Approach 연결",
+  "verification": "이번 실행에서 저장소 정보·실제 기본 브랜치·최신 커밋과 직전 검토 대비 변경 파일을 확인하고 현재 커밋의 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 전체 파일 트리와 HTML의 로컬 src 경로도 대조했습니다. 브라우저·키보드·터치·영상 재생·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결을 기준으로 검토했습니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "폰트 로드 뒤 마퀴 너비를 측정하고 같은 묶음을 복제하도록 확장했어요. 현재도 없는 이미지 경로 5개와 연결되지 않은 Approach 슬라이드를 먼저 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "폰트 로드 후 반복 폭 계산",
+      "text": "document.fonts.ready 뒤에 원본 묶음의 폭을 측정해 화면보다 긴 반복 묶음을 생성하도록 했습니다. 실제 이음새나 리사이즈 애니메이션은 미검증입니다.",
+      "path": "js/main.js",
+      "line": 61
+    },
+    {
+      "title": "이동 거리로 마퀴 재생 시간 계산",
+      "text": "복제한 한 묶음의 너비를 SPEED로 나눠 animationDuration을 지정합니다. 반복 길이가 달라져도 같은 이동 속도를 유지하려는 계산을 분리했습니다.",
+      "path": "js/main.js",
+      "line": 58
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing-images",
+      "kind": "required",
+      "category": "정적 파일 경로",
+      "title": "저장소에 없는 이미지 경로 연결 고치기",
+      "summary": "저장소에 없는 이미지 경로 연결 고치기",
+      "path": "html/index.html",
+      "line": 202,
+      "problem": "이번 검토 커밋의 전체 트리에도 images/main/gallery01.jpg~gallery04.jpg와 m_visual_speak.png가 없습니다. 현재 HTML은 이 5개를 계속 참조합니다. 새 info_bg.jpg 추가는 이 파일명들과 연결되지 않으므로 기존 경로 문제의 해결로 판단하지 않았습니다. 배포 HTTP는 재조회하지 않았습니다.",
+      "before": "<img src=\"../images/main/gallery01.jpg\" alt=\"\">",
+      "hint": "실제 사용할 파일을 저장소에 추가하거나 존재하는 파일의 경로·대소문자로 수정하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "5개 이미지 경로와 저장소 파일명을 대조하기",
+        "배포 후 Network에서 이미지 요청 성공과 실제 이미지 표시 확인하기"
+      ]
+    },
+    {
+      "id": "image-link-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "summary": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "path": "html/index.html",
+      "line": 92,
+      "problem": "visual-speak 링크 안에는 alt가 빈 이미지 하나만 있어 링크의 접근성 이름이 비어 있습니다. 파일을 복구한 뒤 실제 역할에 맞는 이름도 필요합니다.",
+      "before": "<a href=\"#\" class=\"visual-speak\"><img src=\"../images/main/m_visual_speak.png\" alt=\"\"></a>",
+      "hint": "이동 링크라면 목적을 나타내는 alt나 aria-label을 쓰세요. 영상 음소거 같은 동작이라면 button과 상태 갱신이 적절합니다. 현재 역할을 정한 뒤 구현하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "링크 또는 버튼 역할이 의도와 맞는지 확인하기",
+        "접근성 트리에서 의미 있는 이름 확인하기"
+      ]
+    },
+    {
+      "id": "approach-swiper-init",
+      "kind": "required",
+      "category": "JavaScript 연결",
+      "title": "기존 Approach 슬라이드 초기화도 유지하기",
+      "summary": "새 상품 슬라이드와 기존 슬라이드를 각각 연결해 보세요.",
+      "path": "js/main.js",
+      "line": 1,
+      "problem": "현재 JavaScript에는 상품 .main4_slide_wrap > .m4_slide만 초기화합니다. 새 마퀴 코드를 추가했지만 Approach의 .swiper를 초기화하는 호출은 없습니다. HTML에는 Approach의 wrapper·3개 slide·pagination이 남아 있습니다. 실제 전환은 실행하지 않았습니다.",
+      "before": "new Swiper('.main4_slide_wrap > .m4_slide', { /* 상품 설정 */ });",
+      "hint": "상품용과 Approach용 Swiper를 서로 다른 선택자로 각각 초기화하세요. Approach의 pagination도 해당 섹션 안의 요소로 지정해 서로 간섭하지 않도록 해 보세요.",
+      "question": "한 페이지에 서로 다른 슬라이드가 두 개 있을 때 초기화 선택자와 페이지 표시를 어떻게 구분할까요?",
+      "checks": [
+        "Approach 컨테이너가 실제로 초기화되는지 확인하기",
+        "상품과 Approach의 전환·페이지 표시가 서로 영향을 주지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 167,
+          "label": "Approach Swiper 구조"
+        }
+      ]
+    }
+  ],
+  "message": "마퀴의 폰트 로드·너비 측정과 속도 계산을 나눈 점을 확인했어요. 다음에는 없는 이미지 5개를 실제 파일과 연결하고 Approach Swiper도 별도로 초기화해 주세요. visual-speak는 실제 역할을 정한 뒤 링크나 버튼에 목적을 설명하는 이름을 넣어 보세요.",
+  "changeSummary": "브랜드 소개 스타일과 변수 선언을 정리하고 마퀴를 폰트 로드 후 화면 너비에 맞춰 두 묶음으로 생성하도록 변경했습니다. 기존 누락 이미지 5개, 이미지 전용 링크 이름, Approach 초기화 누락은 현재 코드에도 남아 있습니다.",
+  "optionalLabel": "다음 구현",
+  "checklistKind": "optional",
+  "unchanged": false,
+  "revisionId": "20261208t020043z",
+  "reviewedAt": "2026-12-08T02:00:43.290Z",
+  "previousRevision": "20261208t002241z"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "카테고리 이미지 크기·파일 교체와 기존 자동 재생 과제를 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "acda39f8c6293bda793745595f10223da25a03e1",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "카테고리 배치 · 이미지 비율 · 자동 재생 이벤트",
+  "verification": "이번 실행에서 저장소 정보·실제 기본 브랜치·최신 커밋과 직전 검토 대비 변경 파일을 확인하고 현재 커밋의 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 전체 파일 트리와 HTML의 로컬 src 경로도 대조했습니다. 브라우저·키보드·터치·영상 재생·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결을 기준으로 검토했습니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "카테고리 이미지를 박스 너비에 맞추고 이미지 파일을 교체했어요. 자동 재생 이벤트 해제는 그대로 남아 있으며, 주석의 이미지 비율과 실제 계산값도 구분해 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "카테고리 파일명과 이미지 경로 연결",
+      "text": "HTML의 cate05.jpg 참조가 현재 파일 트리에 존재하고 다른 로컬 src 경로도 모두 존재함을 대조했습니다. 실제 화면 로드는 별도 확인이 필요합니다.",
+      "path": "html/index.html",
+      "line": 161
+    },
+    {
+      "title": "카테고리 박스 배치 구조 조정",
+      "text": "cate-box에 세로 flex를 지정하고 cate-img 너비를100%로 변경해 박스의 이미지와 텍스트 구조를 조정했습니다.",
+      "path": "scss/layout.scss",
+      "line": 265
+    }
+  ],
+  "findings": [
+    {
+      "id": "touch-listener-removal",
+      "kind": "required",
+      "category": "JavaScript 이벤트",
+      "title": "등록한 함수와 같은 함수로 이벤트 해제하기",
+      "summary": "새 익명 함수를 넘기면 기존 리스너가 제거되지 않아요.",
+      "path": "js/main.js",
+      "line": 159,
+      "problem": "현재도 mouseenter·mouseleave는 익명 함수로 등록한 뒤 터치 분기에서 새 익명 함수를 removeEventListener에 전달합니다. 따옴표 서식만 바뀌었고 함수 참조는 여전히 달라 기존 리스너가 제거되지 않습니다. 특정 기기의 hover 발생 여부는 실행하지 않았습니다.",
+      "before": "swiperContainer.removeEventListener('mouseenter', () => {\n  swiper.autoplay.stop();\n});",
+      "hint": "진입·이탈 처리 함수를 변수나 이름 있는 함수로 선언하고 등록과 해제에 같은 참조를 사용하세요. 처음부터 필요한 환경에만 등록할 수도 있습니다. 마우스와 터치를 함께 쓰는 기기의 원하는 동작도 정해 보세요.",
+      "question": "내용이 같은 화살표 함수 두 개는 JavaScript에서 같은 함수 객체일까요?",
+      "checks": [
+        "등록과 해제가 정확히 같은 함수 참조를 사용하는지 확인하기",
+        "터치 감지 분기가 실행됐을 때 hover 핸들러가 남는지 점검하기",
+        "마우스·터치 혼합 입력 환경의 원하는 정지·재개 동작 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 143,
+          "label": "처음 등록한 진입 리스너"
+        },
+        {
+          "path": "js/main.js",
+          "line": 151,
+          "label": "처음 등록한 이탈 리스너"
+        }
+      ]
+    },
+    {
+      "id": "autoplay-pause",
+      "kind": "optional",
+      "category": "자동 전환 제어",
+      "title": "마우스 정지에 키보드 읽기 상태도 연결하기",
+      "summary": "hover 멈춤은 추가됐고 키보드 제어는 다음 과제로 남아요.",
+      "path": "js/main.js",
+      "line": 143,
+      "problem": "이전과 달리 마우스를 올리면 자동 전환을 멈추는 코드가 추가됐습니다. 다만 새 제어는 mouseenter·mouseleave에만 연결되고 키보드 포커스나 일시정지 버튼에는 연결되지 않습니다. 자동 재생은 여전히 6초·disableOnInteraction:false이므로 키보드로 내용을 읽거나 페이지 표시를 선택할 때 멈출 방법도 사용자 제어가 수업 범위라면 보완해 보세요. 실제 전환·영상 재생은 미검증입니다.",
+      "before": "swiperContainer.addEventListener('mouseenter', () => {\n  swiper.autoplay.stop();\n});",
+      "hint": "focusin·focusout과 명시적인 정지·재개 버튼 중 학습 범위에 맞는 방법을 선택하세요. 마우스가 나가더라도 포커스나 사용자의 정지 선택이 남아 있으면 바로 재개하지 않도록 상태를 함께 관리해 보세요.",
+      "question": "마우스가 영역 밖으로 이동했지만 키보드 포커스는 안에 있다면 자동 전환을 바로 재개해도 될까요?",
+      "checks": [
+        "사용자 제어가 수업 범위인지 확인하기",
+        "포커스로 읽는 동안과 마우스로 읽는 동안의 동작 비교하기",
+        "정지·재개 상태와 실제 슬라이드 전환을 확인하기"
+      ]
+    },
+    {
+      "id": "category-aspect-ratio",
+      "kind": "optional",
+      "category": "CSS 비율 확인",
+      "title": "이미지 비율의 방향과 주석을 맞추기",
+      "summary": "padding-top:133.3%는 가로4·세로3 비율과 달라요.",
+      "path": "scss/layout.scss",
+      "line": 281,
+      "problem": "현재 width:100%와 padding-top:133.3% 조합에서 높이를 만드는 padding은 기준 폭의 약1.333배입니다. 다른 높이가 없는 현재 박스는 가로:세로가 약3:4인 세로형이며 주석의4:3과 방향이 다릅니다. 의도한 디자인을 몰라 잘못된 방향이라고 단정하지 않습니다. 화면의 실제 비율은 측정하지 않았습니다.",
+      "before": "width: 100%;\npadding-top: 133.3%; // 4:3 비율 효과",
+      "hint": "세로형3:4가 목적이면 주석을 그에 맞추세요. 가로형4:3이 목적이면 높이가 폭의75%가 되도록 정하거나, 배웠다면 aspect-ratio:4/3을 사용해 비교해 보세요.",
+      "question": "가로4·세로3의 박스에서 높이는 가로 폭의 몇 퍼센트일까요?",
+      "checks": [
+        "원하는 비율이 가로형4:3인지 세로형3:4인지 정하기",
+        "의도한 비율에 맞춰 주석 또는 값을 정리하기",
+        "개발자 도구에서 박스 가로·세로 크기와 이미지 잘림 확인하기"
+      ]
+    }
+  ],
+  "message": "카테고리 이미지 파일과 경로가 맞는 것을 확인했어요. 기존 hover 리스너를 해제할 때는 등록에 쓴 함수 참조를 그대로 넘겨 주세요. 이미지가 세로3:4를 의도한 것인지 주석의 가로4:3을 의도한 것인지 정해 값과 설명을 맞추면 좋아요.",
+  "changeSummary": "카테고리 박스를 세로 flex로 바꾸고 이미지 너비100%·padding-top133.3%, cate05.jpg 연결과 버튼 스타일을 변경했습니다. 로컬 이미지 참조는 모두 현재 트리에 존재합니다. 이전 너비 문법·계정 flex 수정은 유지되며 익명 함수 이벤트 해제 문제는 따옴표 변경만 되어 남아 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261208t020043z",
+  "reviewedAt": "2026-12-08T02:00:43.290Z",
+  "previousRevision": "20261208t002241z"
+}

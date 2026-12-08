@@ -1,0 +1,127 @@
+{
+  "id": "daewoong",
+  "student": "heyjh95",
+  "repository": "heyjh95/DAEWOONG",
+  "title": "DAEWOONG 기업 웹사이트",
+  "description": "섹션 바로가기·비즈니스·푸터 추가와 탭 전환 변경을 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "6e29a81288c79cbfefe9ac537d14d3ed6488251d",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "섹션 바로가기 · 뉴스 · 문화 탭 · 비즈니스 이미지 · 푸터",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토 커밋과 동일함을 확인했습니다. 기존 피드백을 유지하며 브라우저·키보드·배포 HTTP 동작은 재검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치를 확인한 기록입니다. 기존 화면 동작을 새로 검증했다고 판단하지 않습니다.",
+  "summary": "섹션 바로가기와 비즈니스 이미지·푸터를 추가하고 탭 전환을 확장했어요. 공개 reset CSS 경로, 뉴스 버튼의 키보드 조작, 첫 탭 이름과 데이터 연결을 우선 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "섹션 링크와 실제 id 연결",
+      "text": "NEWS·CULTURE·BUSINESS·GUIDE 링크를 각 섹션 id에 연결하고 현재 위치에 따라 active를 갱신하도록 작성했습니다.",
+      "path": "html/index.html",
+      "line": 60
+    },
+    {
+      "title": "전환 복제 화면의 중복 탐색 방지",
+      "text": "크로스 디졸브용 복제 패널에 aria-hidden과 inert를 적용해 복제된 링크가 별도로 탐색되지 않도록 고려했습니다. 실제 보조 도구 동작은 미검증입니다.",
+      "path": "js/main.js",
+      "line": 148
+    },
+    {
+      "title": "뉴스 hover 중 타이머 재시작 방지",
+      "text": "isNewsHover 검사로 마우스를 올린 채 화살표를 눌러도 뉴스 타이머가 다시 시작하지 않도록 했습니다.",
+      "path": "js/main.js",
+      "line": 68
+    }
+  ],
+  "findings": [
+    {
+      "id": "reset-css-404",
+      "kind": "required",
+      "category": "CSS · GitHub Pages",
+      "title": "배포에서 404가 나는 reset CSS 연결 고치기",
+      "summary": "저장소에는 파일이 있지만, 공개 사이트에서는 로드되지 않아요.",
+      "path": "html/index.html",
+      "line": 31,
+      "problem": "현재 커밋은 여전히 ../scss/_reset.css를 참조합니다. 이번 공개 문서 조회에서도 이 참조를 확인했고 해당 CSS 주소는 HTTP 404였습니다. 로컬 src 파일 존재와 배포 접근 가능 여부는 별개입니다. 화면 여백·목록 표시는 직접 측정하지 않았습니다.",
+      "before": "<link rel=\"stylesheet\" href=\"../scss/_reset.css\" />",
+      "after": "<link rel=\"stylesheet\" href=\"../css/reset.css\" />",
+      "language": "HTML",
+      "hint": "_reset.css를 css/reset.css처럼 밑줄로 시작하지 않는 이름과 경로로 옮기고 HTML의 링크도 함께 바꾸세요. 아래 수정 예시는 파일 이동까지 한 경우의 경로입니다. HTML만 바꾸면 다시 404가 납니다. Jekyll을 사용하지 않는 정적 사이트라면 배포 루트의 .nojekyll 설정을 검토하는 방법도 있습니다.",
+      "question": "로컬에서 파일이 존재하는 것과 배포 사이트에서 같은 주소로 접근할 수 있는 것은 왜 다를까요?",
+      "checks": [
+        "배포 후 Network에서 reset CSS 요청이 200이고 응답 내용이 CSS인지 확인하기",
+        "기본 바깥 여백과 목록 점이 사라지고 작성한 reset 규칙이 적용되는지 확인하기"
+      ]
+    },
+    {
+      "id": "accessible-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 이름과 실제 뉴스 탐색 버튼 보완하기",
+      "summary": "클릭 이벤트가 연결된 뉴스 화살표를 키보드로도 조작하게 해 주세요.",
+      "path": "html/index.html",
+      "line": 38,
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 124,
+          "label": "뉴스 span 화살표"
+        },
+        {
+          "path": "js/main.js",
+          "line": 73,
+          "label": "뉴스 클릭 이벤트"
+        }
+      ],
+      "problem": "헤더 로고 alt는 여전히 비어 있으며 뉴스 이전·다음 컨트롤도 span에 클릭 이벤트를 연결한 상태입니다. 기본 버튼 역할·Tab 포커스·Enter/Space 활성화가 없으므로 실제 뉴스 탐색 기능을 키보드로도 사용할 수 있게 보완해야 합니다. 새 푸터 로고에 작성한 DAEWOONG 이름은 헤더 로고와 구분했습니다. 실제 키보드는 실행하지 않았습니다.",
+      "before": "<span class=\"material-symbols-outlined btn1 news-prev\"> arrow_back_ios </span>",
+      "language": "HTML",
+      "hint": "로고에는 대웅제약 등 이름을 지정하고 뉴스 화살표는 type=button인 button으로 바꾸세요. 이전 뉴스·다음 뉴스 같은 aria-label과 아이콘의 aria-hidden을 지정하면 기본 키보드 조작을 활용할 수 있습니다.",
+      "question": "장식용 이미지의 빈 alt와 사이트 이름을 전달하는 로고의 alt는 어떤 기준으로 구분할까요?",
+      "checks": [
+        "로고 이름이 보조 도구에 전달되는지 확인하기",
+        "Tab으로 뉴스 버튼에 접근하고 Enter·Space로 이동하기",
+        "버튼 이름과 표시된 뉴스 방향이 맞는지 확인하기"
+      ]
+    },
+    {
+      "id": "tab-content-identity",
+      "kind": "required",
+      "category": "탭 데이터 연결",
+      "title": "첫 탭 이름과 연결된 패널 내용을 맞추기",
+      "summary": "선택한 인물 이름과 표시되는 기사의 인물 이름이 달라요.",
+      "path": "html/index.html",
+      "line": 188,
+      "problem": "첫 탭의 제목은 임상개발팀 | 임보현인데 초기 panel-title과 tabData[0]은 김동현 PL의 기사입니다. 다른 탭을 선택한 뒤 첫 탭으로 돌아와도 index 0의 김동현 내용이 선택됩니다. 새 탭의 표시 이름과 데이터가 서로 다른 대상을 가리키는 코드상 불일치입니다. 실제 클릭은 실행하지 않았으며 기사 자체의 진위는 판단하지 않습니다.",
+      "before": "<h3 class=\"title\">임상개발팀 | 임보현</h3>",
+      "hint": "첫 탭에 보여 줄 대상을 정하고 탭 이름·초기 HTML·tabData[0]의 제목·문단·이미지를 같은 항목으로 맞추세요. 탭 이름까지 배열로 함께 관리하면 이름과 내용이 따로 바뀌는 상황을 줄일 수 있습니다.",
+      "question": "초기 화면과 탭을 다시 선택한 화면이 같은 데이터를 사용하게 하려면 무엇을 한 곳에서 관리할까요?",
+      "checks": [
+        "첫 탭의 이름과 초기 패널 내용이 같은 대상을 설명하는지 확인하기",
+        "다른 탭에서 첫 탭으로 돌아와도 이름과 내용이 맞는지 확인하기",
+        "포커스로 선택하거나 자동으로 돌아온 첫 탭에서도 데이터가 일치하는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 205,
+          "label": "초기 패널 인물"
+        },
+        {
+          "path": "js/main.js",
+          "line": 96,
+          "label": "첫 탭 데이터"
+        }
+      ]
+    }
+  ],
+  "message": "먼저 공개 사이트에서 404인 reset CSS를 로드되는 경로로 옮기고 참조도 바꿔 주세요. 뉴스 span은 이름 있는 button으로 바꾸고 헤더 로고 alt를 채워 보세요. 문화 첫 탭의 임보현 이름과 김동현 본문도 같은 대상으로 맞춰 주세요. 자동 전환을 계속 확장한다면 포커스로 읽는 동안 멈추는 정책도 확인해 보면 좋아요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261208t020043z",
+  "reviewedAt": "2026-12-08T02:00:43.290Z",
+  "previousRevision": "20261208t002241z"
+}
