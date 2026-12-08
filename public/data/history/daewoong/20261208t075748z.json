@@ -1,0 +1,95 @@
+{
+  "id": "daewoong",
+  "student": "heyjh95",
+  "repository": "heyjh95/DAEWOONG",
+  "title": "DAEWOONG 기업 웹사이트",
+  "description": "공통 reset 경로와 로고·소개 링크 보완 결과를 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "db86b2eac1f5f1c992eda9e7303c4563594c8896",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "reset 경로 복구 · 홈/소개 링크 · 뉴스 버튼 · 문화 탭",
+  "verification": "이번 실행에서 기본 브랜치·최신 커밋과 직전 대비 diff를 확인하고 현재 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 전체 파일 트리와 HTML의 로컬 이미지 참조도 대조했습니다. 브라우저·키보드 동작은 실행하지 않았습니다. about.html과 css/reset.css도 읽었습니다. 공개 index.html·about.html은 새 reset 참조를 포함해 HTTP200이며 css/reset.css도 CSS 응답 HTTP200임을 이번에 확인했습니다. HTTP 조회와 화면 조작은 구분합니다.",
+  "scopeNote": "코드와 파일 간 연결 기준의 검토입니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "reset 파일을 공개되는 경로로 옮기고 두 문서의 링크를 수정했어요. 로고 이름·홈 링크와 소개 메뉴 연결도 보완됐습니다. 이제 남은 뉴스 버튼 조작과 문화 첫 탭의 데이터 연결을 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "reset 게시 경로 복구",
+      "text": "실제 파일 이동과 두 HTML의 참조 수정을 함께 했으며 공개 CSS 응답도 HTTP200으로 확인했습니다.",
+      "path": "html/index.html",
+      "line": 31
+    },
+    {
+      "title": "로고 이름과 소개 왕복 경로 보완",
+      "text": "헤더 로고에 대웅제약 홈alt·index.html 링크를 지정하고 기업정보·푸터 소개를 about.html에 연결했습니다. 실제 클릭은 미검증입니다.",
+      "path": "html/index.html",
+      "line": 38
+    }
+  ],
+  "findings": [
+    {
+      "id": "accessible-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "남은 뉴스 화살표를 이름 있는 버튼으로 바꾸기",
+      "summary": "로고는 보완됐고 뉴스 조작의 키보드 경로가 남았어요.",
+      "path": "html/index.html",
+      "line": 124,
+      "problem": "헤더 로고 이름과 홈 링크는 이번에 보완됐습니다. 다만 뉴스 이전·다음은 여전히 span이며 main.js의 클릭 이벤트만 연결됩니다. 기본 Tab 포커스·Enter/Space 버튼 동작이 없어 키보드 조작과 이름을 보완해야 합니다. 실제 키보드는 실행하지 않았습니다.",
+      "before": "<span class=\"material-symbols-outlined btn1 news-prev\"> arrow_back_ios </span>",
+      "hint": "type=button의 button으로 바꾸고 ‘이전 뉴스’·‘다음 뉴스’ aria-label을 지정하세요. 장식 아이콘은 aria-hidden으로 제외하고 기존 클릭 선택자를 유지해 보세요.",
+      "question": "새 연혁의button과 기존 뉴스span은 기본 키보드 동작에서 무엇이 다를까요?",
+      "checks": [
+        "Tab으로 두 뉴스 버튼에 접근하기",
+        "Enter·Space로 이전·다음 뉴스 이동하기",
+        "버튼의 이름이 방향과 맞게 전달되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 73,
+          "label": "기존 뉴스 클릭 연결"
+        }
+      ]
+    },
+    {
+      "id": "tab-content-identity",
+      "kind": "required",
+      "category": "탭 데이터 연결",
+      "title": "첫 문화 탭의 이름과 본문 인물 맞추기",
+      "summary": "탭에는 임보현, 본문에는 김동현으로 남아 있어요.",
+      "path": "html/index.html",
+      "line": 188,
+      "problem": "현재 첫 탭은 ‘임상개발팀 | 임보현’이지만 초기 패널과 tabData[0] 제목은 김동현PL 기사입니다. 새 경로·로고 수정과 별개로 선택 이름과 실제 데이터의 불일치는 그대로입니다. 실제 탭 선택이나 기사 진위는 검증하지 않았습니다.",
+      "before": "<h3 class=\"title\">임상개발팀 | 임보현</h3>",
+      "hint": "첫 항목이 설명할 대상을 정하고 탭 이름·초기 본문·tabData[0]의 제목과 설명을 함께 맞추세요. 초기 화면과 다시 첫 탭으로 돌아온 화면이 같은 대상을 가리키게 해 보세요.",
+      "question": "탭 이름과 본문 데이터를 같은 항목으로 관리하면 어떤 불일치를 줄일 수 있을까요?",
+      "checks": [
+        "첫 탭의 이름과 초기 본문 인물이 일치하는지 확인하기",
+        "다른 탭에서 돌아와도 같은 대상이 표시되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 206,
+          "label": "초기 본문"
+        },
+        {
+          "path": "js/main.js",
+          "line": 96,
+          "label": "첫 탭 데이터"
+        }
+      ]
+    }
+  ],
+  "message": "reset CSS200과 새 로고·소개 메뉴 연결을 확인했어요. 다음에는 뉴스 화살표를 이름 있는button으로 바꾸고, 문화 첫 탭의 임보현 이름과 김동현 본문을 같은 대상으로 맞춰 보세요.",
+  "changeSummary": "reset을 css/reset.css로 이동하고 두 HTML의 참조를 수정했습니다. 공개 CSS200을 확인해 기존404 과제를 제외했습니다. 두 헤더 로고를 이름 있는 홈 링크로 바꾸고 기업정보·푸터 소개를 about.html로 연결해 관련 과제도 제외했습니다. 뉴스span과 문화 첫 탭의 인물 불일치는 남아 있습니다.",
+  "unchanged": false,
+  "revisionId": "20261208t075748z",
+  "reviewedAt": "2026-12-08T07:57:48.301Z",
+  "previousRevision": "20261208t055746z"
+}

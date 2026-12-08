@@ -1,0 +1,96 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "세일 배경 경로와 두 슬라이더 연동 보완을 검토했습니다.",
+  "date": "2026-12-08",
+  "branch": "main",
+  "commit": "2b43ee911ee2e4d206754eb26d9d52fd44f588c5",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "세일 이미지·텍스트 연동 · 배경 경로 보완 · 이벤트·버튼 이름",
+  "verification": "이번 실행에서 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토와 동일함을 확인했습니다. 기존 피드백을 유지하며 브라우저·키보드·배포 HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치 확인입니다. 이전 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "없는 배경 경로를 실제 카테고리 사진으로 바꾸고 세일 배경·설명 슬라이더를 연동했어요. 기존 기능 연결 과제는 보완됐으며 버튼 이름과 터치 이벤트 해제를 이어서 정리해 봅시다.",
+  "strengths": [
+    {
+      "title": "존재하는 파일로 세일 배경 수정",
+      "text": "생성 CSS와 SCSS의 세일 배경이 현재 트리에 있는 images/main/cate01.png·cate02.jpg로 바뀌었습니다. 이전 없는 파일 경로를 보완했습니다.",
+      "path": "scss/layout.scss",
+      "line": 377
+    },
+    {
+      "title": "배경과 설명의 선택 상태 연결",
+      "text": "텍스트 Swiper를 먼저 생성하고 배경 Swiper의 slideChange에서 realIndex로 설명을 이동하도록 연결했습니다. navigation도 세일 내부 선택자로 범위를 한정했습니다.",
+      "path": "js/main.js",
+      "line": 170
+    }
+  ],
+  "findings": [
+    {
+      "id": "touch-listener-removal",
+      "kind": "required",
+      "category": "JavaScript 이벤트",
+      "title": "등록한 함수와 같은 함수로 이벤트 해제하기",
+      "summary": "새 익명 함수를 넘기면 기존 리스너가 제거되지 않아요.",
+      "path": "js/main.js",
+      "line": 159,
+      "problem": "현재도 mouseenter·mouseleave는 익명 함수로 등록한 뒤 터치 분기에서 새 익명 함수를 removeEventListener에 전달합니다. 따옴표 서식만 바뀌었고 함수 참조는 여전히 달라 기존 리스너가 제거되지 않습니다. 특정 기기의 hover 발생 여부는 실행하지 않았습니다.",
+      "before": "swiperContainer.removeEventListener('mouseenter', () => {\n  swiper.autoplay.stop();\n});",
+      "hint": "진입·이탈 처리 함수를 변수나 이름 있는 함수로 선언하고 등록과 해제에 같은 참조를 사용하세요. 처음부터 필요한 환경에만 등록할 수도 있습니다. 마우스와 터치를 함께 쓰는 기기의 원하는 동작도 정해 보세요.",
+      "question": "내용이 같은 화살표 함수 두 개는 JavaScript에서 같은 함수 객체일까요?",
+      "checks": [
+        "등록과 해제가 정확히 같은 함수 참조를 사용하는지 확인하기",
+        "터치 감지 분기가 실행됐을 때 hover 핸들러가 남는지 점검하기",
+        "마우스·터치 혼합 입력 환경의 원하는 정지·재개 동작 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 143,
+          "label": "처음 등록한 진입 리스너"
+        },
+        {
+          "path": "js/main.js",
+          "line": 151,
+          "label": "처음 등록한 이탈 리스너"
+        }
+      ]
+    },
+    {
+      "id": "sale-control-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "세일 이전·다음 버튼에 작업 이름 넣기",
+      "summary": "슬라이드가 연결됐으므로 조작 목적도 함께 전달해 보세요.",
+      "path": "html/index.html",
+      "line": 213,
+      "problem": "새 navigation은 이제 실제 Swiper와 연결됐지만 버튼 내용은 chevron_left·chevron_right 아이콘 문자뿐입니다. ‘이전 세일’·‘다음 세일’처럼 무엇을 바꾸는지 이름을 보완해야 합니다. 실제 접근성 트리와 클릭은 검증하지 않았습니다.",
+      "before": "<button class=\"btn-prev\"><span class=\"material-symbols-outlined\"> chevron_left </span></button>",
+      "hint": "button에 type=button과 구체적인 aria-label을 넣고 장식 아이콘은 aria-hidden=true로 제외하세요. 두 버튼이 사진·설명을 함께 바꾸는지도 키보드로 확인해 보세요.",
+      "question": "화살표 방향과 버튼이 바꾸는 대상 중 어떤 정보를 이름으로 전달해야 할까요?",
+      "checks": [
+        "이전·다음 버튼에 구체적인 작업 이름 지정하기",
+        "Tab·Enter·Space로 세일 사진과 설명이 함께 바뀌는지 확인하기",
+        "접근성 트리에 아이콘 문자 대신 작업 이름이 전달되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 182,
+          "label": "현재 연결된 navigation"
+        }
+      ]
+    }
+  ],
+  "message": "세일 배경 파일과 두 슬라이더 연동을 보완한 점을 확인했어요. 이제 이전·다음 button에 ‘이전 세일’·‘다음 세일’ 이름을 붙여 보세요. 터치 분기의 removeEventListener는 등록했던 함수 참조를 그대로 사용하도록 고쳐 주세요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261208t075748z",
+  "reviewedAt": "2026-12-08T07:57:48.301Z",
+  "previousRevision": "20261208t055746z"
+}
