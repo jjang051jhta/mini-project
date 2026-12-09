@@ -1,0 +1,102 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "기존 이벤트·이름·롤링 개선과 새 카테고리 링크의 포커스 표시를 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "main",
+  "commit": "0ac34f5a31397f8fe84ef79389ed5ce7d0a0d7a2",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "이벤트 등록 보완 · 세일 버튼·로고 이름 · 롤링 구조 · 새 카테고리 링크",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토 커밋과 동일함을 확인했습니다. 이전 피드백을 유지하며 브라우저·키보드·배포 HTTP 동작은 재검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치 확인입니다. 기존 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "이벤트 등록 조건과 버튼·로고 이름을 고치고 롤링을 줄별로 나눴어요. 기존 세과제의 원인은 바뀌었습니다. 새View More 링크는키보드로도보이게표시하고푸터의새dl구조에CSS를맞춰봅시다.",
+  "strengths": [
+    {
+      "title": "기존 hover 이벤트 해제 원인 제거",
+      "text": "canHover일때만이름있는핸들러를등록하며swiper.el을대상으로사용합니다. pausedByHover로자신이멈춘경우에만재개하도록구분했습니다. 실제혼합입력은미검증입니다.",
+      "path": "js/main.js",
+      "line": 140
+    },
+    {
+      "title": "세일 조작과 푸터 로고 이름 보완",
+      "text": "세일이전·다음에구체적인aria-label과아이콘aria-hidden을주고푸터로고alt도채웠습니다.",
+      "path": "html/index.html",
+      "line": 214
+    },
+    {
+      "title": "롤링 위치와 줄별 애니메이션 분리",
+      "text": "위치용부모와애니메이션용각줄을분리하고동일문구4개·-50%이동으로구성했습니다. 이전부모transform충돌은달라졌으며실제이음새는화면확인이필요합니다.",
+      "path": "scss/layout.scss",
+      "line": 458
+    }
+  ],
+  "findings": [
+    {
+      "id": "category-link-focus",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "새 View More 링크를 포커스 중에도 보이게 하기",
+      "summary": "링크를 추가했으므로 hover 없이도 위치를 확인할 수 있어야 해요.",
+      "path": "scss/layout.scss",
+      "line": 303,
+      "problem": "새카테고리View More는a로바뀌어키보드포커스를받을수있습니다. 그러나cate-hover와내부btn은기본opacity:0이고cate-img:hover에서만1로바뀝니다. 이영역의focus-within규칙이없어키보드만으로진입하면표시용상태가갱신되지않습니다. 실제포커스링이나위치는측정하지않았습니다.",
+      "before": ".cate-hover { opacity: 0; }\n.cate-hover .btn { opacity: 0; }\n&:hover .cate-hover { opacity: 1; }",
+      "hint": "cate-img의focus-within도hover와같은표시규칙에포함하고링크자체의focus-visible표시도확인하세요. 이동을구현할단계라면빈href도카테고리별실제목적지로바꿔보세요.",
+      "question": "opacity:0인링크가Tab순서에남아있다면사용자는현재위치를어떻게알수있을까요?",
+      "checks": [
+        "마우스를다른곳에둔채Tab으로6개View More에접근하기",
+        "포커스중링크문구와표시가보이는지확인하기",
+        "링크이동이범위라면카테고리별목적지를지정하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 129,
+          "label": "새카테고리링크"
+        },
+        {
+          "path": "scss/layout.scss",
+          "line": 338,
+          "label": "현재hover전용표시조건"
+        }
+      ]
+    },
+    {
+      "id": "footer-dl-styles",
+      "kind": "optional",
+      "category": "HTML · CSS 연결",
+      "title": "새 회사정보 dl 구조에 스타일 선택자 맞추기",
+      "summary": "HTML은바뀌었고일부CSS는옛h4를대상으로남아있어요.",
+      "path": "scss/layout.scss",
+      "line": 543,
+      "problem": "푸터회사정보를dl/div/dt/dd로바꿨지만기존CSS의h4·.divider·h4 p규칙은유지됩니다. 새dt/dd에는이행배치규칙이선택되지않으므로의도했던라벨·값정렬이필요하면새구조에맞춰야합니다. 실제정렬결과는측정하지않았고새구조자체가오류라는뜻은아닙니다.",
+      "before": ".company-info h4 { display: flex; align-items: center; }",
+      "hint": "새company-info > div를행컨테이너로정하고dt·dd에필요한간격을지정해보세요. 더이상없는h4·divider용규칙은정리할수있습니다.",
+      "question": "HTML태그를바꾸면기존태그선택자에연결된스타일은계속적용될까요?",
+      "checks": [
+        "새dt/dd에적용되는선택자확인하기",
+        "원하는라벨·값정렬을새행구조에맞추기",
+        "이전h4·divider규칙의사용처를확인해정리하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 269,
+          "label": "현재dl회사정보구조"
+        }
+      ]
+    }
+  ],
+  "message": "이벤트등록과세일버튼·로고이름을보완한점을확인했어요. 새View More는focus-within에서도문구가보이도록하고,푸터의라벨·값배치스타일을새dl구조에맞춰보세요. 롤링이음새와영상재생도실제화면에서확인하면좋아요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261209t080309z",
+  "reviewedAt": "2026-12-09T08:03:09.314Z",
+  "previousRevision": "20261209t055706z"
+}

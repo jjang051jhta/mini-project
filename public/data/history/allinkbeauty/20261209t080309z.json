@@ -1,0 +1,109 @@
+{
+  "id": "allinkbeauty",
+  "student": "ha-yoong",
+  "repository": "ha-yoong/allinkbeauty",
+  "title": "Allin K Beauty 브랜드 웹사이트",
+  "description": "헤더 배경과 소개 영역의 위치·버튼 스타일 변경을 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "master",
+  "commit": "98f2d734a7b86b1e6b340eee04b0d8fe0f72de25",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "CSS"
+  ],
+  "scope": "헤더 배경 · Packaging 위치 · 버튼 스타일 · 기존 메뉴·문의 과제",
+  "verification": "이번 실행에서 기본 브랜치·최신 커밋·직전 대비 diff와 현재 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 전체 파일 트리와 관련 이미지 경로를 대조했습니다. 브라우저·키보드·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결을 기준으로 검토했습니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "헤더 배경과 소개 버튼 크기를 조정하고 Packaging 영역의 이동 방식을 바꿨어요. 실제 화면 위치를 확인하면서 기존 음수padding·키보드 메뉴와 문의 입력 구조도 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "변경 스타일을 SCSS와 CSS에 함께 반영",
+      "text": "헤더 배경·소개 영역 이동·버튼 크기 변경을 원본과 생성 CSS에 함께 반영했습니다. 시각적 완성도나 대비는 직접 확인하지 않았습니다.",
+      "path": "scss/layout.scss",
+      "line": 24
+    },
+    {
+      "title": "이전 공유 시작 문서 보완 유지",
+      "text": "이번 diff는 스타일만 바꾸며 이전에 추가한 루트에서 실제 문서로의 연결은 변경하지 않았습니다. 이번 실행에서 공개 HTTP는 재조회하지 않았습니다.",
+      "path": "index.html",
+      "line": 6
+    }
+  ],
+  "findings": [
+    {
+      "id": "negative-padding",
+      "kind": "required",
+      "category": "CSS 값",
+      "title": "음수padding 대신 의도한 배치 방법 선택하기",
+      "summary": "padding-top:-50px는 유효한padding 값이 아니에요.",
+      "path": "scss/layout.scss",
+      "line": 299,
+      "problem": "이전 padding-top:260은 제거됐지만 새 .section02 .border strong에 padding-top:-50px가 들어갔고 생성 CSS에도 남아 있습니다. padding은 음수를 허용하지 않아 이 선언은 적용될 수 없습니다. 실제 문구 위치는 측정하지 않았습니다.",
+      "before": "padding-top: -50px;",
+      "hint": "안쪽 여백은0이상의 값으로 정하세요. 위로 이동하려던 목적이라면 주변 여백·정렬을 먼저 조정하거나, 배운 범위에서 margin·transform이 배치 공간에 미치는 차이를 비교해 보세요.",
+      "question": "안쪽 여백을 줄이는 것과 요소를 위로 이동하는 것은 같은 결과일까요?",
+      "checks": [
+        "음수padding 제거 후 생성CSS 갱신하기",
+        "개발자 도구에서 padding 값이 유효한지 확인하기",
+        "번호와 제목이 의도한 간격으로 배치되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "css/layout.css",
+          "line": 267,
+          "label": "생성 CSS의 같은 무효 값"
+        }
+      ]
+    },
+    {
+      "id": "submenu-keyboard",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "새 하위 메뉴를 키보드 포커스로도 펼치기",
+      "summary": "hover뿐 아니라 포커스 진입 경로가 필요해요.",
+      "path": "scss/layout.scss",
+      "line": 93,
+      "problem": "새 .sub는 display:none이며 상위li의:hover에서만 display:block으로 바뀝니다. 현재 스타일에 focus-within 조건이 없고 별도 메뉴 이벤트도 없어 키보드 포커스만으로 하위 링크를 노출할 경로가 없습니다. 실제Tab 입력은 실행하지 않았습니다.",
+      "before": ".sub { display: none; }\n&:hover { .sub { display: block; } }",
+      "hint": "상위li의 focus-within도 같은 열림 규칙에 포함하세요. 배경 pseudo-element의 확장도 필요하다면 포커스 상태와 맞추고 하위 링크 안에 포커스가 있는 동안 메뉴를 유지해 보세요.",
+      "question": "마우스가 없는 사용자는 어떤 상태로 숨은 하위 링크를 펼칠 수 있을까요?",
+      "checks": [
+        "마우스를 다른 곳에 둔 채Tab으로 ABOUT US와 하위 링크 접근하기",
+        "하위 링크에 포커스가 있는 동안 메뉴 표시 유지하기",
+        "메뉴 밖으로 이동했을 때 닫히는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 30,
+          "label": "새 하위 링크 구조"
+        }
+      ]
+    },
+    {
+      "id": "contact-form-next",
+      "kind": "optional",
+      "category": "다음 구현 · HTML 폼",
+      "title": "문의 기능을 구현할 때 실제 폼 요소 사용하기",
+      "summary": "div는 텍스트 입력·선택·기본 버튼 동작을 제공하지 않아요.",
+      "path": "html/index.html",
+      "line": 275,
+      "problem": "Name·E-mail·Number는p와빈div.box, Detail은div.box-detail로 되어 있어 입력 요소가 아닙니다. 동의 문구의□도 실제checkbox가 아니고 Contact us도div입니다. 현재는 화면 구조만 있으며 입력·제출 처리 코드는 없습니다. 과제가 디자인 구현까지만인지 몰라 기능 미완성을 필수 오류로 판단하지 않습니다. 실제 입력은 실행하지 않았습니다.",
+      "before": "<p>Name</p><div class=\"box\"></div>\n<div class=\"contact-btn\">Contact us</div>",
+      "hint": "폼을 배웠고 문의 기능이 범위라면form·label과id가 연결된input, 상세textarea, 동의checkbox, 제출button으로 구성하세요. 이메일type과필수값 검증·실제 제출 목적지를 정한 뒤 성공·실패 안내도 연결해 보세요.",
+      "question": "사용자가Tab으로 각 항목에 들어가 이름을 읽고 값을 입력하려면 어떤HTML 요소가 필요할까요?",
+      "checks": [
+        "현재 과제가 화면 시안인지 실제 문의 기능인지 확인하기",
+        "기능 범위라면 키보드로 입력·동의·제출할 수 있게 구현하기",
+        "제출 성공·실패 안내와 개인정보 동의의 실제 동작 확인하기"
+      ]
+    }
+  ],
+  "message": "헤더와 소개 버튼의 스타일 조정을 확인했어요. translateX는 원래 배치 공간을 유지하므로 실제 화면에서 영역 너비와 위치를 확인해 보세요. 기존 음수padding을 유효한 배치 방식으로 바꾸고 ABOUT US를 키보드 포커스로도 펼치게 해 주세요. 문의 기능을 배웠다면 입력 요소와 제출 동작도 이어서 구현하면 좋아요.",
+  "unchanged": false,
+  "changeSummary": "헤더에 반투명 배경과 blur를 추가하고 formula02의 margin-left 대신 translateX(70px)을 지정했습니다. 소개 버튼 글자·여백도 조정했습니다. HTML은 직전과 같아 메뉴의 hover 전용 표시, 음수padding과 div 문의 영역은 그대로입니다. translate는 원래 배치 공간을 바꾸지 않으므로 실제 너비·위치 확인이 필요하지만 이번에 넘침을 측정한 것은 아닙니다.",
+  "revisionId": "20261209t080309z",
+  "reviewedAt": "2026-12-09T08:03:09.314Z",
+  "previousRevision": "20261209t055706z"
+}
