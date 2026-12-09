@@ -1,0 +1,109 @@
+{
+  "id": "allinkbeauty",
+  "student": "ha-yoong",
+  "repository": "ha-yoong/allinkbeauty",
+  "title": "Allin K Beauty 브랜드 웹사이트",
+  "description": "루트 문서의 실제페이지 이동 보완과 기존 개선 과제를 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "master",
+  "commit": "111a4ad6b4ea0b6113de16c8e380356705b93086",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "CSS"
+  ],
+  "scope": "루트 시작 문서 연결 · 기존 스타일·메뉴·문의 과제",
+  "verification": "이번 실행에서 기본 브랜치·최신 커밋·직전 대비 diff와 현재 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 현재 전체 파일 트리와 HTML의 로컬src 경로도 대조했습니다. 브라우저·키보드·영상·슬라이드 실행은 하지 않았습니다. 루트index.html도 읽었습니다. 공개 /allinkbeauty/는HTTP200이며 새meta이동 주소를 포함했고, 대상 /allinkbeauty/html/도HTTP200과실제본문 표제를 확인했습니다. 브라우저에서meta이동을 실행한 검증은 아닙니다.",
+  "scopeNote": "코드와 파일 간 연결 기준의 검토입니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "빈 루트 문서에 실제 페이지로 이동하는 연결을 추가했어요. 공개 시작 주소와 대상 문서 모두HTTP200임을 확인했습니다. 기존 음수padding·키보드 메뉴와 문의 입력 구조를 이어서 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "공유 시작 주소에서 실제 문서 연결",
+      "text": "루트에meta이동과수동안내 링크를 추가했습니다. 공개루트와대상 모두HTTP200이며대상본문도확인했습니다. 실제브라우저이동은미검증입니다.",
+      "path": "index.html",
+      "line": 6
+    },
+    {
+      "title": "기존 프로세스 번호 구조 유지",
+      "text": "프로세스01~06과실제본문·이미지경로가현재도유지됩니다.",
+      "path": "html/index.html",
+      "line": 154
+    }
+  ],
+  "findings": [
+    {
+      "id": "negative-padding",
+      "kind": "required",
+      "category": "CSS 값",
+      "title": "음수padding 대신 의도한 배치 방법 선택하기",
+      "summary": "padding-top:-50px는 유효한padding 값이 아니에요.",
+      "path": "scss/layout.scss",
+      "line": 297,
+      "problem": "이전 padding-top:260은 제거됐지만 새 .section02 .border strong에 padding-top:-50px가 들어갔고 생성 CSS에도 남아 있습니다. padding은 음수를 허용하지 않아 이 선언은 적용될 수 없습니다. 실제 문구 위치는 측정하지 않았습니다.",
+      "before": "padding-top: -50px;",
+      "hint": "안쪽 여백은0이상의 값으로 정하세요. 위로 이동하려던 목적이라면 주변 여백·정렬을 먼저 조정하거나, 배운 범위에서 margin·transform이 배치 공간에 미치는 차이를 비교해 보세요.",
+      "question": "안쪽 여백을 줄이는 것과 요소를 위로 이동하는 것은 같은 결과일까요?",
+      "checks": [
+        "음수padding 제거 후 생성CSS 갱신하기",
+        "개발자 도구에서 padding 값이 유효한지 확인하기",
+        "번호와 제목이 의도한 간격으로 배치되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "css/layout.css",
+          "line": 265,
+          "label": "생성 CSS의 같은 무효 값"
+        }
+      ]
+    },
+    {
+      "id": "submenu-keyboard",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "새 하위 메뉴를 키보드 포커스로도 펼치기",
+      "summary": "hover뿐 아니라 포커스 진입 경로가 필요해요.",
+      "path": "scss/layout.scss",
+      "line": 91,
+      "problem": "새 .sub는 display:none이며 상위li의:hover에서만 display:block으로 바뀝니다. 현재 스타일에 focus-within 조건이 없고 별도 메뉴 이벤트도 없어 키보드 포커스만으로 하위 링크를 노출할 경로가 없습니다. 실제Tab 입력은 실행하지 않았습니다.",
+      "before": ".sub { display: none; }\n&:hover { .sub { display: block; } }",
+      "hint": "상위li의 focus-within도 같은 열림 규칙에 포함하세요. 배경 pseudo-element의 확장도 필요하다면 포커스 상태와 맞추고 하위 링크 안에 포커스가 있는 동안 메뉴를 유지해 보세요.",
+      "question": "마우스가 없는 사용자는 어떤 상태로 숨은 하위 링크를 펼칠 수 있을까요?",
+      "checks": [
+        "마우스를 다른 곳에 둔 채Tab으로 ABOUT US와 하위 링크 접근하기",
+        "하위 링크에 포커스가 있는 동안 메뉴 표시 유지하기",
+        "메뉴 밖으로 이동했을 때 닫히는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 30,
+          "label": "새 하위 링크 구조"
+        }
+      ]
+    },
+    {
+      "id": "contact-form-next",
+      "kind": "optional",
+      "category": "다음 구현 · HTML 폼",
+      "title": "문의 기능을 구현할 때 실제 폼 요소 사용하기",
+      "summary": "div는 텍스트 입력·선택·기본 버튼 동작을 제공하지 않아요.",
+      "path": "html/index.html",
+      "line": 275,
+      "problem": "Name·E-mail·Number는p와빈div.box, Detail은div.box-detail로 되어 있어 입력 요소가 아닙니다. 동의 문구의□도 실제checkbox가 아니고 Contact us도div입니다. 현재는 화면 구조만 있으며 입력·제출 처리 코드는 없습니다. 과제가 디자인 구현까지만인지 몰라 기능 미완성을 필수 오류로 판단하지 않습니다. 실제 입력은 실행하지 않았습니다.",
+      "before": "<p>Name</p><div class=\"box\"></div>\n<div class=\"contact-btn\">Contact us</div>",
+      "hint": "폼을 배웠고 문의 기능이 범위라면form·label과id가 연결된input, 상세textarea, 동의checkbox, 제출button으로 구성하세요. 이메일type과필수값 검증·실제 제출 목적지를 정한 뒤 성공·실패 안내도 연결해 보세요.",
+      "question": "사용자가Tab으로 각 항목에 들어가 이름을 읽고 값을 입력하려면 어떤HTML 요소가 필요할까요?",
+      "checks": [
+        "현재 과제가 화면 시안인지 실제 문의 기능인지 확인하기",
+        "기능 범위라면 키보드로 입력·동의·제출할 수 있게 구현하기",
+        "제출 성공·실패 안내와 개인정보 동의의 실제 동작 확인하기"
+      ]
+    }
+  ],
+  "message": "빈루트문서를채우고실제페이지로연결한것을확인했어요. 이제음수padding과ABOUT US의키보드열림을보완해보세요. 문의기능이학습범위라면실제입력요소·동의·제출로연결하고,로고alt도함께정리하면좋아요.",
+  "unchanged": false,
+  "changeSummary": "루트0바이트문서를 실제HTML로 채우고 /allinkbeauty/html/로meta이동·안내 링크를 추가했습니다. 이전 시작문서 연결 과제는 보완됐습니다. 본문HTML·SCSS·CSS는 직전과 같아 음수padding·hover전용메뉴·div문의영역은 그대로입니다. 빈로고alt도 남아 있습니다.",
+  "revisionId": "20261209t055706z",
+  "reviewedAt": "2026-12-09T05:57:06.814Z",
+  "previousRevision": "20261209t040435z"
+}

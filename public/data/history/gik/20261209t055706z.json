@@ -1,0 +1,117 @@
+{
+  "id": "gik",
+  "student": "tjsdk4806",
+  "repository": "tjsdk4806/gik",
+  "title": "GIK 브랜드 웹사이트",
+  "description": "상단 링크의 중복display 정리와 기존 개선 과제를 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "main",
+  "commit": "1109db6b9686830b353be4b7662ce3b49c2c8e0c",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "상단 링크 display 정리 · 기존 메뉴·로고·하단 배치",
+  "verification": "이번 실행에서 기본 브랜치·최신 커밋·직전 대비 diff와 현재 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 현재 전체 파일 트리와 HTML의 로컬src 경로도 대조했습니다. 브라우저·키보드·영상·슬라이드 실행은 하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결 기준의 검토입니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "상단 링크의 앞쪽 display 선언을 정리했어요. 기존에 뒤에서 적용되던 inline-flex는 유지되므로 기능 변화와 구분하고, 키보드 메뉴·로고 이름을 계속 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "같은 규칙의 중복display 정리",
+      "text": "상단 링크에 남아 있던 앞쪽display:inline-block을 제거하고 실제 사용할inline-flex를 유지해 의도를 명확히 했습니다.",
+      "path": "scss/layout.scss",
+      "line": 46
+    },
+    {
+      "title": "푸터 정보 구조 유지",
+      "text": "기존 회사 정보와 관련 링크를footer 영역에 유지하고 있습니다.",
+      "path": "html/index.html",
+      "line": 333
+    }
+  ],
+  "findings": [
+    {
+      "id": "keyboard-menu",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "키보드 포커스로도 하위 메뉴 펼치기",
+      "summary": "마우스 이벤트 외에 포커스로 여는 경로가 필요해요.",
+      "path": "js/main.js",
+      "line": 4,
+      "problem": "현재header는 초기active 없이130px·overflow:hidden이며 JavaScript도 여전히mouseenter로만 열고mouseleave로 닫습니다. 포커스로 높이를 펼치는 CSS나 이벤트가 없어 키보드 진입 시 하위 메뉴를 노출할 경로가 남아 있습니다. 실제Tab 입력은 실행하지 않았습니다.",
+      "before": "gnb.addEventListener(\"mouseenter\", () => {\n  header.classList.add(\"active\");\n});",
+      "hint": "CSS의 header:focus-within을 열린 상태에 함께 적용하거나, 포커스가 메뉴 내부에 있는 동안 유지되는 이벤트를 연결하세요. mouseleave가 포커스 상태와 충돌하지 않는지도 확인해 보세요.",
+      "question": "마우스가 메뉴 밖에 있어도 하위 링크에 포커스가 있다면 어떤 상태로 보여야 할까요?",
+      "checks": [
+        "마우스를 메뉴 밖에 둔 채 Tab으로 메뉴에 접근하면 하위 항목이 보이는지 확인하기",
+        "하위 링크로 포커스를 이동한 동안 펼쳐진 상태가 유지되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 35,
+          "label": "초기 active가 없는 헤더"
+        },
+        {
+          "path": "scss/layout.scss",
+          "line": 12,
+          "label": "높이와 숨김 규칙"
+        }
+      ]
+    },
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 링크에 브랜드 이름 전달하기",
+      "summary": "빈 alt 때문에 제목과 링크의 이름이 비어 있어요.",
+      "path": "html/index.html",
+      "line": 46,
+      "problem": "최신 HTML도 로고 이미지의 alt가 비어 있고 링크 안에 별도의 이름이 없습니다. 기존 로고 이름 보완 과제가 코드상 남아 있습니다. 접근성 트리를 이번 시각에 다시 읽은 것은 아닙니다.",
+      "before": "<a href=\"\"><img src=\"../images/common/logo.png\" alt=\"\" class=\"white\" /></a>",
+      "hint": "장식용 배경과 구분해 로고 이미지에는 GIK 등 브랜드를 나타내는 alt를 작성하세요.",
+      "question": "장식 이미지와 사이트 로고의 대체 텍스트는 왜 달라야 할까요?",
+      "checks": [
+        "로고 이미지에 의미 있는 alt 작성하기",
+        "접근성 트리에서 h1과 로고 링크의 이름 확인하기"
+      ]
+    },
+    {
+      "id": "banner-layout",
+      "kind": "optional",
+      "category": "CSS 배치",
+      "title": "배너와 새 푸터를 정상 흐름에서 연결하기",
+      "summary": "위치 이동이 실제 콘텐츠 공간을 늘리는지 확인해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 424,
+      "problem": "배너의 이미지·링크는 absolute이고 문구는 relative top:120px입니다. 새 footer도 relative top:330px로 이동합니다. absolute는 부모 높이를 늘리지 않고 relative top은 원래 배치 공간을 바꾸지 않으므로, 다음 요소의 시작 위치를 위치 이동값으로 맞추면 콘텐츠 길이가 바뀔 때 간격을 다시 조정해야 합니다. 화면 겹침이나 잘림은 직접 측정하지 않았습니다.",
+      "before": ".section05 .container .bn-img { position: absolute; }\n.footer { position: relative; top: 330px; height: 280px; }",
+      "hint": "배경을 덮을 영역의 높이와 이미지 크기를 정하거나 배경 이미지를 사용해 보세요. 문구·링크는 정상 흐름에서 여백으로 배치하는 방법도 검토하세요. 반응형을 배웠다면 링크 고정 좌표를 컨테이너 기준으로 바꿔 보세요.",
+      "question": "position:relative의 top으로 이동한 거리는 부모의 배치 높이에 더해질까요?",
+      "checks": [
+        "현재 수업 화면 크기에서 배너의 이미지·문구·링크가 의도한 영역에 있는지 확인하기",
+        "다음 내용을 배너 뒤에 둘 때 겹치지 않는지 확인하기",
+        "반응형이 과제 범위라면 작은 화면에서 링크가 잘리지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "scss/layout.scss",
+          "line": 477,
+          "label": "푸터 위치 이동"
+        },
+        {
+          "path": "html/index.html",
+          "line": 319,
+          "label": "배너 구조"
+        }
+      ]
+    }
+  ],
+  "message": "중복display를 정리한 점을 확인했어요. 다음에는Tab으로 메뉴에 접근해도 펼쳐지고 내부 포커스가 있을 때 유지되도록 보완해 보세요. 로고alt와배너·푸터의 실제 배치 공간도 이어서 정리하면 좋아요.",
+  "changeSummary": "상단 bar 링크의 inline-block 선언을 주석 처리하고 생성CSS에서도 제거했습니다. 같은 규칙 뒤의 inline-flex가 이미 적용됐으므로 새로운배치 기능 추가로 판단하지 않았습니다. HTML·JavaScript와 기존 키보드 메뉴·로고·배너/푸터 배치 과제는 그대로입니다.",
+  "unchanged": false,
+  "revisionId": "20261209t055706z",
+  "reviewedAt": "2026-12-09T05:57:06.814Z",
+  "previousRevision": "20261209t040435z"
+}
