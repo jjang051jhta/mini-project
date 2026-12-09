@@ -1,0 +1,109 @@
+{
+  "id": "allinkbeauty",
+  "student": "ha-yoong",
+  "repository": "ha-yoong/allinkbeauty",
+  "title": "Allin K Beauty 브랜드 웹사이트",
+  "description": "문의 영역·푸터 추가와 기존 음수padding·메뉴 과제를 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "master",
+  "commit": "ae53271ed4079bbc899ffc3c2bcf133a332c5ae5",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "CSS"
+  ],
+  "scope": "새 CONTACT 푸터 · 메뉴 키보드 · CSS 값",
+  "verification": "이번 실행에서 기본 브랜치·최신 커밋·직전 대비 diff와 현재 HTML·SCSS·생성 CSS·JavaScript를 읽었습니다. 전체 파일 트리와 HTML의 로컬 이미지 경로도 대조했습니다. 브라우저·키보드·배포 HTTP 동작은 실행하지 않았습니다.",
+  "scopeNote": "코드와 파일 간 연결 기준의 검토입니다. 과제 명세·학습 범위를 몰라 점수나 완성도를 판단하지 않습니다.",
+  "summary": "문의 영역과 푸터 정보를 추가했어요. 입력칸처럼 보이는 부분은 현재div이므로, 폼 기능을 배웠다면 실제 입력 요소로 연결해 봅시다. 기존 음수padding과 키보드 메뉴 과제도 남아 있어요.",
+  "strengths": [
+    {
+      "title": "연락처와 문의 영역 구분",
+      "text": "푸터의 연락처·문의 항목·하단 회사명을 별도 구조로 나눴습니다. 입력과 제출은 다음에 구현할 부분으로 구분합니다.",
+      "path": "html/index.html",
+      "line": 263
+    },
+    {
+      "title": "이전 소개·프로세스 구조 유지",
+      "text": "프로세스 번호01~06과Formula/Packaging 이미지 경로가 유지되며 현재 로컬src 파일도 모두 존재합니다.",
+      "path": "html/index.html",
+      "line": 154
+    }
+  ],
+  "findings": [
+    {
+      "id": "negative-padding",
+      "kind": "required",
+      "category": "CSS 값",
+      "title": "음수padding 대신 의도한 배치 방법 선택하기",
+      "summary": "padding-top:-50px는 유효한padding 값이 아니에요.",
+      "path": "scss/layout.scss",
+      "line": 297,
+      "problem": "이전 padding-top:260은 제거됐지만 새 .section02 .border strong에 padding-top:-50px가 들어갔고 생성 CSS에도 남아 있습니다. padding은 음수를 허용하지 않아 이 선언은 적용될 수 없습니다. 실제 문구 위치는 측정하지 않았습니다.",
+      "before": "padding-top: -50px;",
+      "hint": "안쪽 여백은0이상의 값으로 정하세요. 위로 이동하려던 목적이라면 주변 여백·정렬을 먼저 조정하거나, 배운 범위에서 margin·transform이 배치 공간에 미치는 차이를 비교해 보세요.",
+      "question": "안쪽 여백을 줄이는 것과 요소를 위로 이동하는 것은 같은 결과일까요?",
+      "checks": [
+        "음수padding 제거 후 생성CSS 갱신하기",
+        "개발자 도구에서 padding 값이 유효한지 확인하기",
+        "번호와 제목이 의도한 간격으로 배치되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "css/layout.css",
+          "line": 265,
+          "label": "생성 CSS의 같은 무효 값"
+        }
+      ]
+    },
+    {
+      "id": "submenu-keyboard",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "새 하위 메뉴를 키보드 포커스로도 펼치기",
+      "summary": "hover뿐 아니라 포커스 진입 경로가 필요해요.",
+      "path": "scss/layout.scss",
+      "line": 91,
+      "problem": "새 .sub는 display:none이며 상위li의:hover에서만 display:block으로 바뀝니다. 현재 스타일에 focus-within 조건이 없고 별도 메뉴 이벤트도 없어 키보드 포커스만으로 하위 링크를 노출할 경로가 없습니다. 실제Tab 입력은 실행하지 않았습니다.",
+      "before": ".sub { display: none; }\n&:hover { .sub { display: block; } }",
+      "hint": "상위li의 focus-within도 같은 열림 규칙에 포함하세요. 배경 pseudo-element의 확장도 필요하다면 포커스 상태와 맞추고 하위 링크 안에 포커스가 있는 동안 메뉴를 유지해 보세요.",
+      "question": "마우스가 없는 사용자는 어떤 상태로 숨은 하위 링크를 펼칠 수 있을까요?",
+      "checks": [
+        "마우스를 다른 곳에 둔 채Tab으로 ABOUT US와 하위 링크 접근하기",
+        "하위 링크에 포커스가 있는 동안 메뉴 표시 유지하기",
+        "메뉴 밖으로 이동했을 때 닫히는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 30,
+          "label": "새 하위 링크 구조"
+        }
+      ]
+    },
+    {
+      "id": "contact-form-next",
+      "kind": "optional",
+      "category": "다음 구현 · HTML 폼",
+      "title": "문의 기능을 구현할 때 실제 폼 요소 사용하기",
+      "summary": "div는 텍스트 입력·선택·기본 버튼 동작을 제공하지 않아요.",
+      "path": "html/index.html",
+      "line": 275,
+      "problem": "Name·E-mail·Number는p와빈div.box, Detail은div.box-detail로 되어 있어 입력 요소가 아닙니다. 동의 문구의□도 실제checkbox가 아니고 Contact us도div입니다. 현재는 화면 구조만 있으며 입력·제출 처리 코드는 없습니다. 과제가 디자인 구현까지만인지 몰라 기능 미완성을 필수 오류로 판단하지 않습니다. 실제 입력은 실행하지 않았습니다.",
+      "before": "<p>Name</p><div class=\"box\"></div>\n<div class=\"contact-btn\">Contact us</div>",
+      "hint": "폼을 배웠고 문의 기능이 범위라면form·label과id가 연결된input, 상세textarea, 동의checkbox, 제출button으로 구성하세요. 이메일type과필수값 검증·실제 제출 목적지를 정한 뒤 성공·실패 안내도 연결해 보세요.",
+      "question": "사용자가Tab으로 각 항목에 들어가 이름을 읽고 값을 입력하려면 어떤HTML 요소가 필요할까요?",
+      "checks": [
+        "현재 과제가 화면 시안인지 실제 문의 기능인지 확인하기",
+        "기능 범위라면 키보드로 입력·동의·제출할 수 있게 구현하기",
+        "제출 성공·실패 안내와 개인정보 동의의 실제 동작 확인하기"
+      ]
+    }
+  ],
+  "message": "문의 영역과 푸터 구조를 추가한 점을 확인했어요. 먼저 음수padding과ABOUT US의 키보드 열림을 보완해 주세요. 문의 기능을 배웠다면 빈div를label·input·textarea와checkbox·button으로 바꾸고 실제 제출 흐름을 정하면 좋아요. 로고alt와루트시작문서 연결도 기존 과제로 남아 있습니다.",
+  "unchanged": false,
+  "changeSummary": "연락처·문의칸·동의 문구·Contact us·푸터 로고 영역을 추가했습니다. 현재 문의칸은div, 동의는□문자, 실행 영역도div이므로 실제 입력·동의·제출 기능은 없습니다. 기능 요구사항을 몰라 다음 구현 제안으로 구분했습니다. 기존 음수padding·hover 전용 하위 메뉴·빈 로고alt·루트빈문서는 그대로입니다.",
+  "revisionId": "20261209t040435z",
+  "reviewedAt": "2026-12-09T04:04:35.128Z",
+  "previousRevision": "20261209t015833z"
+}

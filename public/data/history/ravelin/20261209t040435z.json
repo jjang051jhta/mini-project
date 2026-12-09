@@ -1,0 +1,125 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "푸터·세일 이미지 추가와 롤링 텍스트 변경, 기존 조작 과제를 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "main",
+  "commit": "843fd134409f59e0492a5396808c81b0964dc95f",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "새 푸터 · 세일 전용 이미지 · 롤링 텍스트 · 이벤트·이름",
+  "verification": "이번 실행에서 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토와 동일함을 확인했습니다. 이전 피드백을 유지하며 브라우저·키보드·배포 HTTP는 재검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치 확인입니다. 이전 코드 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "푸터와 세일 전용 이미지2개를 추가했어요. 새 푸터 로고의 이름을 보완하고, 롤링 애니메이션이 의도한 방향과 반복 경계로 움직이는지 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "세일 전용 이미지와 경로 연결",
+      "text": "새 visual21.jpg·visual22.png가 현재 트리에 존재하고 SCSS·생성 CSS의 배경 주소와 일치합니다. 이미지 파일 추가와 참조를 함께 바꿨습니다.",
+      "path": "scss/layout.scss",
+      "line": 380
+    },
+    {
+      "title": "푸터 정보를 별도 영역으로 구성",
+      "text": "회사 정보·저작권·SNS를 footer 안에서 구분했고 SNS 링크에는 aria-label을 지정했습니다. 실제 링크 이동과 화면 배치는 검증하지 않았습니다.",
+      "path": "html/index.html",
+      "line": 228
+    }
+  ],
+  "findings": [
+    {
+      "id": "touch-listener-removal",
+      "kind": "required",
+      "category": "JavaScript 이벤트",
+      "title": "등록한 함수와 같은 함수로 이벤트 해제하기",
+      "summary": "새 익명 함수를 넘기면 기존 리스너가 제거되지 않아요.",
+      "path": "js/main.js",
+      "line": 159,
+      "problem": "현재도 mouseenter·mouseleave는 익명 함수로 등록한 뒤 터치 분기에서 새 익명 함수를 removeEventListener에 전달합니다. 따옴표 서식만 바뀌었고 함수 참조는 여전히 달라 기존 리스너가 제거되지 않습니다. 특정 기기의 hover 발생 여부는 실행하지 않았습니다.",
+      "before": "swiperContainer.removeEventListener('mouseenter', () => {\n  swiper.autoplay.stop();\n});",
+      "hint": "진입·이탈 처리 함수를 변수나 이름 있는 함수로 선언하고 등록과 해제에 같은 참조를 사용하세요. 처음부터 필요한 환경에만 등록할 수도 있습니다. 마우스와 터치를 함께 쓰는 기기의 원하는 동작도 정해 보세요.",
+      "question": "내용이 같은 화살표 함수 두 개는 JavaScript에서 같은 함수 객체일까요?",
+      "checks": [
+        "등록과 해제가 정확히 같은 함수 참조를 사용하는지 확인하기",
+        "터치 감지 분기가 실행됐을 때 hover 핸들러가 남는지 점검하기",
+        "마우스·터치 혼합 입력 환경의 원하는 정지·재개 동작 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 143,
+          "label": "처음 등록한 진입 리스너"
+        },
+        {
+          "path": "js/main.js",
+          "line": 151,
+          "label": "처음 등록한 이탈 리스너"
+        }
+      ]
+    },
+    {
+      "id": "sale-control-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "세일 버튼과 새 푸터 로고의 이름 보완하기",
+      "summary": "아이콘 조작과 이미지 전용 링크의 목적을 전달해 보세요.",
+      "path": "html/index.html",
+      "line": 213,
+      "problem": "기존 세일 이전·다음 button은 여전히 chevron_left·chevron_right 문자만 있습니다. 새 푸터 로고 링크도 이미지alt가 비어 있고 링크 안에 별도 이름이 없어 목적을 전달하지 않습니다. 헤더 로고는 ‘래블린 홈’alt가 있으므로 새 푸터와 구분합니다. 접근성 트리·키보드 동작은 실행하지 않았습니다.",
+      "before": "<button class=\"btn-prev\"><span class=\"material-symbols-outlined\"> chevron_left </span></button>",
+      "hint": "세일 button에 ‘이전 세일’·‘다음 세일’aria-label과 장식 아이콘의aria-hidden을 지정하세요. 푸터 로고 이미지에는 브랜드·홈 목적을 설명하는alt를 넣고 이동 주소도 의도한 목적지로 정해 보세요.",
+      "question": "화살표 방향과 버튼이 바꾸는 대상 중 어떤 정보를 이름으로 전달해야 할까요?",
+      "checks": [
+        "세일 버튼에 구체적인 이름 지정 후Tab·Enter·Space로 이동하기",
+        "푸터 로고 링크의 접근성 이름과 실제 목적지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 231,
+          "label": "새 푸터의 이름 없는 로고 링크"
+        },
+        {
+          "path": "js/main.js",
+          "line": 182,
+          "label": "세일 버튼 연결"
+        }
+      ]
+    },
+    {
+      "id": "rolling-transform",
+      "kind": "optional",
+      "category": "CSS 애니메이션 확인",
+      "title": "롤링 이동 방향과 반복 경계를 맞추기",
+      "summary": "기본transform과 keyframes가 같은 속성을 덮어써요.",
+      "path": "scss/layout.scss",
+      "line": 446,
+      "problem": "새 rolling-txt는 flex-direction:column·transform:translateY(-100%)인데 keyframes는 translateX(0)→translateX(-100%)를 지정합니다. 애니메이션이 실행되면 기본 Y이동을 합성해 유지하는 것이 아니라 transform 값을 대체합니다. 현재 끝점은 묶음 전체 폭만큼 이동한 뒤0으로 돌아오며 매끈한 수평 반복을 위한 동일한 가로 묶음 구조도 아닙니다. 실제 움직임이나 빈 구간을 측정한 것은 아닙니다.",
+      "before": "transform: translateY(-100%);\nanimation: rolling 50s linear infinite;\n@keyframes rolling { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }",
+      "hint": "수평·수직 중 의도한 방향을 먼저 정하세요. 초기 위치를 계속 유지하려면 애니메이션의 각transform에도 필요한 이동값을 포함하거나 위치용·애니메이션용 래퍼를 구분할 수 있습니다. 연속 반복이 목적이면 같은 크기 묶음과 이동 거리를 맞춰 보세요.",
+      "question": "기본transform과 애니메이션transform은 자동으로 합쳐질까요, 같은 속성값을 교체할까요?",
+      "checks": [
+        "처음·중간·끝 시점의 이동 방향과 위치 확인하기",
+        "한 주기 끝에서 시작으로 돌아올 때 의도한 반복인지 확인하기",
+        "롤링 내용이 장식이면 보조 도구에서 반복 낭독할 필요가 있는지 검토하기"
+      ],
+      "related": [
+        {
+          "path": "scss/layout.scss",
+          "line": 545,
+          "label": "현재 가로 이동 keyframes"
+        }
+      ]
+    }
+  ],
+  "message": "새 푸터와 세일 사진 파일 연결을 확인했어요. 세일 버튼·푸터 로고에 목적을 설명하는 이름을 붙이고 기존 이벤트 해제도 같은 함수 참조로 수정해 주세요. 롤링 문구는 의도한 방향을 정한 뒤 기본transform과 keyframes가 덮어쓰는 부분, 주기 끝의 위치를 확인해 보면 좋아요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261209t040435z",
+  "reviewedAt": "2026-12-09T04:04:35.128Z",
+  "previousRevision": "20261209t015833z"
+}
