@@ -1,0 +1,110 @@
+{
+  "id": "allinkbeauty",
+  "student": "ha-yoong",
+  "repository": "ha-yoong/allinkbeauty",
+  "title": "Allin K Beauty 브랜드 웹사이트",
+  "description": "하위 메뉴·프로세스 변경과 Formula/Packaging 소개 추가를 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "master",
+  "commit": "c79ccc0ef16d7da85b2c2612e4b5f783ac5a004a",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "CSS"
+  ],
+  "scope": "ABOUT US 하위 메뉴 · 프로세스 슬라이드 · Formula/Packaging · CSS 값",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토 커밋과 동일함을 확인했습니다. 이전 피드백을 유지하며 코드 실행·브라우저·키보드·배포 HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "이번에는 기본 브랜치와 커밋 일치를 확인했습니다. 기존 코드 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "프로세스 번호를01~06으로 구분하고 Formula·Packaging 영역을 추가했어요. 새 메뉴의 키보드 열림과 유효하지 않은 음수padding, 로고 이름을 먼저 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "프로세스 번호 구분",
+      "text": "반복되던01을01~06으로 나누고 슬라이더를 .text-box02로 한정했습니다. 제목과 설명은 아직 반복되므로 각 단계의 실제 내용은 다음에 구분해 보세요.",
+      "path": "html/index.html",
+      "line": 154
+    },
+    {
+      "title": "Formula와 Packaging 소개 분리",
+      "text": "설명·링크·이미지를 두 영역으로 나눴고 추가한 이미지2개의 실제 경로도 현재 트리에 존재합니다.",
+      "path": "html/index.html",
+      "line": 230
+    }
+  ],
+  "findings": [
+    {
+      "id": "negative-padding",
+      "kind": "required",
+      "category": "CSS 값",
+      "title": "음수padding 대신 의도한 배치 방법 선택하기",
+      "summary": "padding-top:-50px는 유효한padding 값이 아니에요.",
+      "path": "scss/layout.scss",
+      "line": 297,
+      "problem": "이전 padding-top:260은 제거됐지만 새 .section02 .border strong에 padding-top:-50px가 들어갔고 생성 CSS에도 남아 있습니다. padding은 음수를 허용하지 않아 이 선언은 적용될 수 없습니다. 실제 문구 위치는 측정하지 않았습니다.",
+      "before": "padding-top: -50px;",
+      "hint": "안쪽 여백은0이상의 값으로 정하세요. 위로 이동하려던 목적이라면 주변 여백·정렬을 먼저 조정하거나, 배운 범위에서 margin·transform이 배치 공간에 미치는 차이를 비교해 보세요.",
+      "question": "안쪽 여백을 줄이는 것과 요소를 위로 이동하는 것은 같은 결과일까요?",
+      "checks": [
+        "음수padding 제거 후 생성CSS 갱신하기",
+        "개발자 도구에서 padding 값이 유효한지 확인하기",
+        "번호와 제목이 의도한 간격으로 배치되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "css/layout.css",
+          "line": 265,
+          "label": "생성 CSS의 같은 무효 값"
+        }
+      ]
+    },
+    {
+      "id": "submenu-keyboard",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "새 하위 메뉴를 키보드 포커스로도 펼치기",
+      "summary": "hover뿐 아니라 포커스 진입 경로가 필요해요.",
+      "path": "scss/layout.scss",
+      "line": 91,
+      "problem": "새 .sub는 display:none이며 상위li의:hover에서만 display:block으로 바뀝니다. 현재 스타일에 focus-within 조건이 없고 별도 메뉴 이벤트도 없어 키보드 포커스만으로 하위 링크를 노출할 경로가 없습니다. 실제Tab 입력은 실행하지 않았습니다.",
+      "before": ".sub { display: none; }\n&:hover { .sub { display: block; } }",
+      "hint": "상위li의 focus-within도 같은 열림 규칙에 포함하세요. 배경 pseudo-element의 확장도 필요하다면 포커스 상태와 맞추고 하위 링크 안에 포커스가 있는 동안 메뉴를 유지해 보세요.",
+      "question": "마우스가 없는 사용자는 어떤 상태로 숨은 하위 링크를 펼칠 수 있을까요?",
+      "checks": [
+        "마우스를 다른 곳에 둔 채Tab으로 ABOUT US와 하위 링크 접근하기",
+        "하위 링크에 포커스가 있는 동안 메뉴 표시 유지하기",
+        "메뉴 밖으로 이동했을 때 닫히는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 30,
+          "label": "새 하위 링크 구조"
+        }
+      ]
+    },
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 이미지에 브랜드 이름 전달하기",
+      "summary": "로고만 들어 있는 제목과 링크의 이름이 비어 있어요.",
+      "path": "html/index.html",
+      "line": 23,
+      "problem": "현재도 로고 이미지의alt가 비어 있고 링크에 별도 이름이 없습니다. 새 메뉴·소개 영역 추가와 별개로 h1·로고 링크가 브랜드 이름을 전달하도록 보완해 보세요. 실제 접근성 트리는 실행하지 않았습니다.",
+      "before": "<h1 class=\"logo\">\n  <a href=\"\"><img src=\"../images/main/logo.svg\" alt=\"\" /></a>\n</h1>",
+      "after": "<h1 class=\"logo\">\n  <a href=\"\"><img src=\"../images/main/logo.svg\" alt=\"Allin K Beauty\" /></a>\n</h1>",
+      "language": "HTML",
+      "hint": "로고에는 브랜드를 설명하는 대체 텍스트를 넣으세요. 이 경우 이미지의 alt가 h1과 링크의 이름으로도 전달됩니다. 배경처럼 장식 목적의 이미지는 빈 alt를 유지할 수 있으므로 모든 이미지에 같은 설명을 넣을 필요는 없습니다.",
+      "question": "로고 이미지와 장식용 배경 이미지의 대체 텍스트는 어떤 기준으로 다르게 작성할까요?",
+      "checks": [
+        "접근성 트리에서 h1의 이름이 Allin K Beauty로 표시되는지 확인하기",
+        "로고 링크에도 의미 있는 이름이 전달되는지 확인하기"
+      ]
+    }
+  ],
+  "message": "프로세스 번호와 새 소개 영역을 구분한 점을 확인했어요. padding-top:-50px는 적용되지 않으니 의도한 배치 방식으로 바꾸고 ABOUT US를 포커스로도 펼치게 해 주세요. 로고alt도 채워 보세요. 공개 시작 주소를 공유할 때는 여전히 비어 있는 루트index와 실제 문서 연결도 확인하면 좋아요.",
+  "unchanged": true,
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "revisionId": "20261209t015833z",
+  "reviewedAt": "2026-12-09T01:58:33.411Z",
+  "previousRevision": "20261209t002131z"
+}

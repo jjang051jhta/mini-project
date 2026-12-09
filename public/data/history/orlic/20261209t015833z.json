@@ -1,0 +1,77 @@
+{
+  "id": "orlic",
+  "student": "zo2kim",
+  "repository": "zo2kim/orlic",
+  "title": "ORLIC 브랜드 웹사이트",
+  "description": "브랜드 소개 버튼 hover 스타일과 기존 남은 과제를 검토했습니다.",
+  "date": "2026-12-09",
+  "branch": "main",
+  "commit": "b1807c77054da61ae575e90a2ce4199f29d154ae",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "GitHub Pages"
+  ],
+  "scope": "브랜드 소개 버튼 hover · 기존 누락 파일·이름",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토 커밋과 동일함을 확인했습니다. 이전 피드백을 유지하며 코드 실행·브라우저·키보드·배포 HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "이번에는 기본 브랜치와 커밋 일치를 확인했습니다. 기존 코드 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "브랜드 소개 버튼의 배경 전환을 추가했어요. 현재 남아 있는 visual-speak의 파일 경로와 역할·이름을 먼저 정리해 봅시다.",
+  "strengths": [
+    {
+      "title": "버튼 hover 전환을 원본과 결과물에 반영",
+      "text": "브랜드 소개 btn-more의 transition과 hover 배경색을 SCSS·실제 연결 CSS에 함께 반영했습니다. 화면의 대비나 포커스 표시는 실행하지 않았습니다.",
+      "path": "scss/layout.scss",
+      "line": 308
+    },
+    {
+      "title": "기존 갤러리 파일 복구 유지",
+      "text": "gallery01~04.jpg가 현재 트리에 유지되어 Moments 이미지 경로와 일치합니다. 이전의 갤러리 누락을 다시 미해결로 판단하지 않았습니다.",
+      "path": "html/index.html",
+      "line": 206
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing-images",
+      "kind": "required",
+      "category": "정적 파일 경로",
+      "title": "남은 visual-speak 이미지 경로 연결하기",
+      "summary": "갤러리4개는 복구됐고 음성 아이콘 참조1개가 남았어요.",
+      "path": "html/index.html",
+      "line": 93,
+      "problem": "현재 전체 파일 트리에도 m_visual_speak.png가 없고 HTML은 여전히 해당 경로를 참조합니다. 갤러리4개·푸터 이미지는 모두 있으므로 남은 누락은 이1개로 구분합니다. 공개HTTP와 화면은 재검증하지 않았습니다.",
+      "before": "<img src=\"../images/main/m_visual_speak.png\" alt=\"\">",
+      "hint": "실제 사용할 파일을 저장소에 추가하거나 존재하는 파일의 경로·대소문자로 수정하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "visual-speak에 사용할 실제 파일 경로·대소문자 일치시키기",
+        "게시 후 해당 이미지 요청 성공과 실제 표시 확인하기"
+      ]
+    },
+    {
+      "id": "image-link-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "summary": "이미지 전용 링크의 목적을 이름으로 전달하기",
+      "path": "html/index.html",
+      "line": 92,
+      "problem": "visual-speak 링크 안에는 alt가 빈 이미지 하나만 있어 링크의 접근성 이름이 비어 있습니다. 파일을 복구한 뒤 실제 역할에 맞는 이름도 필요합니다.",
+      "before": "<a href=\"#\" class=\"visual-speak\"><img src=\"../images/main/m_visual_speak.png\" alt=\"\"></a>",
+      "hint": "이동 링크라면 목적을 나타내는 alt나 aria-label을 쓰세요. 영상 음소거 같은 동작이라면 button과 상태 갱신이 적절합니다. 현재 역할을 정한 뒤 구현하세요.",
+      "question": "수정 전후에 사용자가 확인할 수 있는 차이는 무엇일까요?",
+      "checks": [
+        "링크 또는 버튼 역할이 의도와 맞는지 확인하기",
+        "접근성 트리에서 의미 있는 이름 확인하기"
+      ]
+    }
+  ],
+  "message": "버튼hover를 SCSS와 CSS에 함께 반영했어요. 남은 visual-speak 파일 경로를 실제 파일에 연결하고, 역할에 맞는 링크·button과 이름을 정해 보세요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "optionalLabel": "다음 구현",
+  "checklistKind": "optional",
+  "unchanged": true,
+  "revisionId": "20261209t015833z",
+  "reviewedAt": "2026-12-09T01:58:33.411Z",
+  "previousRevision": "20261209t002131z"
+}
