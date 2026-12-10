@@ -1,0 +1,119 @@
+{
+  "id": "daewoong",
+  "student": "heyjh95",
+  "repository": "heyjh95/DAEWOONG",
+  "title": "DAEWOONG 기업 웹사이트",
+  "description": "공통 제목 글꼴 변경과 기존 뉴스 버튼·문화 탭 과제를 검토했습니다.",
+  "date": "2026-12-10",
+  "branch": "main",
+  "commit": "b4300ef87c2d59aa62440064ffd8c6578a8e43d3",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "제목 글꼴 변경 · 생성 CSS · 기존 뉴스·탭 과제",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토와 동일함을 확인했습니다. 이전 피드백을 유지하며 코드 실행·브라우저·키보드·배포 HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치 확인입니다. 기존 코드 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "공통 제목의 글꼴을 Pretendard로 바꾸고 생성 CSS에 반영했어요. 글꼴 대체 이름의 철자를 확인하면서 기존 뉴스 버튼과 첫 문화 탭의 데이터도 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "공통 제목을 mixin에서 관리",
+      "text": "여러 섹션의 제목에 적용되는 공통 선언을 mixin 한 곳에서 바꾸고 생성 CSS에도 같은 글꼴을 반영했습니다.",
+      "path": "scss/layout.scss",
+      "line": 10
+    },
+    {
+      "title": "이전 경로·로고 보완 유지",
+      "text": "현재 HTML에도 css/reset.css 참조·이름 있는 홈 로고·about.html 소개 메뉴 연결이 유지됩니다. 공개 HTTP와 실제 클릭은 이번에 재검증하지 않았습니다.",
+      "path": "html/index.html",
+      "line": 31
+    }
+  ],
+  "findings": [
+    {
+      "id": "accessible-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "남은 뉴스 화살표를 이름 있는 버튼으로 바꾸기",
+      "summary": "로고는 보완됐고 뉴스 조작의 키보드 경로가 남았어요.",
+      "path": "html/index.html",
+      "line": 124,
+      "problem": "헤더 로고 이름과 홈 링크는 이번에 보완됐습니다. 다만 뉴스 이전·다음은 여전히 span이며 main.js의 클릭 이벤트만 연결됩니다. 기본 Tab 포커스·Enter/Space 버튼 동작이 없어 키보드 조작과 이름을 보완해야 합니다. 실제 키보드는 실행하지 않았습니다.",
+      "before": "<span class=\"material-symbols-outlined btn1 news-prev\"> arrow_back_ios </span>",
+      "hint": "type=button의 button으로 바꾸고 ‘이전 뉴스’·‘다음 뉴스’ aria-label을 지정하세요. 장식 아이콘은 aria-hidden으로 제외하고 기존 클릭 선택자를 유지해 보세요.",
+      "question": "새 연혁의button과 기존 뉴스span은 기본 키보드 동작에서 무엇이 다를까요?",
+      "checks": [
+        "Tab으로 두 뉴스 버튼에 접근하기",
+        "Enter·Space로 이전·다음 뉴스 이동하기",
+        "버튼의 이름이 방향과 맞게 전달되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "js/main.js",
+          "line": 73,
+          "label": "기존 뉴스 클릭 연결"
+        }
+      ]
+    },
+    {
+      "id": "tab-content-identity",
+      "kind": "required",
+      "category": "탭 데이터 연결",
+      "title": "첫 문화 탭의 이름과 본문 인물 맞추기",
+      "summary": "탭에는 임보현, 본문에는 김동현으로 남아 있어요.",
+      "path": "html/index.html",
+      "line": 188,
+      "problem": "현재 첫 탭은 ‘임상개발팀 | 임보현’이지만 초기 패널과 tabData[0] 제목은 김동현PL 기사입니다. 새 경로·로고 수정과 별개로 선택 이름과 실제 데이터의 불일치는 그대로입니다. 실제 탭 선택이나 기사 진위는 검증하지 않았습니다.",
+      "before": "<h3 class=\"title\">임상개발팀 | 임보현</h3>",
+      "hint": "첫 항목이 설명할 대상을 정하고 탭 이름·초기 본문·tabData[0]의 제목과 설명을 함께 맞추세요. 초기 화면과 다시 첫 탭으로 돌아온 화면이 같은 대상을 가리키게 해 보세요.",
+      "question": "탭 이름과 본문 데이터를 같은 항목으로 관리하면 어떤 불일치를 줄일 수 있을까요?",
+      "checks": [
+        "첫 탭의 이름과 초기 본문 인물이 일치하는지 확인하기",
+        "다른 탭에서 돌아와도 같은 대상이 표시되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 206,
+          "label": "초기 본문"
+        },
+        {
+          "path": "js/main.js",
+          "line": 96,
+          "label": "첫 탭 데이터"
+        }
+      ]
+    },
+    {
+      "id": "font-fallback-spelling",
+      "kind": "optional",
+      "category": "CSS 글꼴",
+      "title": "일반 글꼴 대체 이름의 철자 확인하기",
+      "summary": "san-serif 대신 sans-serif가 일반 글꼴 키워드예요.",
+      "path": "scss/layout.scss",
+      "line": 11,
+      "problem": "새 선언의 san-serif는 표준 일반 글꼴 키워드 sans-serif와 다릅니다. 문법상 선언 전체가 무효인 것은 아니며 san-serif라는 별도 글꼴 이름으로 해석됩니다. Pretendard가 정상 로드되면 그대로 사용되지만 사용할 수 없을 때 의도한 일반 sans-serif 대체를 지정하지 못합니다. 실제 글꼴 차단·표시는 실행하지 않았습니다.",
+      "before": "font-family: \"Pretendard\", san-serif;",
+      "hint": "일반 산세리프 대체를 의도했다면 sans-serif로 철자를 바꾸고 실제 페이지가 로드하는 압축 CSS도 갱신하세요.",
+      "question": "특정 글꼴 이름과 serif·sans-serif 같은 일반 글꼴 키워드는 어떤 차이가 있을까요?",
+      "checks": [
+        "원본과 압축CSS의 fallback 철자 확인하기",
+        "글꼴 로딩을 차단한 조건에서 의도한 대체 글꼴이 쓰이는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "css/layout.css",
+          "line": 213,
+          "label": "생성 CSS의 같은 글꼴 선언"
+        }
+      ]
+    }
+  ],
+  "message": "공통 제목 글꼴을 한 곳에서 조정한 점을 확인했어요. fallback 철자는 sans-serif로 정리해 보세요. 기존 뉴스 화살표의button 전환과 첫 문화 탭 이름·본문 인물 일치도 이어서 보완하면 좋아요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261210t055549z",
+  "reviewedAt": "2026-12-10T05:55:49.964Z",
+  "previousRevision": "20261210t035948z"
+}
