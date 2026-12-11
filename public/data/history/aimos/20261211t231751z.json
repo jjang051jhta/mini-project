@@ -1,0 +1,124 @@
+{
+  "id": "aimos",
+  "student": "fortykal",
+  "repository": "fortykal/aimos",
+  "title": "AIMOS 기업 웹사이트",
+  "description": "도입 문의와 푸터 추가, 기존 상태·이름·이미지 과제를 검토했습니다.",
+  "date": "2026-12-12",
+  "branch": "main",
+  "commit": "9bf6f17e1971a32c31189704121139b26d1c811d",
+  "tags": [
+    "HTML",
+    "CSS",
+    "SCSS 준비"
+  ],
+  "scope": "도입 문의 · 새 푸터 · 기존 이름·상태·이미지 의미",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토와 동일함을 확인했습니다. 이전 피드백을 유지하며 코드 실행·브라우저·키보드·배포 HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치 확인입니다. 기존 코드 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "도입 문의와 이메일 링크, 회사 정보가 있는 푸터를 추가했어요. 현재도 남은 상태 정보·대화상자 이름·파트너 텍스트를 먼저 보완하고 푸터 항목의 이동 역할도 정해 봅시다.",
+  "strengths": [
+    {
+      "title": "문의 경로와 이메일 동작 연결",
+      "text": "도입 문의를 실제 외부 주소로 연결하고 이메일에는 mailto를 사용했습니다. 외부 페이지 응답과 메일 앱 실행은 미검증입니다.",
+      "path": "html/index.html",
+      "line": 291
+    },
+    {
+      "title": "푸터 브랜드와 SNS 이미지 이름 지정",
+      "text": "새 푸터 브랜드alt에Aimos, SNS 이미지alt에Instagram·YouTube를 넣어 이미지 의미를 전달했습니다. SNS 이동 링크 자체는 아직 없습니다.",
+      "path": "html/index.html",
+      "line": 315
+    }
+  ],
+  "findings": [
+    {
+      "id": "language-state",
+      "kind": "required",
+      "category": "HTML · JavaScript 접근성",
+      "title": "언어 메뉴와 새 설명의 열림 상태 전달하기",
+      "summary": "화살표와 함께 aria-expanded를 갱신해 보세요.",
+      "path": "html/index.html",
+      "line": 142,
+      "problem": "현재 values-title에는 aria-expanded·aria-controls가 없고 slideChange는 active 클래스만 갱신합니다. 패널은 CSS 높이·opacity로 숨기므로 보조 도구에 전달되는 상태도 맞춰야 합니다. 기존 언어 메뉴 역시 hidden은 바꾸지만 aria-expanded는 갱신하지 않습니다. 접근성 트리는 실행하지 않았습니다.",
+      "before": "<button class=\"values-title\" type=\"button\">",
+      "hint": "설명 버튼마다 패널 id를 연결하고 활성 항목만 aria-expanded=true로 갱신하세요. 닫힌 패널의 hidden 등 의미상 숨김도 시각 상태와 맞추세요. 언어 버튼에도 같은 상태 원칙을 적용하고 장식 화살표는 aria-hidden으로 제외하세요.",
+      "question": "화살표 모양이 바뀌는 것과 메뉴 열림 상태를 전달하는 것은 어떻게 다를까요?",
+      "checks": [
+        "열기·닫기 모두에서 aria-expanded와 hidden이 일치하는지 확인하기",
+        "버튼 이름에 장식 아이콘 문자가 포함되지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 423,
+          "label": "Values 상태 전환"
+        },
+        {
+          "path": "html/index.html",
+          "line": 380,
+          "label": "언어 메뉴 상태 전환"
+        }
+      ]
+    },
+    {
+      "id": "gallery-button-names",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "영상 대화상자와 갤러리 조작의 이름 정하기",
+      "summary": "영상 창 자체의 제목과 이전·다음 버튼의 목적을 전달해 보세요.",
+      "path": "html/index.html",
+      "line": 192,
+      "problem": "새 dialog에는 aria-label·aria-labelledby로 연결된 이름이 없습니다. 열기 버튼의 alt는 버튼 이름이며 열린 dialog 자체의 이름을 대신하지 않습니다. 기존 갤러리 버튼도 여전히 chevron_left·chevron_right 문자만 있어 작업 목적을 이름으로 보완해야 합니다. 실제 접근성 이름은 측정하지 않았습니다.",
+      "before": "<dialog class=\"section04-modal\">",
+      "hint": "dialog에 ‘아이모스 소개 영상’ 같은 aria-label을 주거나 화면 제목의 id를 aria-labelledby로 연결하세요. 갤러리 이전·다음 버튼에도 구체적인 aria-label을 주고 장식 아이콘은 aria-hidden으로 제외해 보세요.",
+      "question": "대화상자를 여는 버튼의 이름과 열린 대화상자의 이름은 각각 무엇을 설명해야 할까요?",
+      "checks": [
+        "열린 영상 dialog에 의미 있는 접근성 이름이 있는지 확인하기",
+        "이전·다음 버튼이 갤러리 이동 작업으로 전달되는지 확인하기",
+        "키보드로 영상 열기·닫기와 닫힌 뒤 포커스 위치 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 103,
+          "label": "기존 갤러리 아이콘 버튼"
+        }
+      ]
+    },
+    {
+      "id": "gallery-image-alt",
+      "kind": "required",
+      "category": "HTML 이미지",
+      "title": "파트너 이름과 기존 사진 대체 텍스트 정하기",
+      "summary": "파트너 로고는 이름을, 사진은 역할에 맞는 alt를 전달해 보세요.",
+      "path": "html/index.html",
+      "line": 280,
+      "problem": "새 Our Partners의4개 이미지는 모두 alt가 비어 있고 주변에 파트너 이름 텍스트도 없습니다. 파트너를 소개하는 콘텐츠라면 비시각적으로도 이름을 식별할 수 있어야 합니다. 기존 갤러리5장·Values3장에는 alt 속성 자체가 여전히 없습니다. 새 뉴스 사진은 같은 링크에 기사 제목이 있어 장식 여부를 문맥으로 정할 수 있으므로 일괄적으로 설명을 강요하지 않습니다. 이미지 속 실제 브랜드명과 화면 읽기는 이번에 확인하지 않았습니다.",
+      "before": "<img src=\"../images/main/partner_1.png\" alt=\"\" />",
+      "hint": "파트너 이미지를 직접 확인해 실제 회사명 alt 또는 인접 이름 텍스트를 작성하세요. 기존8장 사진은 정보 전달용이면 실제 설명을, 장식이면 alt=\"\"를 넣으세요. 파일명만으로 파트너 이름을 추측하지 마세요.",
+      "question": "alt를 생략한 것과 장식 이미지에 빈 alt를 지정한 것은 어떤 차이가 있을까요?",
+      "checks": [
+        "파트너4개의 실제 이름을 확인해 대체 텍스트 또는 인접 텍스트로 전달하기",
+        "기존8장 사진에 역할에 맞는 alt 작성하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 96,
+          "label": "기존 갤러리 alt 누락"
+        },
+        {
+          "path": "html/index.html",
+          "line": 127,
+          "label": "Values 사진 alt 누락"
+        }
+      ]
+    }
+  ],
+  "message": "문의 주소와 mailto, 새 푸터 이미지 이름을 연결한 점을 확인했어요. 기존 언어·Values 상태와 영상dialog/갤러리 이름, 파트너 텍스트를 먼저 보완해 주세요. 푸터 메뉴·SNS를 이동 용도로 쓸 계획이라면 실제 목적지가 있는a로 연결하고, 연결사이트가 펼침 기능이면button과 상태를 함께 구현해 보세요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261211t231751z",
+  "reviewedAt": "2026-12-12T08:17:51.289+09:00",
+  "previousRevision": "20261211t080456z"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "gik",
+  "student": "tjsdk4806",
+  "repository": "tjsdk4806/gik",
+  "title": "GIK 브랜드 웹사이트",
+  "description": "메인 여백·배경 이미지 변경과 푸터 의미 구조 보완을 검토했습니다.",
+  "date": "2026-12-12",
+  "branch": "main",
+  "commit": "79e2ae76527d7a1ed8600bb1dbcbcb821c0ed6ac",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "메인 상단 여백 · 섹션 배경 · 푸터 구조 · 기존 메뉴·로고",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토와 동일함을 확인했습니다. 이전 피드백을 유지하며 코드 실행·브라우저·키보드·배포 HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치 확인입니다. 기존 코드 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "고정 헤더 아래 여백을 추가하고 섹션 배경과 푸터 구조를 정리했어요. 기존 키보드 메뉴와 로고 이름, 배너·푸터의 배치 공간은 계속 보완해 봅시다.",
+  "strengths": [
+    {
+      "title": "고정 헤더 높이에 대응하는 상단 공간 추가",
+      "text": "메인 비주얼에 헤더 기본 높이와 같은130px의 padding-top을 지정했습니다. 실제 첫 화면 문구·페이지 표시의 위치는 화면 검증이 필요합니다.",
+      "path": "scss/layout.scss",
+      "line": 116
+    },
+    {
+      "title": "장식 배경과 본문 구조 분리",
+      "text": "section02의 이미지를 CSS 배경으로 옮기고 새 bg-img.jpg가 현재 트리에 존재함을 확인했습니다. 이전 img 참조는 주석 안에 있으므로 현재 로드 누락으로 지적하지 않았습니다.",
+      "path": "scss/layout.scss",
+      "line": 236
+    },
+    {
+      "title": "푸터 목록과 회사정보 의미 구조 정리",
+      "text": "회사정보를 dl/dt/dd로 구분하고 SNS 항목을 ul/li로 감쌌습니다. 링크 이름은 별도로 확인할 부분입니다.",
+      "path": "html/index.html",
+      "line": 342
+    }
+  ],
+  "findings": [
+    {
+      "id": "keyboard-menu",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "키보드 포커스로도 하위 메뉴 펼치기",
+      "summary": "마우스 이벤트 외에 포커스로 여는 경로가 필요해요.",
+      "path": "js/main.js",
+      "line": 4,
+      "problem": "현재header는 초기active 없이130px·overflow:hidden이며 JavaScript도 여전히mouseenter로만 열고mouseleave로 닫습니다. 포커스로 높이를 펼치는 CSS나 이벤트가 없어 키보드 진입 시 하위 메뉴를 노출할 경로가 남아 있습니다. 실제Tab 입력은 실행하지 않았습니다.",
+      "before": "gnb.addEventListener(\"mouseenter\", () => {\n  header.classList.add(\"active\");\n});",
+      "hint": "CSS의 header:focus-within을 열린 상태에 함께 적용하거나, 포커스가 메뉴 내부에 있는 동안 유지되는 이벤트를 연결하세요. mouseleave가 포커스 상태와 충돌하지 않는지도 확인해 보세요.",
+      "question": "마우스가 메뉴 밖에 있어도 하위 링크에 포커스가 있다면 어떤 상태로 보여야 할까요?",
+      "checks": [
+        "마우스를 메뉴 밖에 둔 채 Tab으로 메뉴에 접근하면 하위 항목이 보이는지 확인하기",
+        "하위 링크로 포커스를 이동한 동안 펼쳐진 상태가 유지되는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 35,
+          "label": "초기 active가 없는 헤더"
+        },
+        {
+          "path": "scss/layout.scss",
+          "line": 12,
+          "label": "높이와 숨김 규칙"
+        }
+      ]
+    },
+    {
+      "id": "logo-name",
+      "kind": "required",
+      "category": "HTML 접근성",
+      "title": "로고 링크에 브랜드 이름 전달하기",
+      "summary": "빈 alt 때문에 제목과 링크의 이름이 비어 있어요.",
+      "path": "html/index.html",
+      "line": 46,
+      "problem": "최신 HTML도 로고 이미지의 alt가 비어 있고 링크 안에 별도의 이름이 없습니다. 기존 로고 이름 보완 과제가 코드상 남아 있습니다. 접근성 트리를 이번 시각에 다시 읽은 것은 아닙니다.",
+      "before": "<a href=\"\"><img src=\"../images/common/logo.png\" alt=\"\" class=\"white\" /></a>",
+      "hint": "장식용 배경과 구분해 로고 이미지에는 GIK 등 브랜드를 나타내는 alt를 작성하세요.",
+      "question": "장식 이미지와 사이트 로고의 대체 텍스트는 왜 달라야 할까요?",
+      "checks": [
+        "로고 이미지에 의미 있는 alt 작성하기",
+        "접근성 트리에서 h1과 로고 링크의 이름 확인하기"
+      ]
+    },
+    {
+      "id": "banner-layout",
+      "kind": "optional",
+      "category": "CSS 배치",
+      "title": "배너와 새 푸터를 정상 흐름에서 연결하기",
+      "summary": "위치 이동이 실제 콘텐츠 공간을 늘리는지 확인해 보세요.",
+      "path": "scss/layout.scss",
+      "line": 434,
+      "problem": "배너의 이미지·링크는 absolute이고 문구는 relative top:120px입니다. 새 footer도 relative top:330px로 이동합니다. absolute는 부모 높이를 늘리지 않고 relative top은 원래 배치 공간을 바꾸지 않으므로, 다음 요소의 시작 위치를 위치 이동값으로 맞추면 콘텐츠 길이가 바뀔 때 간격을 다시 조정해야 합니다. 화면 겹침이나 잘림은 직접 측정하지 않았습니다.",
+      "before": ".section05 .container .bn-img { position: absolute; }\n.footer { position: relative; top: 330px; height: 280px; }",
+      "hint": "배경을 덮을 영역의 높이와 이미지 크기를 정하거나 배경 이미지를 사용해 보세요. 문구·링크는 정상 흐름에서 여백으로 배치하는 방법도 검토하세요. 반응형을 배웠다면 링크 고정 좌표를 컨테이너 기준으로 바꿔 보세요.",
+      "question": "position:relative의 top으로 이동한 거리는 부모의 배치 높이에 더해질까요?",
+      "checks": [
+        "현재 수업 화면 크기에서 배너의 이미지·문구·링크가 의도한 영역에 있는지 확인하기",
+        "다음 내용을 배너 뒤에 둘 때 겹치지 않는지 확인하기",
+        "반응형이 과제 범위라면 작은 화면에서 링크가 잘리지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "scss/layout.scss",
+          "line": 487,
+          "label": "푸터 위치 이동"
+        },
+        {
+          "path": "html/index.html",
+          "line": 319,
+          "label": "배너 구조"
+        }
+      ]
+    }
+  ],
+  "message": "상단 여백과 배경 파일, 푸터 구조를 정리한 점을 확인했어요. 다음에는 키보드 포커스로도 메뉴를 펼치고 로고alt를 채워 보세요. 배너와 푸터의 상대 위치 이동을 콘텐츠의 높이·여백으로 바꿀 수 있는지도 확인하면 좋아요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261211t231751z",
+  "reviewedAt": "2026-12-12T08:17:51.289+09:00",
+  "previousRevision": "20261211t080456z"
+}
