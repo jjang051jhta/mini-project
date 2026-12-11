@@ -1,0 +1,96 @@
+{
+  "id": "ravelin",
+  "student": "KimDaeHo-CD",
+  "repository": "KimDaeHo-CD/RAVELIN",
+  "title": "RAVELIN 브랜드 웹사이트",
+  "description": "푸터 스타일 보완과 카테고리 링크 변경, 남은 키보드·작은 화면 과제를 검토했습니다.",
+  "date": "2026-12-11",
+  "branch": "main",
+  "commit": "8898bf84317642f1016f4648734f4f738e6bf18c",
+  "tags": [
+    "HTML",
+    "SCSS",
+    "JavaScript"
+  ],
+  "scope": "푸터 dl 스타일 보완 · 카테고리 링크 구조 · 포커스 · 작은 화면 선택자",
+  "verification": "이번 실행에서 GitHub 저장소 정보·실제 기본 브랜치·최신 커밋을 조회해 직전 검토와 동일함을 확인했습니다. 이전 피드백을 유지하며 코드 실행·브라우저·키보드·배포 HTTP 동작은 다시 검증하지 않았습니다.",
+  "scopeNote": "기본 브랜치와 커밋 일치 확인입니다. 기존 코드 피드백을 새 화면 검증으로 보지 않습니다.",
+  "summary": "푸터의 dl 구조에 맞춰 스타일을 보완하고 카테고리 이미지 전체를 링크로 바꿨어요. 링크의 키보드 표시와 새 SNS 클래스에 맞는 작은 화면 규칙을 확인해 봅시다.",
+  "strengths": [
+    {
+      "title": "새 회사정보 구조와 스타일 연결",
+      "text": "company-info > div·dt·dd·address에 맞는 배치·텍스트 규칙을 추가했습니다. 이전 h4 기반 스타일 불일치를 보완했습니다. 실제 정렬은 미검증입니다.",
+      "path": "scss/layout.scss",
+      "line": 535
+    },
+    {
+      "title": "카테고리 이미지 전체를 하나의 링크로 구성",
+      "text": "각 카드의 이미지·View More를 같은 a.cate-img 안에 두고 내부 a를 제거해 링크를 중첩하지 않았습니다. 실제 목적지는 아직 빈 href이며 구현 범위에 맞춰 정할 수 있습니다.",
+      "path": "html/index.html",
+      "line": 129
+    }
+  ],
+  "findings": [
+    {
+      "id": "category-link-focus",
+      "kind": "required",
+      "category": "키보드 접근성",
+      "title": "새 View More 링크를 포커스 중에도 보이게 하기",
+      "summary": "링크를 추가했으므로 hover 없이도 위치를 확인할 수 있어야 해요.",
+      "path": "scss/layout.scss",
+      "line": 303,
+      "problem": "현재 카테고리 전체가 a.cate-img가 되어 키보드 포커스를 받을 수 있습니다. 다만 cate-hover·내부btn은 기본opacity:0이고 cate-img:hover에서만1이 됩니다. focus나focus-within을 통한 표시 규칙이 없어 키보드로 링크에 접근할 때 View More가 보이는 상태로 바뀌지 않습니다. 이미지 자체와 포커스링의 실제 표시는 측정하지 않았습니다.",
+      "before": ".cate-hover { opacity: 0; }\n.cate-hover .btn { opacity: 0; }\n&:hover .cate-hover { opacity: 1; }",
+      "hint": "cate-img의focus-within도hover와같은표시규칙에포함하고링크자체의focus-visible표시도확인하세요. 이동을구현할단계라면빈href도카테고리별실제목적지로바꿔보세요.",
+      "question": "opacity:0인링크가Tab순서에남아있다면사용자는현재위치를어떻게알수있을까요?",
+      "checks": [
+        "마우스를다른곳에둔채Tab으로6개View More에접근하기",
+        "포커스중링크문구와표시가보이는지확인하기",
+        "링크이동이범위라면카테고리별목적지를지정하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 129,
+          "label": "현재 이미지 전체 링크"
+        },
+        {
+          "path": "scss/layout.scss",
+          "line": 338,
+          "label": "hover 전용 표시 조건"
+        }
+      ]
+    },
+    {
+      "id": "footer-mobile-selector",
+      "kind": "optional",
+      "category": "작은 화면 CSS 연결",
+      "title": "SNS의 작은 화면 규칙을 새 클래스에 맞추기",
+      "summary": "HTML은 sns-logo이고 미디어 규칙은 sns-links를 선택해요.",
+      "path": "scss/layout.scss",
+      "line": 672,
+      "problem": "이번 HTML에서 SNS 컨테이너를 sns-logo로 바꾸고 기본 스타일도 .sns-logo로 작성했습니다. 그러나 max-width:768px 안의 정렬·아래여백 규칙은 여전히 .sns-links를 대상으로 하므로 현재 요소에는 적용되지 않습니다. 기본 SNS는 absolute·top64%·right22%를 유지하므로 작은 화면에서 의도한 위치는 별도로 확인해야 합니다. 실제 겹침·잘림은 측정하지 않았습니다.",
+      "before": ".sns-links {\n  justify-content: flex-start;\n  padding-bottom: 28px;\n}",
+      "hint": "작은 화면에서 원하는 배치를 정한 뒤 새 .sns-logo 선택자로 규칙을 맞추세요. 일반 흐름에 둘 계획이라면 position·top/right·transform 등 데스크톱 위치값도 함께 검토해 보세요.",
+      "question": "클래스 이름을 바꿀 때 기본 스타일과 미디어 쿼리 중 어느 범위를 함께 확인해야 할까요?",
+      "checks": [
+        "작은 화면 규칙이 실제 sns-logo 요소를 선택하는지 확인하기",
+        "768px 이하에서 회사정보·SNS·저작권 위치 확인하기",
+        "키보드 포커스 표시가 잘리지 않는지 확인하기"
+      ],
+      "related": [
+        {
+          "path": "html/index.html",
+          "line": 289,
+          "label": "새 SNS 컨테이너 클래스"
+        }
+      ]
+    }
+  ],
+  "message": "푸터의 dl 스타일과 카드 전체 링크 구조를 보완한 점을 확인했어요. 카테고리는 키보드 포커스 중에도 View More가 보이게 하고, 작은 화면 SNS 규칙의 선택자를 새 sns-logo에 맞춰 보세요.",
+  "changeSummary": "직전 검토 이후 새 커밋 없음. 이번 확인 시각을 새 이력으로 누적합니다.",
+  "unchanged": true,
+  "revisionId": "20261211t080456z",
+  "reviewedAt": "2026-12-11T08:04:56.608Z",
+  "previousRevision": "20261211t060053z"
+}
