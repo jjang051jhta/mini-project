@@ -3720,6 +3720,66 @@
       "requiredCount": 1,
       "file": "data/history/ravelin/20261217t075820z.json",
       "sha256": "18d320615d1ce2fad120851ca99a869c1628ccdb8a231c48cbb4d1879fe32ab2"
+    },
+    {
+      "reviewId": "gik",
+      "revisionId": "20261217t095839z",
+      "reviewedAt": "2026-12-17T18:58:39.101+09:00",
+      "commit": "79e2ae76527d7a1ed8600bb1dbcbcb821c0ed6ac",
+      "unchanged": true,
+      "requiredCount": 2,
+      "file": "data/history/gik/20261217t095839z.json",
+      "sha256": "670737a527092bb275cdf9ccb31627c42702da9754bd2a6dcf0a757801c46fcd"
+    },
+    {
+      "reviewId": "aimos",
+      "revisionId": "20261217t095839z",
+      "reviewedAt": "2026-12-17T18:58:39.101+09:00",
+      "commit": "9bf6f17e1971a32c31189704121139b26d1c811d",
+      "unchanged": true,
+      "requiredCount": 3,
+      "file": "data/history/aimos/20261217t095839z.json",
+      "sha256": "88a6d1964de8ea5e526b9fd996607b82b59ed38e878f8f5e23f24bb1a39979cc"
+    },
+    {
+      "reviewId": "daewoong",
+      "revisionId": "20261217t095839z",
+      "reviewedAt": "2026-12-17T18:58:39.101+09:00",
+      "commit": "b4300ef87c2d59aa62440064ffd8c6578a8e43d3",
+      "unchanged": true,
+      "requiredCount": 2,
+      "file": "data/history/daewoong/20261217t095839z.json",
+      "sha256": "365be5aa2564d92d3a7a6faf91dda0aefd99c0fbb15a11c2729cecdbafd0ba4a"
+    },
+    {
+      "reviewId": "orlic",
+      "revisionId": "20261217t095839z",
+      "reviewedAt": "2026-12-17T18:58:39.101+09:00",
+      "commit": "dbeeccc04bdca55a2bf4bfdd50cf71ca0f74e4d9",
+      "unchanged": true,
+      "requiredCount": 2,
+      "file": "data/history/orlic/20261217t095839z.json",
+      "sha256": "65076079804ee94435a669691b701a76beaf20220a08b0c13b43406e1c26a99f"
+    },
+    {
+      "reviewId": "allinkbeauty",
+      "revisionId": "20261217t095839z",
+      "reviewedAt": "2026-12-17T18:58:39.101+09:00",
+      "commit": "98f2d734a7b86b1e6b340eee04b0d8fe0f72de25",
+      "unchanged": true,
+      "requiredCount": 2,
+      "file": "data/history/allinkbeauty/20261217t095839z.json",
+      "sha256": "98f23302efc7437ed629ad30f30e6b22f4b5d65cfcf3ca73e99b3aee7bc48de8"
+    },
+    {
+      "reviewId": "ravelin",
+      "revisionId": "20261217t095839z",
+      "reviewedAt": "2026-12-17T18:58:39.101+09:00",
+      "commit": "8898bf84317642f1016f4648734f4f738e6bf18c",
+      "unchanged": true,
+      "requiredCount": 1,
+      "file": "data/history/ravelin/20261217t095839z.json",
+      "sha256": "de739ef345209a9810c1ce31b5dff4ffd61ad498f1d815596ffe774c6badce70"
     }
   ]
 }
