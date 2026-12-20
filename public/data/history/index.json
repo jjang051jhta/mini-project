@@ -2608,7 +2608,14 @@
       "commit": "b4300ef87c2d59aa62440064ffd8c6578a8e43d3",
       "unchanged": true,
       "requiredCount": 2,
-      "file": …76 tokens truncated…": "dbeeccc04bdca55a2bf4bfdd50cf71ca0f74e4d9",
+      "file": "data/history/daewoong/20261214t015643z.json",
+      "sha256": "077490a0e6a1e0e5e2be4b3f014aeb7f66050e763a99bee92ccb49662af0602b"
+    },
+    {
+      "reviewId": "orlic",
+      "revisionId": "20261214t015643z",
+      "reviewedAt": "2026-12-14T10:56:43.253+09:00",
+      "commit": "dbeeccc04bdca55a2bf4bfdd50cf71ca0f74e4d9",
       "unchanged": true,
       "requiredCount": 2,
       "file": "data/history/orlic/20261214t015643z.json",
